@@ -1,0 +1,145 @@
+.script-window .script-content[data-view="参考图"] {
+  display: grid;
+  grid-template-columns: clamp(200px, 25%, 290px) minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 14px;
+}
+.script-window .script-ref-library,
+.script-window .script-ref-inspector {
+  grid-column: auto;
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  gap: 10px;
+  background: white;
+  border: 1px solid #111;
+  border-radius: 0;
+  box-shadow: 2px 2px #111;
+}
+.script-window .script-ref-library:only-child {
+  grid-column: 1 / -1;
+  width: min(100%, 560px);
+  justify-self: center;
+}
+.script-ref-library .reference-source-actions {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
+  gap: 6px;
+}
+.script-ref-library .reference-source-actions button {
+  justify-content: center;
+  min-height: 38px;
+  padding: 5px;
+  gap: 5px;
+  font-size: 12px;
+  border: 1px solid #111;
+  border-radius: 0;
+}
+.script-ref-library .reference-source-actions svg {width: 16px; height: 16px}
+.script-ref-library .reference-source-actions .reference-upload {border-style: dashed}
+.script-ref-library:only-child .reference-source-actions button {min-height: 66px}
+.script-ref-library[data-file-drop] .reference-upload {background: #111; color: white}
+.script-ref-index {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dotted #777;
+  padding-top: 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.script-ref-index .ref-pages {gap: 5px}
+.script-ref-index button {min-width: 26px; padding: 0 4px}
+.script-ref-library .ref-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 8px;
+}
+.script-ref-library .ref-tile {display: block; width: auto}
+.script-ref-library .ref-tile button:first-child {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: 2px;
+  color: #111;
+  background: #fff;
+  border: 2px solid #ccc;
+  border-radius: 0;
+}
+.script-ref-library .ref-tile button[aria-pressed=true] {
+  color: white;
+  background: #111;
+  border-color: #111;
+  outline: none;
+}
+.script-ref-library .ref-tile button:first-child:focus-visible {outline: 2px dashed #111; outline-offset: 2px}
+.script-ref-library .ref-tile img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  background: #222;
+  object-fit: contain;
+  border-radius: 0;
+}
+.script-ref-name {
+  display: block;
+  padding: 3px 2px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  font-size: 12px;
+}
+.script-window .script-ref-library .ref-remove {
+  opacity: 0;
+  pointer-events: none;
+  inset: 4px 4px auto auto;
+  padding: 0;
+}
+.script-window .script-ref-library .ref-tile:is(:hover, :focus-within) .ref-remove {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: none) {
+  .script-window .script-ref-library .ref-remove {opacity: 1; pointer-events: auto}
+}
+.script-window .script-ref-inspector {padding: 0; gap: 0; overflow: hidden}
+.script-ref-inspector .reference-preview {
+  height: clamp(168px, 35svh, 420px);
+  padding: 6px;
+  background: #171717;
+  border-radius: 0;
+}
+.script-ref-inspector .reference-preview img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  object-fit: contain;
+}
+.script-ref-inspector .reference-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  padding: 12px;
+}
+.script-ref-inspector .reference-types {display: flex; flex-wrap: wrap; gap: 4px; min-width: 0}
+.script-ref-inspector .reference-types legend {margin: 0 0 6px}
+.script-ref-inspector .reference-types label {flex: 1}
+.script-ref-inspector .reference-types label > span {
+  min-height: 35px;
+  padding: 3px;
+  border-radius: 0;
+}
+.script-ref-inspector .reference-types svg {width: 14px; height: 14px}
+.script-ref-inspector .reference-details > label:last-child {grid-column: 1 / -1}
+.script-ref-inspector .reference-details textarea {resize: vertical; min-height: 54px}
+@media (max-width: 720px) {
+  .script-window .script-content[data-view="参考图"] {grid-template-columns: minmax(0, 1fr); gap: 10px}
+  .script-ref-library .ref-strip {grid-template-columns: repeat(3, minmax(0, 1fr))}
+  .script-ref-library .ref-tile img {aspect-ratio: 2 / 1}
+  .script-ref-inspector .reference-preview {height: clamp(150px, 30svh, 250px)}
+}

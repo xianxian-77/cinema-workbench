@@ -1,0 +1,15 @@
+Skill Studio bundled dependencies
+
+Codex: Apache-2.0, https://github.com/openai/codex
+
+Python: Python Software Foundation license, https://github.com/astral-sh/python-build-standalone
+
+PyYAML: MIT, https://pyyaml.org/; license included in the Python distribution metadata.
+
+yt-dlp: Unlicense and bundled third-party components, https://github.com/yt-dlp/yt-dlp
+
+Dreamina CLI: bundled official local installation for authorized video and image generation.
+
+FFmpeg / ffprobe: GPL/LGPL according to the bundled static builds; see copied license and build notices.
+
+Electron: MIT, React: MIT, TypeScript: Apache-2.0; npm package licenses remain in the application bundle.

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "description": "排除清单的单一事实来源。src/main/production/handlers/storage.ts 的备份排除规则与 package.json 的 build.extraResources.filter 都由本文件描述；修改本文件后必须同步 package.json，并运行 work/packaging-filter-check.mjs 校验两处一致。",
+  "notes": [
+    "两处规则刻意不同：storage 排除的是项目目录内的凭据与产物缓存；packaging 排除的是随包资源内的密钥文件。",
+    "storage 排除 runtime/node_modules/cache 这类目录名（它们在项目目录里是产物缓存），packaging 绝不排除同名目录 —— resources/runtime 与 resources/libretv/node_modules 是运行时必需文件。",
+    "packaging 比 storage 更严：额外排除 *.p12/*.pfx、*.db/*.sqlite 与 settings.json。",
+    "packaging 排除裸目录名 auth 会误伤 LibreTV 的必需路由 resources/libretv/.next/server/app/api/auth（主进程 main.ts 会请求 api/auth 建立会话），因此只排除 auth 的文件形式（auth.json / auth.yaml 等），不排除裸 auth 目录。",
+    "packaging 不排除 *.py / *.js 前缀的同名文件：resources/runtime/.../secrets.py 是 Python 标准库（yt-dlp 依赖），resources/libretv/node_modules/.../credential-management.js 是 browserslist 数据表。",
+    "packaging 排除全部 *.pem，其中包含 pip 内置的公共 CA 信任库 resources/runtime/.../pip/_vendor/certifi/cacert.pem。该文件是公共信任根而非私钥，因此用一条更靠后的包含规则 **/certifi/cacert.pem 把它重新纳入，避免削弱内置 Python 的 TLS 信任链。"
+  ],
+  "storage": {
+    "comment": "src/main/production/handlers/storage.ts 的 excludedNames 正则来源。exactNames 按完整名字匹配；dotEnvFiles 匹配自身及其 .xxx 后缀；extensions 匹配任意以该扩展名结尾的文件名。",
+    "exactNames": [
+      ".git",
+      ".film",
+      "node_modules",
+      "cache",
+      "runtime",
+      "credential",
+      "credentials",
+      "secret",
+      "secrets",
+      "settings.json",
+      "auth.json"
+    ],
+    "dotEnvFiles": [
+      ".env"
+    ],
+    "extensions": [
+      "pem",
+      "key",
+      "sqlite",
+      "db"
+    ]
+  },
+  "packaging": {
+    "comment": "package.json 的 build.extraResources.filter 中除首个 **/* 之外的全部条目。",
+    "filterPatterns": [
+      "!**/.env",
+      "!**/.env.*",
+      "!**/*.{pem,key,p12,pfx}",
+      "!**/*.{db,sqlite}",
+      "!**/{credential,credentials,secret,secrets}",
+      "!**/{credential,credentials,secret,secrets}{,/**/*}",
+      "!**/{credential,credentials,secret,secrets}.{json,yaml,yml,toml,ini,conf,env,txt}",
+      "!**/auth.{json,yaml,yml,toml,ini,conf,env,txt}",
+      "!**/settings.json",
+      "**/certifi/cacert.pem"
+    ]
+  }
+}

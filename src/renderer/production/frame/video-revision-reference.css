@@ -1,0 +1,8 @@
+.video-revision-reference {margin: 8px 0; font-size: 13px;}
+.video-revision-reference summary {cursor: pointer; width: fit-content;}
+.video-revision-reference label {display: grid; gap: 4px; margin-top: 8px;}
+.video-revision-reference select {min-width: 0; max-width: 100%; font: inherit;}
+.video-revision-reference-pair {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px;}
+.video-revision-reference-pair figure {min-width: 0; margin: 0;}
+.video-revision-reference-pair figcaption {margin-bottom: 4px;}
+.video-revision-reference-pair img {width: 100%; height: 100px; object-fit: contain;}

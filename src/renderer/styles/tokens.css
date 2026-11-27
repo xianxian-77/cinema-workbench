@@ -1,0 +1,224 @@
+/*
+ * 设计 token —— 全局唯一来源。
+ *
+ * 约定：
+ * - 任何组件都不允许再写裸色值、裸间距、裸圆角、裸阴影。
+ * - 语义化命名，而不是外观命名（用 --accent 而不是 --green）。
+ * - 层级：墨色（文字）→ 纸面（表面）→ 描边（分隔）→ 主色（强调）。
+ */
+
+:root {
+  /* ---------- 字体 ---------- */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+    "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --font-serif:
+    "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+  --font-mono: "SFMono-Regular", Consolas, "PingFang SC", monospace;
+
+  /* ---------- 字号层级 ---------- */
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 19px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+
+  --leading-tight: 1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.85;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+
+  /* ---------- 墨色（文字） ---------- */
+  --ink-1: #2e2427; /* 标题、强调文字 */
+  --ink-2: #382e30; /* 正文强调 */
+  --ink-3: #51484a; /* 正文 */
+  --ink-4: #695d5b; /* 次要文字 */
+  --ink-5: #716360; /* 弱化文字 */
+  --ink-6: #756762; /* 占位 */
+
+  /* ---------- 纸面（表面） ---------- */
+  --paper: #fff7eb;
+  --surface: #fcf2e6; /* 页面底色 */
+  --surface-2: #f4e7d6; /* 次级填充 */
+  --surface-3: #e7d6c2; /* 三级填充 */
+  --surface-inverse: #14181a; /* 深色面板 */
+
+  /* ---------- 描边（分隔） ---------- */
+  --border: #d6c4b5;
+  --border-strong: #a49186;
+  --border-muted: #e8dacc;
+
+  /* ---------- 主色 ---------- */
+  --accent: #086b64;
+  --accent-strong: #07564f;
+  --accent-muted: #227b72;
+  --accent-soft: #d3eeDF;
+  --accent-soft-2: #b7e5da;
+  --accent-ink: #085a53;
+  --accent-line: #8abdb0;
+
+  /* ---------- 语义色 ---------- */
+  --danger: #a13e35;
+  --danger-ink: #8c352d;
+  --danger-soft: #fdf0ed;
+  --danger-line: #f0d7d0;
+
+  --warn: #8b6a30;
+  --warn-soft: #faf4e6;
+  --warn-line: #ecdfc2;
+
+  --info: #43658c;
+  --info-soft: #edf1f8;
+  --info-line: #d7e0ed;
+
+  --success: #3d6b4e;
+  --success-soft: #eaf2ea;
+  --success-line: #d3e4d4;
+
+  /* ---------- 深色面板（影片检索窗口） ---------- */
+  --dark-bg: #0b101a;
+  --dark-bar: #151b22;
+  --dark-ink: #dce7df;
+  --dark-ink-2: #aebdb5;
+  --dark-ink-3: #7e9389;
+  --dark-line: rgb(255 255 255 / 0.07);
+  --dark-line-strong: rgb(255 255 255 / 0.12);
+  --dark-hover: rgb(255 255 255 / 0.08);
+  --dark-border: rgb(255 255 255 / 0.28);
+
+  /* ---------- 遮罩（浮层背板） ---------- */
+  --scrim: rgb(20 27 24 / 0.34);
+  --scrim-cool: rgb(18 24 21 / 0.34);
+  --scrim-overlay: rgb(12 16 18 / 0.92);
+  --scrim-lightbox: rgb(12 16 14 / 0.93);
+  --scrim-soft: rgb(20 27 24 / 0.28);
+  --scrim-badge: rgb(20 27 24 / 0.72);
+
+  /* ---------- 内容渐隐遮罩 ---------- */
+  --fade-mask: linear-gradient(#000 80%, transparent);
+
+  /* ---------- 间距刻度 ---------- */
+  /*
+   * 主刻度 4px 栅格：--sp-1 (4) 到 --sp-10 (72)。
+   * 微调刻度是主刻度的 1/4 档，只用于控件内部的小间隙、
+   * 标签内边距这类"差一档"的场合，不用于布局。
+   */
+  --sp-0-25: 1px;
+  --sp-0-5: 2px;
+  --sp-0-75: 3px;
+  --sp-1: 4px;
+  --sp-1-25: 5px;
+  --sp-1-5: 6px;
+  --sp-1-75: 7px;
+  --sp-2: 8px;
+  --sp-2-25: 9px;
+  --sp-2-5: 10px;
+  --sp-3: 12px;
+  --sp-3-25: 13px;
+  --sp-3-5: 14px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+  --sp-9: 56px;
+  --sp-10: 72px;
+
+  /* ---------- 圆角 ---------- */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 999px;
+
+  /* ---------- 阴影 ---------- */
+  --shadow-xs: 1px 2px 0 #c2b8ac;
+  --shadow-sm: 3px 4px 0 #b3aaa0;
+  --shadow-md: 5px 6px 0 #a49a91;
+  --shadow-lg: 8px 9px 0 #857c84;
+  --shadow-drawer: -7px 5px 0 #908798;
+
+  /* ---------- 动效 ---------- */
+  --ease: cubic-bezier(0.32, 0.72, 0.28, 1);
+  --dur-fast: 0.12s;
+  --dur: 0.18s;
+  --dur-slow: 0.28s;
+
+  /* ---------- 焦点环（键盘可达性唯一来源） ---------- */
+  --focus-ring: 2px solid var(--accent);
+  --focus-offset: 2px;
+  --focus-ring-soft: 0 0 0 3px rgb(47 98 75 / 0.18);
+  /* 落在主色实底按钮上的焦点环改用浅色，保证与底色的对比度。 */
+  --focus-ring-inverse: 2px solid rgb(255 255 255 / 0.9);
+
+  /* ---------- 布局 ---------- */
+  --sidebar-w: 216px;
+  --page-max: 1440px;
+  --page-pad-x: 40px;
+  --page-pad-y: 40px;
+
+  /*
+   * macOS 标题栏避让宽度。
+   * 窗口用 titleBarStyle: hiddenInset，红绿灯按钮浮在内容之上，
+   * 侧栏必须留出这段左侧空间，否则导航项会被红绿灯盖住。
+   */
+  --titlebar-height: 48px;
+  --titlebar-clearance: 104px;
+  --titlebar-clearance-compact: 104px;
+
+  /* ---------- 浮层层级（唯一来源） ---------- */
+  /* 基础 0 < 局部抬升 5 < 内嵌 10 < 侧栏 30 < 抽屉 60 < 全屏浮层 80 < 面板 100 < 队列 160 < 提示条 200 */
+  --z-base: 0;
+  --z-raised: 5;
+  --z-inset: 10;
+  --z-sidebar: 30;
+  --z-drawer: 60;
+  --z-overlay: 80;
+  --z-sheet: 100;
+  --z-queue: 160;
+  --z-toast: 200;
+
+  /* ---------- 控件尺寸 ---------- */
+  --control-h: 36px;
+  --control-h-sm: 30px;
+  --control-h-lg: 40px;
+
+  /* Approved retro workspace. Impeccable: point / line / plane; UI UX: semantic palette. */
+  --desk-line: #35282c;
+  --desk-teal: #51cdbc;
+  --desk-sun: #ffdb68;
+  --desk-pink: #f6b3cd;
+  --desk-coral: #ef9c8d;
+  --desk-lilac: #ded2f5;
+  --desk-grid: #d2dcf7;
+  --desk-grid-line: #f5f7ff;
+  --desk-frame: 2px solid var(--desk-line);
+  --desk-divider: 1px solid var(--desk-line);
+  --desk-frame-radius: 22px;
+  --desk-card-radius: 12px;
+  --desk-edge: 0px;
+  --desk-header-h: 64px;
+  --desk-icon-h: 40px;
+  --desk-nav-h: 48px;
+  --desk-shadow: 3px 4px 0 var(--desk-line);
+  --desk-primary-shadow: 5px 6px 0 #aaa58b, 6px 7px 0 var(--desk-line);
+  --desk-page-inset: 28px;
+  --desk-card-h: 222px;
+  --desk-recent-h: 160px;
+  --desk-rail-min: 240px;
+  --desk-menu-enter: 180ms;
+  --desk-drawer-enter: 240ms;
+  --usage-low: #e4efe0;
+  --usage-mid: #b5e2cf;
+  --usage-high: #51cdbc;
+  --usage-cell-h: 32px;
+  --usage-chart-max: 144px;
+}

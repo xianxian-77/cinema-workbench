@@ -1,0 +1,34 @@
+.prompt-reference-shelf{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.prompt-reference-chip{display:inline-flex;align-items:center;gap:8px;max-width:190px;vertical-align:middle;padding:4px 9px 4px 4px;border:1px solid #9b8d81;border-radius:5px;background:#eee7d7;color:#35282c;cursor:pointer;text-align:left;box-shadow:1px 2px 0 #b4ab9b}
+.prompt-reference-chip>span:last-child{display:grid;gap:2px;min-width:0}
+.prompt-reference-chip b{font-size:11px;font-weight:650;white-space:nowrap}
+.prompt-reference-chip small{font-size:11px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prompt-reference-thumb{display:grid;place-items:center;width:42px;height:34px;flex:none;overflow:hidden;border:1px solid #ac9c8b;border-radius:2px;background:#dce3d0}
+.prompt-reference-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.prompt-reference-chip[aria-expanded=true],.prompt-reference-chip:hover{border-color:#35282c;background:#c9e7db}
+.prompt-reference-chip:focus-visible{outline:2px solid #176f66;outline-offset:3px}
+.prompt-reference-chip.is-static{cursor:text;box-shadow:none}
+.prompt-reference-chip.is-static:hover{border-color:#b2a899;background:#eee7d7}
+.prompt-reference-chip.is-inline{padding:1px 6px 1px 2px;gap:5px;max-width:none;margin:0 2px;box-shadow:none;border-color:#b2a899;line-height:1.5}
+.prompt-reference-chip.is-inline.is-static:hover{border-color:#b2a899;background:#e1ecd9}
+.prompt-reference-chip.is-inline .prompt-reference-thumb{width:26px;height:22px;border:0}
+.prompt-reference-text{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.9}
+.prompt-reference-preview{position:fixed;z-index:350;width:min(280px,calc(100vw - 24px));height:248px;margin:0;display:flex;flex-direction:column;border:1px solid #44343c;border-radius:8px;background:#fff7eb;box-shadow:4px 5px 0 #8e848c;color:#35282c;overflow:hidden}
+.prompt-reference-preview>header{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #44343c;background:#ded2f5;font-size:12px;min-height:36px}
+.prompt-reference-preview>header b{white-space:nowrap;font-size:11px}
+.prompt-reference-preview>header span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prompt-reference-preview-image{position:relative;display:grid;place-items:center;flex:1;min-height:0;background:#e8e7d9;padding:6px}
+.prompt-reference-preview-image img{width:100%;height:100%;object-fit:contain;min-height:0}
+.prompt-reference-preview figcaption{padding:6px 12px;border-top:1px solid #c6b8a8;font-size:11px}
+.prompt-reference-preview .production-media-expand{right:10px;top:10px}
+.prompt-reference-thumb .production-media-empty{padding:0;min-height:0}.prompt-reference-thumb .production-media-empty span{display:none}
+@media(prefers-reduced-motion:no-preference){.prompt-reference-chip{transition:background-color 120ms ease-out}.prompt-reference-preview{animation:reference-peek 130ms ease-out}}
+@keyframes reference-peek{from{opacity:.5}to{opacity:1}}
+.prompt-reference-editor,.program-desk .prompt-reference-editor{display:block;width:100%;box-sizing:border-box;min-height:330px;height:clamp(330px,48vh,560px);max-height:660px;resize:vertical;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;padding:16px 18px;border:1px solid #44343c;border-radius:8px;background:#fff7eb;color:#35282c;font:inherit;font-size:15px;line-height:2;caret-color:#176f66;scrollbar-gutter:stable;outline:none}
+.program-desk .prompt-reference-editor:focus{outline:2px solid #176f66;outline-offset:2px}
+.prompt-reference-editor [data-prompt-token]{white-space:nowrap;display:inline;user-select:all}
+.prompt-reference-editor .prompt-reference-chip{user-select:none}
+.prompt-reference-editor .prompt-reference-chip.is-inline{margin:1px 3px 1px 0;background:#e1ecd9;line-height:1.4}
+.prompt-reference-editor .prompt-reference-chip.is-inline:not(.is-static):hover{background:#c4e4d5}
+.prompt-reference-editor::selection,.prompt-reference-editor *::selection{background:#c8e8df}
+.prompt-reference-editor[aria-invalid=true]{border-color:#aa514b;outline-color:#aa514b}

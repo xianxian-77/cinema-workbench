@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "mode": "identity",
+  "card_standard_version": "character-card-v2",
+  "title": "红色蠕虫 · CHARACTER CARD",
+  "character_profile": {
+    "name": "红色蠕虫",
+    "positioning": "微观喜剧中的机警蠕虫角色",
+    "personality": "警觉、机灵，遇到风险时先试探再行动",
+    "traits": ["暗红斑纹", "乳灰腹面", "单条前端触须", "柔软分节身体", "无足"],
+    "keywords": ["柔软", "分节", "机警", "红虫"],
+    "dimensions": "长度 3 cm × 宽度 0.6 cm × 高度 0.6 cm",
+    "scale_note": "按身体伸展方向测量；尺寸保存在图外制作资料"
+  },
+  "visual_setting": "中性深灰无缝摄影棚，柔和左主光、右回弹与轻微轮廓光；真实软组织微湿高光、细密颗粒和接触阴影一致。",
+  "character_setting": "同一只原创红色蠕虫：暗红与自然红斑纹、乳灰腹面、细密环节、前端一对深色眼点、口部和一条小弯触须；伸展身长 3 cm，宽高均 0.6 cm，无足、无衣、无翅。",
+  "scene_setting": "整张角色设定卡使用同一深灰无缝背景和平整承托面，无其他角色、食物、道具或剧情场景。",
+  "image_text_policy": "controlled_character_card_labels",
+  "prompt": "制作一张 16:9 横向 character-card-v2 红色蠕虫完整角色设定卡。左上区域使用大号角色英文名“WORMY”，下方用较小字号写“CHARACTER CARD”，再列出角色名、定位、性格、特点和关键词资料栏。左侧约一半宽度放最大主形象，完整展示同一只红虫的伸展身体、前端弯触须、眼口、连续环节与乳灰腹面，身体落在平整承托面。右上区域横排正视图、严格侧视图和后视图，使用同一尺度和接地基线。右侧中部横排四格表情，左下横排四格动作，右下横排三格细节。各分区的双语标题分别写“三视图 TURNAROUND”“表情展示 EXPRESSIONS”“动作参考 ACTIONS”“细节特写 DETAILS”。每一张子图下方写清楚的名称标签：正视图、侧视图、后视图；坏笑、戒备、恼怒、疲惫；待机、蠕动前进、弓身、半蜷；眼部细节、皮肤纹理、肥胖下半身。文字使用规整无衬线字体，深灰或白色配合半透明分区底，保持高可读性并避让角色。所有区域只展示同一只红色蠕虫，保持身份、结构、配色、眼口和材质一致。",
+  "frames": [
+    {"number":1,"name":"主形象 MAIN","description":"完整展示同一只红色蠕虫的伸展主形象、全部身份结构、接触面与承托关系。","visual_focus":"主形象占最大面积，身份、比例和支撑清楚。","prompt":"本格为红色蠕虫主形象，完整展示伸展身体、前端弯触须、眼点、口部、环节和乳灰腹面，身体落在平整承托面。"},
+    {"number":2,"name":"正视图 FRONT","description":"从身体前端观察同一红色蠕虫，保持完整身体结构和统一接地基线。","visual_focus":"前端轮廓、眼口、触须和腹面关系可读。","prompt":"本格为同一红色蠕虫正视图，完整展示前端轮廓、眼点、口部、弯触须与分节身体，保持与主形象相同长度粗细、颜色、材质和接触面。"},
+    {"number":3,"name":"侧视图 SIDE","description":"严格侧面观察同一红色蠕虫的完整伸展长度、身体高低与腹面贴地关系。","visual_focus":"侧面长度、环节和支撑连续。","prompt":"本格为同一红色蠕虫严格侧视图，完整展示 3 cm 伸展长度、0.6 cm 宽度与高度、连续环节、前端眼口触须和乳灰腹面，保持同一接地基线。"},
+    {"number":4,"name":"后视图 BACK","description":"从尾端方向观察同一红色蠕虫，展示尾节、背部斑纹和身体连接。","visual_focus":"背面斑纹、尾节和环节连续。","prompt":"本格为同一红色蠕虫后视图，展示尾节、背部暗红斑纹、连续环节和身体宽度，不得把正面或侧面镜像后冒充背面，比例和材质与三视图一致。"},
+    {"number":5,"name":"默认微笑 DEFAULT SMILE","description":"同一红色蠕虫保持平静，前端眼口形成克制而可读的微笑状态。","visual_focus":"仅改变眼部与口部张力。","prompt":"本格为同一红色蠕虫默认微笑表情，固定相机、光线和距离，只让眼点与口部产生平静克制的微笑，触须、身体比例和腹面状态保持不变。"},
+    {"number":6,"name":"轻度警觉 ALERT","description":"同一红色蠕虫眼点转向风险来源，触须轻抬，身体保持低伏支撑。","visual_focus":"警觉来自眼点、触须和轻微收紧。","prompt":"本格为同一红色蠕虫轻度警觉表情，眼点朝同一侧观察，弯触须轻抬，前端略收紧，身体仍贴地支撑，不新增眉毛、手臂或夸张眼球。"},
+    {"number":7,"name":"强烈反应 SHOCK","description":"同一红色蠕虫受到突发刺激时前端收缩、眼口大开、身体向后绷紧。","visual_focus":"反应强烈但仍保持原身体结构。","prompt":"本格为同一红色蠕虫强烈反应表情，前端快速收缩、眼点与口部张大、触须弹起、身体向后绷紧，保持眼点数量、环节、材质和真实比例。"},
+    {"number":8,"name":"疲惫拒绝 TIRED REFUSAL","description":"同一红色蠕虫眼点下垂、身体松弛，呈现疲惫且拒绝继续的神情。","visual_focus":"疲惫只改变可动结构。","prompt":"本格为同一红色蠕虫疲惫拒绝表情，眼点下垂、口部松弛、触须低落，身体轻微塌软但仍完整接地，不改变身份轮廓、斑纹和尺寸。"},
+    {"number":9,"name":"待机 IDLE","description":"同一红色蠕虫安静低伏在承托面上，触须和身体保持待机姿态。","visual_focus":"真实接触、重心和静止状态。","prompt":"本格为同一红色蠕虫待机动作，身体低伏、腹面连续贴地、触须自然停在前端，重心稳定，清楚展示支撑与接触阴影。"},
+    {"number":10,"name":"节体蠕动 SEGMENT CRAWL","description":"同一红色蠕虫通过连续体节收缩和伸展向前蠕动。","visual_focus":"环节依次收缩，移动物理成立。","prompt":"本格为同一红色蠕虫节体蠕动动作，环节从前向后依次收缩伸展推动身体，腹面有连续接触，触须和眼口保持身份，不出现足或额外肢体。"},
+    {"number":11,"name":"尾部发力 TAIL PUSH","description":"同一红色蠕虫以尾端支撑发力，前端抬起并保持身体平衡。","visual_focus":"尾端支撑、前端抬升和受力方向清楚。","prompt":"本格为同一红色蠕虫尾部发力动作，尾节压住承托面形成支点，前端抬起，身体呈合理弯曲与重心，不无限拉长也不脱离接触面。"},
+    {"number":12,"name":"蜷缩停顿 CURL PAUSE","description":"同一红色蠕虫身体半蜷，尾端靠近前端，停顿并观察。","visual_focus":"半蜷曲线、接触和停顿可读。","prompt":"本格为同一红色蠕虫蜷缩停顿时作，身体形成自然半蜷曲线，尾端靠近前端，眼点观察外部，所有体节、触须和腹面接触保持连续。"},
+    {"number":13,"name":"眼部与触须 EYE & FEELER","description":"近景展示同一红色蠕虫的眼点、口部与弯触须连接结构。","visual_focus":"身份关键感知结构清楚。","prompt":"本格为同一红色蠕虫眼部与触须细节特写，展示眼点、口部和弯触须与相邻体节的真实连接，保留邻近结构说明位置，不新增眉毛或第二只眼。"},
+    {"number":14,"name":"背部斑点 BACK PATTERN","description":"近景展示同一红色蠕虫背部暗红斑纹、颗粒与环节纹理。","visual_focus":"斑纹分布和材质可核对。","prompt":"本格为同一红色蠕虫背部斑点细节，清楚展示暗红斑纹、细密颗粒和软组织微湿高光，斑纹分布与主形象一致，构图不改变真实身体比例。"},
+    {"number":15,"name":"腹面与尾节 BELLY & TAIL","description":"近景展示同一红色蠕虫乳灰腹面、环节连接与渐细尾节。","visual_focus":"腹面材质、环节和尾端结构一致。","prompt":"本格为同一红色蠕虫腹面与尾节细节，展示乳灰腹面、连续环节、接触面和渐细尾端，保留邻近环节位置，局部放大不改变真实尺寸。"}
+  ],
+  "poster_prompt": "按 character-card-v2 排版一张 16:9 完整角色设定卡。左上使用大号英文角色名、CHARACTER CARD 小标题和包含角色名、定位、性格、特点、关键词的资料栏；左侧放最大主形象，右上横排三视图，右侧中部横排四格表情，左下横排四格动作，右下横排三格细节。分区使用双语标题，每个子图下方放清楚的中文名称标签；文字使用规整字体，保持高可读性并避让主体。",
+  "post_text": {
+    "title": "红色蠕虫 · CHARACTER CARD / 角色设定卡",
+    "subtitle": "角色名、定位、性格、特点、关键词与当前项目 3 cm 尺寸一致",
+    "items": [
+      {"number":1,"name":"主形象 MAIN","caption":"完整主形象。"},
+      {"number":2,"name":"正视图 FRONT","caption":"前端轮廓、眼口、触须与分节身体。"},
+      {"number":3,"name":"侧视图 SIDE","caption":"完整伸展长度、高低与腹面贴地关系。"},
+      {"number":4,"name":"后视图 BACK","caption":"尾节、背部斑纹和连续环节。"},
+      {"number":5,"name":"默认微笑 DEFAULT SMILE","caption":"平静克制的眼口微笑。"},
+      {"number":6,"name":"轻度警觉 ALERT","caption":"眼点观察、触须轻抬和前端收紧。"},
+      {"number":7,"name":"强烈反应 SHOCK","caption":"突发刺激下的收缩、眼口张开和身体绷紧。"},
+      {"number":8,"name":"疲惫拒绝 TIRED REFUSAL","caption":"眼点下垂、触须低落和身体松弛。"},
+      {"number":9,"name":"待机 IDLE","caption":"低伏贴地、重心稳定的静止状态。"},
+      {"number":10,"name":"节体蠕动 SEGMENT CRAWL","caption":"体节依次收缩伸展推动身体。"},
+      {"number":11,"name":"尾部发力 TAIL PUSH","caption":"尾端支撑、前端抬起与合理重心。"},
+      {"number":12,"name":"蜷缩停顿 CURL PAUSE","caption":"半蜷身体、尾端靠近前端的停顿。"},
+      {"number":13,"name":"眼部与触须 EYE & FEELER","caption":"眼点、口部与弯触须连接结构。"},
+      {"number":14,"name":"背部斑点 BACK PATTERN","caption":"暗红斑纹、颗粒与软组织材质。"},
+      {"number":15,"name":"腹面与尾节 BELLY & TAIL","caption":"乳灰腹面、连续环节与渐细尾端。"}
+    ]
+  },
+  "layout": {
+    "profile": "left_top",
+    "caption_style": "under_each_frame",
+    "main_frame": 1,
+    "turnaround_frames": [2,3,4],
+    "expression_frames": [5,6,7,8],
+    "action_frames": [9,10,11,12],
+    "detail_frames": [13,14,15],
+    "hierarchy": "主形象最大，三视图与四表情居中，动作横排，细节特写收尾"
+  },
+  "card_sections": [
+    {"id":"main","heading_zh":"主形象","heading_en":"MAIN","frame_numbers":[1]},
+    {"id":"turnaround","heading_zh":"三视图","heading_en":"TURNAROUND","frame_numbers":[2,3,4]},
+    {"id":"expressions","heading_zh":"表情展示","heading_en":"EXPRESSIONS","frame_numbers":[5,6,7,8]},
+    {"id":"actions","heading_zh":"动作参考","heading_en":"ACTIONS","frame_numbers":[9,10,11,12]},
+    {"id":"details","heading_zh":"细节特写","heading_en":"DETAILS","frame_numbers":[13,14,15]}
+  ],
+  "reference_application": []
+}

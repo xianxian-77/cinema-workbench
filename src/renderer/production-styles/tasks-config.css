@@ -1,0 +1,449 @@
+/* 任务列表、生成服务配置与剪辑面板。 */
+
+.production-tasks {
+  margin-top: var(--sp-7);
+}
+
+.production-task {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4) 0;
+  border-top: 1px solid var(--border-muted);
+}
+
+.production-task strong {
+  margin-right: var(--sp-3);
+  font-size: var(--text-sm);
+}
+
+.production-task p {
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.production-task video {
+  max-width: 500px;
+  max-height: 300px;
+  margin-top: var(--sp-3);
+}
+
+.production-config {
+  display: block;
+}
+
+.production-config-footer {
+  padding: var(--sp-4) 0;
+  border-top: 1px solid var(--border-muted);
+}
+
+.production-config-footer > p {
+  margin: var(--sp-3) 0;
+}
+
+/* ---------------------------------------------------------------- 生成服务 */
+
+.production-service-settings {
+  border-top: 1px solid var(--border-muted);
+}
+
+.production-service-settings > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 52px;
+  font-size: var(--text-base);
+  font-weight: 550;
+  cursor: pointer;
+  list-style: none;
+}
+
+.production-service-settings > summary::-webkit-details-marker {
+  display: none;
+}
+
+.production-service-settings > summary::after {
+  content: "+";
+  width: 16px;
+  color: var(--ink-5);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  text-align: center;
+}
+
+.production-service-settings[open] > summary::after {
+  content: "−";
+}
+
+.production-service-settings > summary small {
+  margin-left: auto;
+  color: var(--ink-5);
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+.production-service-fields {
+  max-width: 700px;
+  padding: 0 0 var(--sp-5);
+}
+
+.production-service-fields > .production-field:first-child {
+  margin-top: 0;
+}
+
+.production-service-fields .button-row {
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+
+.wechat-status {
+  margin: var(--sp-2-5) 0 var(--sp-3);
+  color: var(--ink-4);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.wechat-connection {
+  padding-top: var(--sp-1);
+}
+
+.wechat-qr {
+  width: 256px;
+  max-width: 100%;
+  background: var(--paper);
+}
+
+.wechat-qr img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wechat-qr-expired img {
+  opacity: 0.3;
+}
+
+.production-config-unsaved,
+.production-edit-unsaved {
+  margin-left: var(--sp-3);
+  color: var(--warn);
+  font-size: var(--text-sm);
+}
+
+.production-editing-panel .production-edit-toolbar {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+
+/* ---------------------------------------------------------------- OpenFilm */
+
+.production-openfilm-panel {
+  min-height: 420px;
+}
+
+.production-openfilm-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin: 0 0 var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--warn-line);
+  border-radius: var(--r-sm);
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: var(--text-md);
+}
+
+.production-openfilm-notice span {
+  flex: 1;
+  line-height: var(--leading-normal);
+}
+
+.production-openfilm-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2-5);
+  min-height: 180px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-md);
+  color: var(--ink-5);
+  font-size: var(--text-md);
+}
+
+.production-openfilm-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.production-openfilm-summary > div {
+  display: grid;
+  gap: var(--sp-0-75);
+}
+
+.production-openfilm-summary strong {
+  color: var(--ink-1);
+  font-size: var(--text-xl);
+  font-variant-numeric: tabular-nums;
+}
+
+.production-openfilm-summary span:not(.production-shot-state) {
+  color: var(--ink-5);
+  font-size: var(--text-sm);
+}
+
+.production-openfilm-summary-state {
+  align-content: center;
+  justify-items: end;
+}
+
+.production-openfilm-sequence {
+  display: flex;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-0-5) var(--sp-3);
+  overflow-x: auto;
+}
+
+.production-openfilm-clip {
+  display: grid;
+  flex: 0 0 150px;
+  gap: var(--sp-1-25);
+  min-height: 75px;
+  padding: var(--sp-2-5);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+}
+
+.production-openfilm-clip.is-warning {
+  border-color: var(--warn-line);
+  background: var(--warn-soft);
+}
+
+.production-openfilm-clip small,
+.production-openfilm-clip span {
+  color: var(--ink-5);
+  font-size: var(--text-xs);
+}
+
+.production-openfilm-clip strong {
+  overflow: hidden;
+  color: var(--ink-1);
+  font-size: var(--text-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.production-openfilm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: var(--sp-1) 0 var(--sp-4);
+}
+
+.production-openfilm-frame {
+  min-height: 540px;
+  margin-top: var(--sp-4);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-inverse);
+}
+
+.production-openfilm-frame webview {
+  display: flex;
+  width: 100%;
+  height: 540px;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------- 剪辑面板 */
+
+.production-card.production-editing-panel {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.production-editor-surface {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--paper);
+}
+
+.production-timeline-lane {
+  padding: var(--sp-4) var(--sp-4) 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.production-editor-surface .production-visual-timeline {
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0 0;
+  padding: 0 0 var(--sp-4);
+}
+
+.production-editor-surface .production-timeline-cell {
+  min-width: 112px;
+}
+
+.production-editor-surface .production-timeline-time {
+  margin-bottom: var(--sp-1-5);
+  color: var(--ink-5);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.production-editor-surface .production-timeline-track {
+  min-height: 58px;
+  padding: var(--sp-2-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink-2);
+}
+
+.production-editor-surface .production-timeline-track.selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.production-editor-surface .production-timeline-track strong {
+  font-size: var(--text-sm);
+  font-weight: 550;
+}
+
+.production-editor-surface .production-clip-inspector {
+  grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--sp-6);
+  padding: var(--sp-5);
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+}
+
+.production-editor-surface .production-clip-preview video {
+  display: block;
+  border-radius: var(--r-sm);
+  background: var(--surface-inverse);
+}
+
+.production-editor-surface .production-clip-preview small {
+  color: var(--ink-5);
+  font-size: var(--text-xs);
+}
+
+.production-editor-surface .production-clip-inspector h3 {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.production-editor-surface .production-clip-inspector .production-field {
+  margin: var(--sp-2-5) 0 0;
+}
+
+.production-edit-toolbar h2 {
+  margin: 0 0 var(--sp-1-25);
+}
+
+.production-edit-toolbar p {
+  margin: 0;
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+}
+
+.production-edit-toolbar > .button-row {
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+.production-timeline-shortcuts {
+  margin: 0;
+  color: var(--ink-5);
+  font-size: var(--text-xs);
+}
+
+.production-edit-output {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(200px, 1fr);
+  align-items: start;
+  gap: var(--sp-3) var(--sp-6);
+  margin: 0;
+  padding: var(--sp-4) var(--sp-5);
+  border-top: 1px solid var(--border-muted);
+}
+
+.production-edit-output > .production-field {
+  margin: 0;
+}
+
+.production-edit-music summary {
+  padding: var(--sp-0-75) 0;
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.production-edit-music .production-two {
+  grid-template-columns: minmax(0, 1fr) 80px;
+  gap: var(--sp-3);
+}
+
+.production-edit-music .production-field {
+  margin: var(--sp-3) 0 0;
+}
+
+@media (max-width: 700px) {
+  .production-openfilm-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .production-openfilm-summary-state {
+    grid-column: 1 / -1;
+    justify-items: start;
+  }
+
+  .production-openfilm-notice {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .production-openfilm-notice .button {
+    width: 100%;
+  }
+
+  .production-openfilm-frame,
+  .production-openfilm-frame webview {
+    min-height: 420px;
+    height: 420px;
+  }
+
+  .production-edit-output {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--sp-4);
+  }
+
+  .production-edit-toolbar > .button-row {
+    width: 100%;
+  }
+
+  .production-editor-surface .production-clip-inspector {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+    padding: var(--sp-4);
+  }
+}

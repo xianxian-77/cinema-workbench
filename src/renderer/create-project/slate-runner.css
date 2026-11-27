@@ -1,0 +1,48 @@
+.slate-runway {
+  flex:0 0 38px; align-self:stretch; margin:0 26px 5px 20px; height:38px; min-width:0; position:relative;
+  overflow:hidden; pointer-events:none; --run-distance:0px; --roll-angle:-1440deg; --run-cycle:8s;
+}
+.slate-runner {position:absolute;left:var(--run-inset);bottom:0;width:var(--runner-size);height:var(--runner-size);}
+.runner-turn,.runner-body,.runner-body svg {display:block;width:100%;height:100%;}
+.runner-turn {transform-origin:50% 55%;}.runner-body {transform-origin:96% 77%;}
+.runner-wall {position:absolute;right:var(--wall-inset);bottom:2px;width:var(--wall-width);height:27px;}
+.runner-impact {position:absolute;right:calc(var(--wall-inset) + 5px);bottom:23px;width:14px;height:12px;opacity:0;}
+.runner-tuck,.runner-stride {opacity:0;}
+@media(prefers-reduced-motion:no-preference){
+  .slate-runner {animation:slate-run-path var(--run-cycle) linear infinite;}
+  .runner-turn {animation:slate-roll-turn var(--run-cycle) linear infinite;}
+  .runner-body {animation:slate-bump var(--run-cycle) linear infinite;}
+  .runner-leg {transform-box:fill-box;transform-origin:50% 0%;animation:slate-leg 270ms ease-in-out infinite alternate;}
+  .runner-leg.fore {animation-direction:alternate-reverse;}
+  .runner-rest {animation:slate-rest var(--run-cycle) steps(1,end) infinite;}
+  .runner-stride {animation:slate-stride var(--run-cycle) steps(1,end) infinite;}
+  .runner-tuck {animation:slate-tuck var(--run-cycle) steps(1,end) infinite;}
+  .runner-wall {animation:slate-wall-tap var(--run-cycle) linear infinite;}
+  .runner-impact {animation:slate-impact-flash var(--run-cycle) steps(1,end) infinite;}
+  .slate-runway:not([data-playing=true]) * {animation-play-state:paused;}
+}
+@keyframes slate-run-path {
+  0%,7% {transform:translateX(0);animation-timing-function:cubic-bezier(.36,0,.84,.76);}
+  17% {transform:translateX(calc(var(--run-distance) * .15));animation-timing-function:linear;}
+  48%,54% {transform:translateX(var(--run-distance));animation-timing-function:cubic-bezier(.28,0,.2,1);}
+  88%,100% {transform:translateX(0);}
+}
+@keyframes slate-roll-turn {
+  0%,54% {transform:rotate(0);animation-timing-function:cubic-bezier(.28,0,.2,1);}
+  88%,100% {transform:rotate(var(--roll-angle));}
+}
+@keyframes slate-bump {
+  0%,7%,44%,47% {transform:scale(1);}
+  12%,41% {transform:rotate(4deg);}
+  49% {transform:translateY(1px) scale(.78,1.10);}
+  52% {transform:translateY(-2px) scale(1.04,.97);}
+  55%,86%,100% {transform:scale(1);}
+  88% {transform:scale(1.06,.92);}
+  92% {transform:scale(1);}
+}
+@keyframes slate-leg {from{transform:rotate(-19deg);}to{transform:rotate(21deg);}}
+@keyframes slate-stride {0%,49%{opacity:0;}7%{opacity:1;}}
+@keyframes slate-rest {0%,90%{opacity:1;}7%{opacity:0;}}
+@keyframes slate-tuck {0%,90%{opacity:0;}49%{opacity:1;}}
+@keyframes slate-wall-tap {0%,48%,53%,100%{transform:translateX(0);}49.5%{transform:translateX(2px);}}
+@keyframes slate-impact-flash {0%,51%,100%{opacity:0;}48%{opacity:1;}}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ec"><title>源筑映画 · 制片室</title><link rel="stylesheet" href="studio.css"></head>
+<body>
+<header class="mast"><div class="brand"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#284538"/><g stroke="#fff6d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m8 16 22-5 1 5-22 5zM9 21h22v9H9zM14 15l4 4m4-6 4 4"/></g></svg>源筑映画</div><span class="mast-sep"></span><span class="muted">制作工作区</span><span class="badge"><i></i>空间导航原型</span></header>
+<main>
+<section id="room"><div class="heading"><div><div class="kicker">STUDIO ATLAS　<span>/　01</span></div><h1>制片室</h1></div><p>从一页剧本，到一部短片。<br><strong>点选工位，让导演带你入场。</strong></p></div>
+<div class="board">
+<div class="figure"><svg id="map" viewBox="0 0 1671 941" aria-label="等轴测制片室，点击家具前往对应工作区">
+<defs>
+<linearGradient id="coat" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#abc69e"/><stop offset=".5" stop-color="#5b8b71"/><stop offset="1" stop-color="#305744"/></linearGradient>
+<radialGradient id="skin" cx=".36" cy=".3" r=".85"><stop stop-color="#ffe6bd"/><stop offset=".74" stop-color="#efbf91"/><stop offset="1" stop-color="#bb8763"/></radialGradient>
+<linearGradient id="hat" x2=".75" y2="1"><stop stop-color="#f1c984"/><stop offset=".58" stop-color="#cb9759"/><stop offset="1" stop-color="#91603e"/></linearGradient>
+<g id="director"><g class="leg l"><path d="M-10 -24l-1 18h9l4-17" fill="#4a5453"/><path d="M-12 -9q4 3 11 1l1 5q-3 4-15 2-4-2 3-8z" fill="#654735"/></g><g class="leg r"><path d="M2 -24l2 18h9l-1-18" fill="#414b4b"/><path d="M4 -8q5 2 9-1 9 4 7 8-9 2-17-1z" fill="#664a39"/></g>
+<g class="torso"><path d="M-18 -43q-3-10 6-16 7-3 13 2l-2 23-13 1z" fill="#95603a"/><path d="M-13-55q15-13 26 2l3 29q-12 8-30 0z" fill="url(#coat)" stroke="#557054" stroke-width="1.4"/><path d="m-8-55 16 27" stroke="#c59361" stroke-width="4"/><path d="M10-48q8 2 8 13l-5 4-7-4" fill="url(#coat)"/><circle cx="16" cy="-33" r="4.8" fill="url(#skin)"/><path d="M-18-79q-4-16 17-20 18-1 21 17l-4 18-28 6z" fill="#684932"/><path d="M-14-78q3-17 21-13 13 3 12 13l2 6q1 3-3 3-1 14-16 12-15-1-16-21z" fill="url(#skin)"/><path d="M-16-83q8-10 26-8 3 9-5 13l-1-5q-3 8-12 11l-2-3-2 8-5-2z" fill="#684832"/><circle cx="12" cy="-75" r="1.7" fill="#392e25"/><path d="M9-65q3 2 6-1" fill="none" stroke="#aa7259" stroke-width="1.3"/><path d="M-20-87q-3-18 18-20 16-2 20 14l6 3q-1 5-19 4l-21 5z" fill="url(#hat)" stroke="#a67747" stroke-width="1.2"/><path d="M-18-88q17-7 32-5" fill="none" stroke="#f6d798" stroke-width="2"/></g></g>
+<clipPath id="cabinet"><path d="M530 490 Q529 463 562 449Q579 442 604 452L684 479Q718 489 718 523L718 572Q727 574 717 598L705 603 696 679 674 706 533 646 529 630Z"/></clipPath>
+</defs>
+<image id="scenery" href="studio.webp" width="1671" height="941"/>
+<path id="trail" fill="none" stroke="#fff8df" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" opacity=".95"/>
+<g id="goal" visibility="hidden"><ellipse rx="23" ry="9" fill="#fff5d6" stroke="#42684d" stroke-width="3"/><ellipse rx="9" ry="3.5" fill="#557453"/></g>
+<g id="actor"><ellipse rx="18" ry="6" fill="#513b27" opacity=".26"/><g id="pose"><use href="#director"/></g></g>
+<use id="cover" href="#scenery" clip-path="url(#cabinet)" visibility="hidden" pointer-events="none"/>
+<g id="targets"></g></svg>
+<div class="corner"><span class="dot"></span> FLOOR 01</div><div class="plate">YZ　/　STUDIO No. 01</div></div>
+<div class="status"><span class="live"><i></i>导演位置</span><b id="where" aria-live="polite">入口</b><span id="hint">选择工位后出发</span></div></div>
+<nav id="stations" aria-label="六个制作工位"></nav>
+<div class="foot"><span>YUANZHU PICTURES　·　STUDIO ATLAS</span><span>数字键 1–6 前往工位　/　Esc 停步</span></div>
+</section>
+<section id="page" hidden tabindex="-1" aria-label="工位页面"></section>
+</main><script src="studio.js"></script></body></html>

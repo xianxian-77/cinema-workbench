@@ -1,0 +1,115 @@
+/* Paper and ink move within the image plane while its task is running. */
+.asset-generation-canvas {
+  --canvas-tint: var(--desk-teal);
+  --canvas-secondary: var(--desk-lilac);
+  position: relative;
+  isolation: isolate;
+  display: block;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  pointer-events: none;
+  contain: paint;
+}
+.asset-generation-canvas[data-kind=prompt] {
+  --canvas-tint: var(--desk-lilac);
+  --canvas-secondary: var(--desk-pink);
+}
+.asset-generation-canvas > .asset-canvas-wash {
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(118deg,
+    var(--paper) 10%,
+    color-mix(in srgb, var(--canvas-tint) 34%, var(--paper)) 38%,
+    color-mix(in srgb, var(--canvas-secondary) 70%, var(--paper)) 63%,
+    color-mix(in srgb, var(--desk-sun) 20%, var(--paper)) 84%);
+  animation: asset-canvas-wash 8.8s ease-in-out infinite alternate;
+}
+.asset-generation-canvas > .asset-canvas-sheet {
+  position: absolute;
+  width: 53%;
+  height: 51%;
+  left: 25%;
+  top: 23%;
+  border: var(--sp-0-25) solid color-mix(in srgb, var(--desk-line) 24%, transparent);
+  border-radius: var(--r-xs);
+}
+.asset-generation-canvas > .asset-canvas-sheet-back {
+  background: color-mix(in srgb, var(--canvas-secondary) 54%, transparent);
+  transform: translate(-9%, -2%) rotate(-9deg);
+  animation: asset-canvas-paper-back 6.4s ease-in-out infinite alternate;
+}
+.asset-generation-canvas > .asset-canvas-sheet-front {
+  background: color-mix(in srgb, var(--paper) 46%, transparent);
+  transform: translate(4%, 5%) rotate(5deg);
+  animation: asset-canvas-paper-front 6.4s ease-in-out -.8s infinite alternate;
+}
+.asset-generation-canvas > .asset-canvas-contour {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--desk-line);
+  stroke-width: .7;
+  stroke-linecap: square;
+}
+.asset-canvas-outline {
+  opacity: .28;
+  stroke-dasharray: 160 300;
+  animation: asset-canvas-outline 8s linear infinite;
+}
+.asset-canvas-trace {
+  opacity: .34;
+  animation: asset-canvas-trace 4.4s ease-in-out infinite alternate;
+}
+.asset-canvas-register {opacity: .22;}
+.asset-canvas-pixel {stroke-width: .6;}
+.asset-canvas-pixel-one {
+  fill: var(--canvas-tint);
+  animation: asset-canvas-pixel-one 5.2s ease-in-out infinite alternate;
+}
+.asset-canvas-pixel-two {
+  fill: var(--desk-sun);
+  animation: asset-canvas-pixel-two 5.2s ease-in-out -2.6s infinite alternate;
+}
+.asset-generation-canvas.is-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+}
+.asset-generation-canvas.is-overlay > .asset-canvas-wash {opacity: .19;}
+.asset-generation-canvas.is-overlay > .asset-canvas-sheet {opacity: .2;}
+.asset-generation-canvas.is-overlay > .asset-canvas-contour {opacity: .45;}
+.asset-generation-canvas[data-playing=false] * {animation-play-state: paused;}
+@keyframes asset-canvas-wash {
+  from {transform: translate(-8%, -3%) rotate(-6deg);}
+  to {transform: translate(8%, 4%) rotate(5deg);}
+}
+@keyframes asset-canvas-paper-back {
+  from {transform: translate(-9%, -2%) rotate(-9deg);}
+  to {transform: translate(-1%, 8%) rotate(-3deg);}
+}
+@keyframes asset-canvas-paper-front {
+  from {transform: translate(4%, 5%) rotate(5deg);}
+  to {transform: translate(9%, -4%) rotate(9deg);}
+}
+@keyframes asset-canvas-outline {to {stroke-dashoffset: -460;}}
+@keyframes asset-canvas-trace {
+  from {transform: translateY(4px);opacity: .2;}
+  to {transform: translateY(-4px);opacity: .38;}
+}
+@keyframes asset-canvas-pixel-one {
+  0%, 15% {transform: translate(0, 0);}
+  85%, 100% {transform: translate(0, 54px);}
+}
+@keyframes asset-canvas-pixel-two {
+  0%, 15% {transform: translate(0, 0);}
+  85%, 100% {transform: translate(-62px, 0);}
+}
+@media (prefers-reduced-motion: reduce) {
+  .asset-generation-canvas[data-kind] * {animation: none;}
+  .asset-canvas-outline {stroke-dasharray: none;}
+}

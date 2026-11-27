@@ -1,0 +1,7 @@
+.frame-automation-budget{margin-top:8px;min-width:0}
+.frame-automation-budget form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;max-width:680px}
+.frame-automation-budget form>p,.frame-automation-budget form>.button{grid-column:1/-1}
+.frame-automation-budget .frame-field{min-width:0;display:grid;gap:4px}
+.frame-automation-budget input{width:100%;min-width:0;box-sizing:border-box}
+.frame-automation-budget small{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:1000px){.frame-automation-budget form{grid-template-columns:minmax(0,1fr)}}

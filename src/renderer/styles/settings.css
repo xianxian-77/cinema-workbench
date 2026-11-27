@@ -1,0 +1,324 @@
+/* 设置页。 */
+
+.settings-page {
+  max-width: 1040px;
+  margin-inline: auto;
+  color: var(--ink-2);
+}
+
+.settings-page .page-heading {
+  margin-bottom: var(--sp-5);
+}
+
+.settings-page h1 {
+  font-size: var(--text-2xl);
+}
+
+.settings-layout {
+  display: block;
+}
+
+.settings-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.settings-group {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--paper);
+}
+
+.settings-group > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-height: 58px;
+  padding: var(--sp-4) var(--sp-5);
+  cursor: pointer;
+  list-style: none;
+  transition: background var(--dur) var(--ease);
+}
+
+.settings-group > summary:hover {
+  background: var(--surface);
+}
+
+.settings-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings-group > summary::after {
+  content: "+";
+  color: var(--ink-5);
+  font-size: var(--text-xl);
+}
+
+.settings-group[open] > summary::after {
+  content: "−";
+}
+
+.settings-group > summary h2 {
+  font-size: var(--text-md);
+}
+
+.settings-group > summary > span {
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--ink-5);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-group-body {
+  padding: 0 var(--sp-5) var(--sp-5);
+  border-top: 1px solid var(--border-muted);
+}
+
+.settings-group-body > .field:first-child {
+  margin-top: var(--sp-5);
+}
+
+.settings-page .field {
+  margin: var(--sp-4) 0;
+}
+
+.settings-page .field-label {
+  color: var(--ink-3);
+}
+
+.settings-page .field-hint {
+  color: var(--ink-5);
+  line-height: var(--leading-normal);
+}
+
+.settings-group-title {
+  padding: var(--sp-5) var(--sp-5) 0;
+  font-size: var(--text-md);
+}
+
+.settings-production-block .production-config {
+  padding: 0 var(--sp-5);
+}
+
+.settings-production-block .production-service-settings:first-child {
+  border-top: 0;
+}
+
+.settings-nas-block {
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--border-muted);
+}
+
+.storage-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  padding: 0 0 var(--sp-3);
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+}
+
+.storage-note svg {
+  margin-top: var(--sp-0-75);
+}
+
+.capability-tests {
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border-muted);
+}
+
+.capability-tests > small {
+  display: block;
+  margin-top: var(--sp-2);
+  color: var(--ink-5);
+  font-size: var(--text-sm);
+}
+
+.test-result {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--success-line);
+  border-radius: var(--r-sm);
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.test-result.failed {
+  border-color: var(--danger-line);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.test-result strong,
+.test-result p {
+  font-size: var(--text-sm);
+}
+
+.test-result strong {
+  font-weight: 600;
+}
+
+.path-field {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.path-field input {
+  min-width: 0;
+  font-size: var(--text-md);
+}
+
+.path-field .button {
+  flex-shrink: 0;
+}
+
+.nas-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+}
+
+.nas-actions > span {
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.nas-picker-controls {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-2);
+}
+
+.nas-picker-controls select {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-base);
+}
+
+.nas-picker-controls .button {
+  flex-shrink: 0;
+}
+
+.nas-picker-path {
+  margin-top: var(--sp-2);
+  color: var(--ink-5);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.nas-manual-path {
+  margin-top: var(--sp-3);
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+}
+
+.nas-manual-path summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.nas-manual-path input {
+  width: 100%;
+  margin-top: var(--sp-2);
+}
+
+.settings-save {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-2) 0;
+}
+
+.settings-save > span {
+  color: var(--warn);
+  font-size: var(--text-sm);
+}
+
+.dependency-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  max-width: 640px;
+  margin: var(--sp-5) 0 0;
+}
+
+.dependency-list > div {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--text-sm);
+}
+
+.dependency-list strong {
+  flex: 1;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.dependency-list > div > span:last-child {
+  color: var(--ink-5);
+}
+
+.dependency-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--warn);
+}
+
+.dependency-dot.ready {
+  background: var(--accent-muted);
+}
+
+.warning-text {
+  margin-top: var(--sp-4);
+  color: var(--warn);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+@media (max-width: 680px) {
+  .settings-group > summary {
+    gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .settings-group > summary > span {
+    max-width: 46%;
+  }
+
+  .settings-group-body {
+    padding: 0 var(--sp-4) var(--sp-4);
+  }
+
+  .settings-group-title {
+    padding-inline: var(--sp-4);
+  }
+
+  .settings-production-block .production-config {
+    padding-inline: var(--sp-4);
+  }
+
+  .settings-save {
+    flex-wrap: wrap;
+  }
+
+  .settings-save > .button {
+    margin-left: auto;
+  }
+}

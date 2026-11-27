@@ -1,0 +1,12 @@
+{
+  "candidateCount": 8,
+  "targetDurationSec": 7200,
+  "scriptChars": 100000,
+  "instructionChars": 100000,
+  "promptChars": 100000,
+  "requestChars": 600000,
+  "revisionNoteChars": 1500,
+  "narrativeItems": 1000,
+  "referenceLibraryItems": 1000,
+  "referenceSelectionItems": 48
+}

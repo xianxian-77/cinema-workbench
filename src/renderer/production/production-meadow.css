@@ -1,0 +1,35 @@
+.production-meadow { position:relative; display:flex; justify-content:flex-end; align-items:flex-end; margin:16px 0 0; pointer-events:none; user-select:none; }
+.production-meadow svg { width:min(420px,100%); height:auto; display:block; }
+@media(prefers-reduced-motion:no-preference) {
+ .meadow-robot-walk { animation:yard-walk 9s linear infinite; }
+ .meadow-robot-facing { animation:yard-face 9s linear infinite; }
+ .meadow-robot-bend { animation:yard-bend 9s ease-in-out infinite; }
+ .meadow-claw { transform-origin:9px -16px; animation:yard-reach 9s ease-in-out infinite; }
+ .meadow-gear-route { animation:yard-gear 9s linear infinite; }
+ .meadow-gear-turn { animation:yard-spin 9s linear infinite; }
+ .meadow-bin-lid { transform-origin:12px -25px; animation:yard-lid 9s ease-in-out infinite; }
+ .meadow-sheep-walk { animation:yard-graze 11s ease-in-out infinite; }
+ .meadow-sheep-facing { animation:yard-graze-facing 11s linear infinite; }
+ .meadow-sheep-head { transform-origin:10px -14px; animation:yard-nibble 11s ease-in-out infinite; }
+ .production-meadow[data-playing=false] *,body:has(.script-dialog) .production-meadow * { animation-play-state:paused; }
+}
+@keyframes yard-walk {
+ 0%,5%,98%,100% { transform:translate(0,0); } 10% { transform:translate(15px,-2px); } 16% { transform:translate(35px,0); }
+ 22%,37% { transform:translate(54px,0); } 44% { transform:translate(73px,-1px); } 52%,71% { transform:translate(98px,0); }
+ 77% { transform:translate(75px,-2px); } 84% { transform:translate(50px,0); } 90% { transform:translate(26px,-2px); }
+}
+@keyframes yard-face { 0%,69% { transform:scaleX(1); } 69.1%,96% { transform:scaleX(-1); } 96.1%,100% { transform:scaleX(1); } }
+@keyframes yard-bend { 0%,22%,35%,100% { transform:none; } 27%,31% { transform:translate(2px,3px) rotate(14deg); } }
+@keyframes yard-reach { 0%,21%,36%,51%,66%,100% { transform:rotate(0); } 27%,31% { transform:rotate(50deg); } 55%,59% { transform:rotate(-36deg); } }
+@keyframes yard-gear {
+ 0%,30%,100% { transform:translate(0,0); opacity:1; } 36%,37% { transform:translate(1px,-13px); opacity:1; }
+ 44% { transform:translate(20px,-14px); } 52%,54% { transform:translate(45px,-13px); }
+ 59% { transform:translate(61px,-33px); } 63% { transform:translate(74px,-33px); } 67% { transform:translate(84px,-20px); opacity:1; }
+ 69%,78% { transform:translate(84px,-5px); opacity:0; } 79% { transform:translate(0,-70px); opacity:0; }
+ 81% { transform:translate(0,-66px); opacity:1; } 91% { transform:translate(0,0); } 94% { transform:translate(0,-5px); } 97% { transform:translate(0,0); }
+}
+@keyframes yard-spin { 0%,54% { transform:none; } 69%,79% { transform:rotate(240deg); } 97%,100% { transform:rotate(360deg); } }
+@keyframes yard-lid { 0%,54%,75%,100% { transform:none; } 61%,69% { transform:rotate(42deg); } }
+@keyframes yard-graze { 0%,7%,94%,100% { transform:translate(0,0); } 15% { transform:translate(10px,-1px); } 32%,58% { transform:translate(38px,0); } 73% { transform:translate(22px,-1px); } }
+@keyframes yard-graze-facing { 0%,55% { transform:scaleX(1); } 55.1%,96% { transform:scaleX(-1); } 96.1%,100% { transform:scaleX(1); } }
+@keyframes yard-nibble { 0%,30%,52%,83%,100% { transform:none; } 36%,44%,90% { transform:rotate(44deg) translateY(2px); } 40%,48%,94% { transform:rotate(31deg); } }

@@ -1,0 +1,31 @@
+button.removal-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-inline-size:28px;
+  min-block-size:28px;
+  padding:4px 6px;
+  color:#000;
+  background:#fff;
+  border:1px solid #000;
+  border-radius:0;
+  box-shadow:0 0 0 1px #fff;
+}
+button.removal-button > svg {
+  flex:none;
+}
+button.removal-button:not(:disabled):not([aria-disabled="true"]):is(:hover,:focus-visible) {
+  color:#fff;
+  background:#000;
+  border-color:#fff;
+  box-shadow:0 0 0 1px #000;
+}
+button.removal-button:focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:-4px;
+}
+button.removal-button:is(:disabled,[aria-disabled="true"]) {
+  cursor:default;
+  opacity:.52;
+}

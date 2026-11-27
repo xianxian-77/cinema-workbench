@@ -1,0 +1,112 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { Store } from '../src/main/core/store';
+import { frameStages, type FrameState } from '../src/shared/frame-types';
+import { frameWorkflow, frameStageProgress, frameStageUnlocked, frameAvailableStage, frameLegacyPanel } from '../src/shared/frame-workflow';
+import { framePreviousSegment, framePreviousVideoReady } from '../src/shared/frame-program';
+import type { ProductionProject, ProductionTask } from '../src/shared/production-types';
+import type { ProductionRuntime } from '../src/main/production/contracts';
+import { frameWorkflowProgress } from '../src/main/production/frame/state';
+import { readFrameState } from '../src/main/production/handlers/frame';
+import { summarizeFrameProjection } from '../src/main/production/frame/summary';
+import { stageState } from '../src/main/production/assistant-stage-state';
+import { videoBlockReason } from '../src/renderer/production/frame/model';
+import { videoSequenceStatus } from '../src/renderer/production/frame/media-activity';
+import { projectContents } from '../src/main/production/assistant-results';
+import { frameProgramDependencySignature } from '../src/main/production/frame/dependencies';
+import { migrateLegacyFrameProjects } from '../src/main/production/frame/legacy-migration';
+function projectFixture(): ProductionProject {
+    return { id: 'project', title: 'contract', brief: '', styleGoal: '', aspectRatio: '16:9', script: 'A person opens a book.', scriptRevisions: [], references: [], assets: [{ id: 'hero', kind: 'character', name: 'person', description: 'person', prompt: 'person', adoptedRevisionId: 'r1', revisions: [{ id: 'r1', number: 1, imagePath: '/fixture/person.png', prompt: 'person', changeRequest: '', createdAt: '' }] }], shots: [{ id: 'shot', order: 1, title: 'book', scriptSegment: 'A person opens a book.', duration: 4, assetIds: ['hero'], prompt: 'book', stale: false }], timeline: [], musicVolume: 1, createdAt: '', updatedAt: '', frame: { version: 1, programs: [] } };
+}
+test('current signatures drive readiness while navigation stays open', () => {
+    const signatures = Object.fromEntries(frameStages.map(stage => [stage, 'current:' + stage]));
+    assert.deepEqual(frameWorkflow.map(stage => stage.id), frameStages);
+    assert.deepEqual(frameStages.map(frameLegacyPanel), [0, 2, 1, 3, 3, 4]);
+    const frame = { version: 1 as const, programs: [] };
+    const progress = frameStageProgress(frame, signatures);
+    const empty = frameStageProgress(frame, {});
+    frameStages.forEach(stage => {
+        assert.equal(progress.ready[stage], true, 'current content makes the stage usable');
+        assert.equal(empty.ready[stage], false);
+        assert.equal(frameStageUnlocked(empty, stage), true);
+        assert.equal(frameAvailableStage(empty, stage), stage);
+    });
+    assert.equal(frameStageUnlocked(undefined, 'script'), true);
+    assert.equal(frameStageUnlocked(undefined, 'edit'), true);
+});
+test('service detail, list summary and assistant consume the same stage contract without converting automatic checks to human approval', async (context) => {
+    const directory = await mkdtemp(path.join(os.tmpdir(), 'frame-contract-')), store = new Store(directory);
+    context.after(async () => { store.close(); await rm(directory, { recursive: true, force: true }); });
+    const project = projectFixture();
+    const runtime = { store, getProject: () => project } as unknown as ProductionRuntime;
+    const expected = frameWorkflowProgress(project), detail = readFrameState(runtime, project);
+    assert.deepEqual(detail.ready, expected.ready);
+    assert.equal(detail.breakdownAvailable, true);
+    assert.deepEqual(stageState(project).steps.map(step => step.done), frameStages.map(stage => detail.ready?.[stage] ?? false));
+    assert.ok(stageState(project).nextActions[0]?.includes('方案选择'));
+    assert.ok(!stageState(project).nextActions[0]?.includes('人工确认'));
+    assert.equal(summarizeFrameProjection(structuredClone(project), [], directory, project.id).nextStage, frameLegacyPanel('prompts'));
+    project.script += ' The book closes.';
+    assert.equal(readFrameState(runtime, project).breakdownAvailable, true);
+    assert.equal(readFrameState(runtime, project).ready?.assets, true);
+    assert.equal(summarizeFrameProjection(structuredClone(project), [], directory, project.id).nextStage, frameLegacyPanel('prompts'));
+});
+test('independent video status and generation guards agree while continuity uses the last readable predecessor video', () => {
+    const [first, second] = [1, 2].map(order => ({ id: 's' + order, title: 'segment', order, duration: 4, prompt: 'complete prompt', sourceShotIds: [], referenceAssetIds: [] }));
+    const state: FrameState = { frame: { version: 1, programs: [] }, signatures: {}, ready: { script: true, shots: true, assets: true, prompts: true, video: false, edit: false }, program: { id: 'p', revision: 1, inputSignature: 'source', scriptText: 'story', notes: '', createdAt: '', segments: [first, second] }, readySegmentIds: [] };
+    assert.equal(videoSequenceStatus(state, second, []).label, '待上段采用');
+    assert.ok(videoBlockReason(state, second, []));
+    Object.assign(second, { continuityMode: 'independent' });
+    assert.equal(framePreviousSegment(state.program!, second), undefined);
+    assert.equal(framePreviousVideoReady(state, second, []), true);
+    assert.equal(videoBlockReason(state, second, []), '');
+    assert.equal(videoSequenceStatus(state, second, []).label, '可生成');
+    Object.assign(second, { continuityMode: 'previous' });
+    Object.assign(first, { adoptedTaskId: 'old' });
+    const task = { id: 'old', projectId: 'project', kind: 'video', targetId: first.id, status: 'completed', filePath: '/old.mp4' } as ProductionTask;
+    assert.equal(framePreviousVideoReady(state, second, [task]), true, 'a retained readable tail remains usable even when the predecessor is awaiting an updated result');
+    state.readySegmentIds = [first.id];
+    assert.equal(videoBlockReason(state, second, [task]), '');
+    state.ready = { ...state.ready!, prompts: false };
+    assert.equal(videoBlockReason(state, second, [task]), '');
+    assert.equal(state.ready!.prompts, false);
+});
+test('assistant reports v2 program validity by its dependencies rather than an unrelated full asset-stage hash', async (context) => {
+    const directory = await mkdtemp(path.join(os.tmpdir(), 'frame-program-report-')), store = new Store(directory);
+    context.after(async () => { store.close(); await rm(directory, { recursive: true, force: true }); });
+    const project = projectFixture();
+    const program = { id: 'program', revision: 1, inputSignature: 'old-stage-hash', scriptText: project.script, notes: '', createdAt: '', segments: [{ id: 's', order: 1, title: 'segment', duration: 4, prompt: 'prompt', sourceShotIds: ['shot'], referenceAssetIds: ['hero'] }] };
+    project.frame!.programs = [program];
+    project.frame!.selectedProgramId = program.id;
+    Object.assign(program, { dependencySignature: frameProgramDependencySignature(project, program) });
+    const runtime = { store } as unknown as ProductionRuntime;
+    assert.ok(projectContents(runtime, project, 'progress').includes('方案选择已有当前方案'));
+    assert.ok(!projectContents(runtime, project, 'progress').includes('内容已变化'));
+    project.assets[0].prompt = 'changed reference';
+    assert.ok(projectContents(runtime, project, 'progress').includes('方案选择已选方案来源与当前内容不同，可回看或按原方案重制'));
+});
+test('legacy migration archives each original once and removes inherited board references only within their project group', async (context) => {
+    const directory = await mkdtemp(path.join(os.tmpdir(), 'frame-legacy-group-')), store = new Store(directory);
+    context.after(async () => { store.close(); await rm(directory, { recursive: true, force: true }); });
+    const owner = projectFixture();
+    owner.assets.push({ ...structuredClone(owner.assets[0]), id: 'board', purpose: 'storyboard' as never });
+    const child = { ...structuredClone(owner), id: 'child', parentProjectId: owner.id, assets: [] };
+    child.frame!.assetReferences = { board: { assetIds: ['hero'], notes: 'historical reference' } };
+    const unrelated: ProductionProject = { ...structuredClone(child), id: 'other' };
+    delete unrelated.parentProjectId;
+    for (const project of [owner, child, unrelated])
+        store.put('project', project.id, project);
+    migrateLegacyFrameProjects(store, 'first');
+    assert.deepEqual(store.get<ProductionProject>('project', 'child')!.frame!.assetReferences, {});
+    assert.deepEqual(store.get('project', 'other'), unrelated);
+    const archived = store.list<{
+        original: ProductionProject;
+    }>('frame-legacy-state');
+    assert.equal(archived.length, 2);
+    assert.deepEqual(archived.find(record => record.original.id === 'child')!.original, child);
+    migrateLegacyFrameProjects(store, 'second');
+    assert.deepEqual(store.list('frame-legacy-state'), archived);
+});

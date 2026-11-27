@@ -1,0 +1,436 @@
+/* 任务详情页：左侧任务列表 + 右侧详情。 */
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+/* ---------------------------------------------------------------- 列表 */
+
+.list-panel {
+  position: sticky;
+  top: var(--sp-6);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--paper);
+}
+
+.list-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border-muted);
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.list-caption > span {
+  color: var(--ink-5);
+  font-weight: 400;
+}
+
+.job-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-3) var(--sp-4);
+  border: 0;
+  border-bottom: 1px solid var(--border-muted);
+  background: transparent;
+  text-align: left;
+  transition: background var(--dur) var(--ease);
+}
+
+.job-list-item:last-child {
+  border-bottom: 0;
+}
+
+.job-list-item:hover {
+  background: var(--surface);
+}
+
+.job-list-item.selected {
+  background: var(--accent-soft);
+}
+
+.job-list-item > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.job-list-item strong {
+  display: block;
+  overflow: hidden;
+  font-size: var(--text-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.job-list-item > div > span {
+  display: block;
+  margin-top: var(--sp-1);
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.job-list-item small {
+  display: block;
+  margin-top: var(--sp-1);
+  color: var(--ink-6);
+  font-size: var(--text-xs);
+}
+
+.job-list-item > .badge {
+  flex-shrink: 0;
+  padding: var(--sp-0-25) var(--sp-1-25);
+  font-size: var(--text-xs);
+}
+
+.job-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink-4);
+}
+
+.job-icon.film {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+/* ---------------------------------------------------------------- 详情 */
+
+.detail-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.job-overview {
+  padding: var(--sp-6);
+}
+
+.job-detail-header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.job-detail-header h2 {
+  margin-top: var(--sp-3);
+  font-size: var(--text-xl);
+}
+
+.job-detail-header p {
+  margin-top: var(--sp-2);
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+}
+
+.task-metrics {
+  display: flex;
+  gap: var(--sp-7);
+  margin: var(--sp-5) 0 0;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--border-muted);
+  flex-wrap: wrap;
+}
+
+.task-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1-5);
+}
+
+.task-metrics span {
+  color: var(--ink-5);
+  font-size: var(--text-sm);
+}
+
+.task-metrics strong {
+  color: var(--ink-2);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.error-block {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0;
+  padding: var(--sp-3);
+  border: 1px solid var(--danger-line);
+  border-radius: var(--r-sm);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.error-block svg {
+  margin-top: var(--sp-0-75);
+}
+
+/* ---------------------------------------------------------------- 来源 */
+
+.source-status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-4) 0;
+  border-top: 1px solid var(--border-muted);
+}
+
+.source-status:first-of-type {
+  border-top: 0;
+}
+
+.source-status-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink-4);
+}
+
+.source-status > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.source-status strong {
+  font-size: var(--text-md);
+  overflow-wrap: anywhere;
+}
+
+.source-status p {
+  margin-top: var(--sp-1);
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.source-status small {
+  display: block;
+  margin-top: var(--sp-1);
+  color: var(--ink-5);
+  font-size: var(--text-sm);
+}
+
+/* ---------------------------------------------------------------- 画面候选 */
+
+.frame-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.frame-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.frame-card img,
+.frame-placeholder {
+  display: block;
+  width: 100%;
+  height: 92px;
+  background: var(--surface-inverse);
+  object-fit: contain;
+}
+
+.frame-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--ink-5);
+}
+
+.frame-card > div:last-child {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-1-25);
+  padding: var(--sp-1-75) var(--sp-2);
+  color: var(--ink-5);
+  font-size: var(--text-xs);
+}
+
+.frame-card strong {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.report-card > p {
+  margin: var(--sp-3) 0;
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+}
+
+.quality-row {
+  display: flex;
+  gap: var(--sp-1-25);
+  flex-wrap: wrap;
+}
+
+.test-cases {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+}
+
+.test-cases > div {
+  display: flex;
+  gap: var(--sp-2);
+  color: var(--ink-4);
+}
+
+.test-cases strong {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+
+.test-cases p {
+  margin-top: var(--sp-1);
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- 日志 */
+
+.log-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  max-height: 360px;
+  overflow: auto;
+}
+
+.log-entry {
+  display: flex;
+  gap: var(--sp-3);
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.log-entry time {
+  flex-shrink: 0;
+  color: var(--ink-6);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.log-entry > span {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.log-entry.error {
+  color: var(--danger);
+}
+
+.log-entry.warning {
+  color: var(--warn);
+}
+
+/* ---------------------------------------------------------------- 报告 */
+
+.report-problems {
+  display: grid;
+  gap: var(--sp-3);
+  margin: var(--sp-4) 0;
+}
+
+.report-problems article {
+  padding-left: var(--sp-3);
+  border-left: 2px solid var(--warn);
+}
+
+.report-problems h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--warn);
+  font-size: var(--text-base);
+}
+
+.report-problems p,
+.report-problems dd,
+.report-evidence p {
+  color: var(--ink-3);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+}
+
+.report-problems dl {
+  margin-top: var(--sp-2);
+}
+
+.report-problems dl > div {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--sp-2);
+  margin-top: var(--sp-1-25);
+}
+
+.report-problems dt {
+  padding-top: var(--sp-0-75);
+  color: var(--ink-5);
+  font-size: var(--text-sm);
+}
+
+.report-problems dd {
+  margin: 0;
+}
+
+.report-evidence {
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border-muted);
+}
+
+.report-evidence summary {
+  color: var(--ink-3);
+  font-size: var(--text-md);
+  cursor: pointer;
+}
+
+.report-evidence pre {
+  max-height: 400px;
+  margin: var(--sp-3) 0 0;
+  overflow: auto;
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.report-evidence .test-cases > div > div {
+  min-width: 0;
+}

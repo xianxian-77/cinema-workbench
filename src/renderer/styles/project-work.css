@@ -1,0 +1,246 @@
+/* 风格研究页：素材投放区与通用卡片。 */
+
+/* 卡片统一定义在 controls.css，这里不再重复。 */
+
+.simple-create {
+  width: min(920px, 100%);
+  margin: 0 auto var(--sp-9);
+}
+
+/* ---------------------------------------------------------------- 页头 */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+  color: var(--ink-5);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.eyebrow > span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-muted);
+}
+
+.page-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  min-height: 150px;
+  padding-bottom: var(--sp-6);
+}
+
+.create-intro h1 {
+  font-size: var(--text-3xl);
+  letter-spacing: var(--tracking-tight);
+}
+
+.create-intro h1 em {
+  color: var(--accent-muted);
+  font-style: normal;
+}
+
+.page-intro p,
+.page-heading p {
+  margin-top: var(--sp-2);
+  color: var(--ink-5);
+  font-size: var(--text-sm);
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  margin-bottom: var(--sp-7);
+}
+
+.page-heading h1 {
+  font-size: var(--text-2xl);
+}
+
+.heading-count {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+/* ---------------------------------------------------------------- 配置提示 */
+
+.setup-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin: 0 0 var(--sp-6);
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+}
+
+.banner-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--accent-ink);
+}
+
+.setup-banner > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.setup-banner strong {
+  display: block;
+  color: var(--accent-ink);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.setup-banner span {
+  display: block;
+  margin-top: var(--sp-0-75);
+  color: var(--accent-muted);
+  font-size: var(--text-sm);
+}
+
+/* ---------------------------------------------------------------- 素材投放 */
+
+.material-intake {
+  padding: 0;
+  overflow: hidden;
+}
+
+.material-intake-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  padding: var(--sp-6) var(--sp-6) var(--sp-5);
+}
+
+.material-intake-head h2 {
+  margin-top: var(--sp-3);
+  font-size: var(--text-xl);
+}
+
+.material-intake-head p {
+  margin-top: var(--sp-2);
+  color: var(--ink-5);
+  font-size: var(--text-sm);
+}
+
+.material-composer {
+  margin: 0 var(--sp-5);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background var(--dur) var(--ease);
+}
+
+.material-composer:focus-within {
+  border-color: var(--accent-line);
+  background: var(--paper);
+  box-shadow: var(--focus-ring-soft);
+}
+
+.material-composer.dragging {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 3px var(--accent-soft-2);
+}
+
+.material-composer textarea {
+  display: block;
+  min-height: 200px;
+  padding: var(--sp-5) var(--sp-5) var(--sp-3);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  resize: none;
+  overflow-y: auto;
+}
+
+.material-composer textarea:focus {
+  box-shadow: none;
+}
+
+.composer-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-5) var(--sp-2);
+}
+
+.composer-files > div {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1-5);
+  max-width: 240px;
+  min-width: 0;
+  padding: var(--sp-1-25) var(--sp-1-5) var(--sp-1-25) var(--sp-2-25);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+}
+
+.composer-files > div > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.composer-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-5) var(--sp-3);
+  color: var(--ink-6);
+  font-size: var(--text-sm);
+}
+
+.material-actionbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+}
+
+.material-status {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink-5);
+  font-size: var(--text-sm);
+  text-align: right;
+}
+
+.material-start {
+  min-width: 132px;
+}

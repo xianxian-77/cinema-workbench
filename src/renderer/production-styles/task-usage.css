@@ -1,0 +1,43 @@
+/* UI UX Pro Max: calendar heatmap + exact time intervals. Numeric labels supplement color.
+   Motion skill frequency gate: calendar navigation, selection, and bars update instantly. */
+.desk-usage { position: relative; z-index: 1; margin-top: var(--sp-6); }
+.desk-usage .desk-section-heading { margin-bottom: var(--sp-2); }
+.usage-month-heading { display: flex; align-items: center; gap: var(--sp-1); margin-bottom: var(--sp-3); }
+.usage-month-heading strong { flex: 1; font-size: var(--text-md); font-variant-numeric: tabular-nums; }
+.usage-month-heading .desk-icon { width: var(--sp-7); height: var(--sp-7); }
+.usage-today { padding: var(--sp-1) var(--sp-2); font-size: var(--text-sm); text-decoration: underline; text-underline-offset: var(--sp-1); }
+.usage-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-1); }
+.usage-weekday { text-align: center; font-size: var(--text-xs); color: var(--ink-3); padding-bottom: var(--sp-1); }
+.usage-day { display: flex; flex-direction: column; align-items: center; justify-content: center; height: var(--usage-cell-h); min-width: 0; border: 1px solid transparent; border-radius: var(--r-xs); font-variant-numeric: tabular-nums; }
+.usage-day b { font-size: var(--text-sm); line-height: 1.1; font-weight: 600; }
+.usage-day.outside-month { background: transparent; color: var(--ink-4); }
+.usage-day[aria-current=date] b { text-decoration: underline; text-underline-offset: var(--sp-0-5); }
+.usage-day[aria-pressed=true] { border-color: var(--desk-line); box-shadow: 2px 2px 0 var(--desk-line); }
+.usage-day:hover { border-color: var(--desk-line); }
+.usage-level-0 { background: var(--paper); }
+.usage-level-1 { background: var(--usage-low); }
+.usage-level-2 { background: var(--usage-mid); }
+.usage-level-3 { background: var(--usage-high); }
+.usage-legend { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); font-size: var(--text-2xs); color: var(--ink-3); }
+.usage-legend span { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.usage-legend i { width: var(--sp-2); height: var(--sp-2); border: 1px solid var(--desk-line); border-radius: var(--sp-0-5); }
+.usage-selected-date { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px var(--sp-2); align-items: baseline; margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: var(--desk-divider); }
+.usage-selected-date > div { display: flex; flex-shrink: 0; align-items: baseline; gap: var(--sp-2); }
+.usage-selected-date strong { font-size: var(--text-lg); white-space: nowrap; }
+.usage-selected-date span { font-size: var(--text-xs); color: var(--ink-3); }
+.usage-selected-date > b { margin-left: auto; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.usage-time-axis { display: flex; justify-content: space-between; margin: var(--sp-4) 0 var(--sp-2) var(--sp-7); font-size: var(--text-2xs); font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.usage-time-chart { max-height: var(--usage-chart-max); overflow-y: auto; scrollbar-gutter: stable; padding-bottom: var(--sp-2); }
+.usage-kind { display: grid; grid-template-columns: var(--sp-6) minmax(0, 1fr); gap: var(--sp-2); margin-bottom: var(--sp-2); }
+.usage-kind-icon { display: grid; place-items: start center; padding-top: var(--sp-1); }
+.usage-kind-tracks { padding-block: var(--sp-0-5); background-image: linear-gradient(90deg, var(--border-strong) 1px, transparent 1px); background-size: 25% 100%; border-right: 1px solid var(--border-strong); }
+.usage-track { position: relative; height: var(--sp-6); }
+.usage-track-empty { border-bottom: 1px dotted var(--border-strong); height: var(--sp-6); }
+.usage-time-bar { position: absolute; top: var(--sp-0-5); min-width: var(--sp-1); height: var(--sp-5); border: var(--desk-divider); border-radius: var(--sp-0-75); background: var(--desk-teal); }
+.usage-kind-video .usage-time-bar { background: var(--desk-sun); }
+.usage-kind-export .usage-time-bar { background: var(--desk-pink); }
+.usage-time-bar:focus-visible { outline-offset: 0; }
+.usage-empty, .usage-missing { display: flex; align-items: center; gap: var(--sp-1-5); margin-top: var(--sp-2); color: var(--ink-3); font-size: var(--text-sm); line-height: var(--leading-tight); }
+@media (max-width: 940px) { .desk-usage { margin-top: 0; } }
+@media (min-width: 801px) { .desk-activity .desk-usage { margin-top: var(--sp-6); } }
+.usage-range-caption { margin-top: var(--sp-2); padding: var(--sp-2); border: var(--desk-divider); border-radius: var(--r-xs); background: var(--paper); font-size: var(--text-sm); line-height: var(--leading-tight); }

@@ -1,0 +1,17 @@
+{
+  "title": "最后一班车",
+  "source_text": "内景 · 候车室 · 夜\n林夏把一把折伞放在长椅上，望向门外。\n林夏：你先走，我再等一班。\n外景 · 车站门口 · 夜\n林夏拿起折伞走出门，班车灯光从她脸上扫过。\n林夏：原来你也没走。",
+  "target_duration_sec": 30,
+  "density": "balanced",
+  "notes": "保持人物和对白，拆成可拍摄镜头。",
+  "variant_count": 2,
+  "pacing": {
+    "stage_weights": [
+      17,
+      17,
+      16,
+      17,
+      33
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "电影风格 DNA 训练流程"
+  short_description: "按岩井成品标准训练新风格，交付全标注四维图库、四库检索与完整安装包"
+  default_prompt: "使用 $film-style-dna-workflow，为目标风格建立与岩井俊二DNA同等完整的Skill，按成品合同完成四维研究、全量标注、四图册、检索、中文提示词方法和含图库安装包并逐项验收。"

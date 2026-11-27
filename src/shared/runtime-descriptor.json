@@ -1,0 +1,9 @@
+{
+  "codex": {"path": "bin/codex", "args": ["--version"], "companions": ["codex-package.json", "codex-path/rg"]},
+  "python": {"path": "python/bin/python3", "args": ["-c", "import sys,yaml; print(\"Python \" + sys.version.split()[0] + \" · PyYAML \" + yaml.__version__)"], "companions": ["python/lib/python3.12/site-packages/yaml/__init__.py"]},
+  "ffmpeg": {"path": "bin/ffmpeg", "args": ["-version"], "companions": []},
+  "ffprobe": {"path": "bin/ffprobe", "args": ["-version"], "companions": []},
+  "ytdlp": {"path": "bin/yt-dlp", "args": ["--version"], "companions": []},
+  "dreamina": {"path": "bin/dreamina", "args": ["--version"], "companions": []},
+  "dreaminaCanvas": {"path": "bin/dreamina-canvas", "args": ["--version"], "companions": []}
+}

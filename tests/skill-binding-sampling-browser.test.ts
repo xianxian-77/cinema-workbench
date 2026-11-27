@@ -1,0 +1,33 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+import {chromium} from 'playwright-core';
+import path from 'node:path';
+import {findHeadlessShell} from './helpers/environment';
+import type {} from './fixtures/skill-binding-sampling-browser';
+
+test('真实界面区分库中与已绑定版本，并显式应用三个待复核 Skill；采样设置保留用户参数',{timeout:30000},async t=>{
+  const executablePath=process.env.FRAME_TEST_CHROMIUM_EXECUTABLE||await findHeadlessShell(path.resolve('resources/openfilm/browsers'));
+  const bundle=await build({entryPoints:['tests/fixtures/skill-binding-sampling-browser.tsx'],bundle:true,write:false,format:'iife',platform:'browser',jsx:'automatic',loader:{'.css':'empty'},define:{'process.env.NODE_ENV':'"development"'},logLevel:'silent'});
+  const browser=await chromium.launch({headless:true,executablePath});t.after(()=>browser.close());
+  const page=await browser.newPage();page.setDefaultTimeout(5000);
+  await page.setContent('<div id="root"></div>');await page.addScriptTag({content:bundle.outputFiles[0].text});
+  await page.getByText('当前生成使用：暴躁厨房 · v0.1.4',{exact:true}).waitFor();
+  assert.equal(await page.getByLabel('选择要应用的单一风格版本').inputValue(),'');
+  await page.getByLabel('选择要应用的单一风格版本').selectOption('kitchen@0.1.5');
+  assert.equal(await page.getByRole('button',{name:'应用单一版本 v0.1.5'}).isEnabled(),false);
+  assert.equal((await page.evaluate(()=>window.__bindingCalls)).length,0);
+  await page.getByText('组合多个 Skill · 已应用 1 个',{exact:true}).click();
+  await page.getByRole('checkbox',{name:'昆虫分析 · v0.1.0',exact:true}).check();
+  await page.getByRole('checkbox',{name:'资产方法 · v0.1.0',exact:true}).check();
+  await page.getByRole('combobox',{name:'资产方法 的规则职责'}).selectOption('asset-method');
+  const apply=page.getByRole('button',{name:'应用这 3 个 Skill 到项目'});assert.equal(await apply.isEnabled(),false);
+  await page.getByRole('checkbox',{name:'使用上述待复核版本作为项目草稿规则，保留原验证状态'}).check();await apply.click();
+  await page.getByText('当前生成使用：暴躁厨房 · v0.1.5',{exact:true}).waitFor();
+  assert.equal(await page.getByRole('list',{name:'当前生成引用的 Skill'}).getByRole('listitem').count(),3);
+  const call=(await page.evaluate(()=>window.__bindingCalls))[0];assert.equal(call.action,'skills.bindMany');assert.equal(call.payload.allowUnreviewed,true);
+  assert.deepEqual(call.payload.skills,[{id:'kitchen',version:'0.1.5',role:'project-style'},{id:'insect',version:'0.1.0',role:'visual-reference'},{id:'assets',version:'0.1.0',role:'asset-method'}]);
+  await page.getByText('视频采样 · 每 30 秒 · 每份最多 60 帧',{exact:true}).click();
+  await page.getByLabel('每份视频最多抽取（帧）').fill('187');
+  const sampling=JSON.parse(await page.getByLabel('采样提交值').innerText());assert.equal(sampling.maxFrames,187);assert.equal(sampling.intervalSeconds,30);assert.equal(sampling.samplingMode,'interval');
+});

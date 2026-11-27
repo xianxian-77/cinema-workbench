@@ -1,0 +1,7 @@
+.ref-type-choices>div{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ref-editor label>small{font-size:11px;font-weight:400;line-height:1.5;color:#76675f}
+.ref-design-mode{display:flex;flex-direction:column;gap:7px;font-size:12px}
+.ref-design-mode>span{font-weight:600}
+.ref-design-mode select{min-height:38px;font-size:14px;background:#e4f4df;border:1px solid #6b625b;border-radius:5px;padding:7px 42px 7px 10px;color:#30272b}
+.ref-design-mode small{color:#74675f;font-size:11px;line-height:1.55}
+.ref-layout :is(input,textarea,select):focus{outline:2px solid #68beac;outline-offset:1px;box-shadow:none}

@@ -1,0 +1,65 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {access,readFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {build} from 'esbuild';
+import {chromium} from 'playwright-core';
+import {findHeadlessShell} from './helpers/environment';
+import type {} from './fixtures/frame-shots-navigation-browser';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const newText=Array.from({length:90},(_,i)=>`新稿正文 ${i+1}：冰霜覆盖糕体，虫子靠一次笨拙的舞步唤醒同伴。`).join('\n\n');
+
+test('adopting a long new script reveals its generation entry, keeps old shots in history, and previews only current results', {timeout:60000},async context=>{
+  const executablePath=process.env.FRAME_TEST_CHROMIUM_EXECUTABLE||await findHeadlessShell(path.join(root,'resources/openfilm/browsers'))||chromium.executablePath();
+  if(!await access(executablePath).then(()=>true,()=>false)){context.skip('Local Chromium is not installed');return;}
+  const bundle=await build({entryPoints:[path.join(root,'tests/fixtures/frame-shots-navigation-browser.tsx')],bundle:true,write:false,format:'iife',platform:'browser',jsx:'automatic',loader:{'.css':'empty'},define:{'process.env.NODE_ENV':'"development"'},logLevel:'silent'});
+  const css=(await Promise.all(['frame.css','screenplay-workspace.css','quest-rail.css','shots-desk.css','../../styles/choice-motion.css'].map(name=>readFile(path.join(root,'src/renderer/production/frame',name),'utf8')))).join('\n');
+  const browser=await chromium.launch({headless:true,executablePath});
+  try{
+    const page=await browser.newPage({viewport:{width:1280,height:800}}),errors:string[]=[];
+    page.on('pageerror',error=>errors.push(error.message));page.setDefaultTimeout(5000);
+    await page.route('**/*',route=>route.abort());
+    await page.setContent(`<html><head><style>${css}\n.test-scroll{height:700px;overflow:auto;padding:20px}.frame-readable{white-space:pre-wrap;line-height:24px}.frame-main{padding-bottom:800px}</style></head><body><div id="root"></div></body></html>`);
+    await page.addScriptTag({content:bundle.outputFiles[0].text});
+    await page.getByRole('button',{name:'编辑剧本正文',exact:true}).click();
+    await page.getByRole('textbox',{name:'剧本正文'}).fill(newText);
+    await page.getByRole('button',{name:'保存剧本',exact:true}).click();
+    await page.getByRole('navigation',{name:'制作流程'}).getByRole('button',{name:/^分场/}).click();
+    const generate=page.getByRole('button',{name:'重新生成镜头 · 1 案',exact:true});
+    await generate.waitFor();
+    await page.waitForFunction(()=>{const button=[...document.querySelectorAll('button')].find(item=>item.textContent?.includes('重新生成镜头 · 1 案'));return button&&!button.disabled;});
+    const box=await generate.boundingBox();assert.ok(box&&box.y>=0&&box.y+box.height<720,`Generation button must be inside the scroll viewport immediately after adoption: ${JSON.stringify(box)}`);
+    assert.equal(await generate.isEnabled(),true);
+    assert.equal(await page.getByLabel('本镜动作').filter({hasText:'原采用画面'}).isVisible(),true);
+    assert.equal(await page.getByText('当前采用',{exact:true}).count(),1);
+    assert.equal(await page.locator('.shot-history').count(),0);
+    assert.equal(await page.locator('.shot-head').getByRole('button',{name:'重新生成镜头 · 1 案'}).count(),1);
+    assert.equal(await page.locator('.shot-foot').getByRole('button',{name:/生成镜头/}).count(),0);
+    await generate.click();
+    await page.getByRole('dialog',{name:'重新拆解镜头'}).getByRole('button',{name:'开始拆解',exact:true}).click();
+    await page.getByLabel('本镜动作').filter({hasText:'本次解冻镜头画面'}).waitFor();
+    assert.equal(await page.getByRole('button',{name:'重新生成镜头 · 1 案',exact:true}).count(),1);
+    assert.equal(await page.locator('.shot-foot').getByRole('button',{name:/生成镜头/}).count(),0);
+    assert.equal(await page.getByText('预览 · 未采用',{exact:true}).count(),1);
+    await page.evaluate(()=>window.__storyNavTest.replaceScript());
+    await page.getByRole('group',{name:'分场版本'}).getByRole('button',{name:/^方案 1/}).click();
+    await page.getByLabel('本镜动作').filter({hasText:'原采用画面'}).waitFor();
+    assert.equal(await page.getByText('当前采用',{exact:true}).count(),1,'external script replacement keeps the adopted breakdown usable');
+    await page.evaluate(()=>{document.querySelector('.test-scroll')!.scrollTop=2000;});
+    assert.equal(await page.locator('.frame-main').getAttribute('data-stage'),'shots',await page.getByRole('navigation',{name:'制作流程'}).innerText());await page.getByRole('navigation',{name:'制作流程'}).getByRole('button').nth(1).click();
+    const entry=await page.getByRole('button',{name:'重新生成镜头 · 1 案',exact:true}).boundingBox();assert.ok(entry&&entry.y>=0&&entry.y+entry.height<720,'Clicking the active stage must return to its entry');
+    const snapshot=await page.evaluate(()=>({calls:window.__storyNavTest.calls,project:window.__storyNavTest.project()}));
+    assert.equal(snapshot.calls.filter(action=>action==='frame.script.breakdown').length,1);
+    assert.equal(snapshot.project.frame!.breakdownCandidates!.length,2,'Historical candidates must not be deleted');
+    assert.equal(snapshot.project.shots[0].title,'旧稿已采用镜头','Generating previews does not replace adopted data');
+    await page.evaluate(()=>window.__storyNavTest.showAlternatives());
+    const group=page.getByRole('group',{name:'分场版本'}),first=group.getByRole('button',{name:'方案 1'}),second=group.getByRole('button',{name:'方案 2'});
+    await first.waitFor();assert.equal(await group.locator('button[aria-pressed=true]').count(),1);
+    assert.equal(await second.count(),1,'both screenplay iterations remain available as breakdown versions');
+    assert.equal(await page.evaluate(()=>window.__storyNavTest.project().frame?.selectedBreakdownId),'new-plan','Preview must not adopt a different plan');
+    assert.equal(await first.locator('.shot-adopted-label').count(),1);
+    assert.equal(await second.locator('.shot-adopted-label').count(),0);
+    assert.deepEqual(errors,[]);
+  }finally{await browser.close();}
+});

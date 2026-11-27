@@ -1,0 +1,29 @@
+/* The catalogue's printed matter occupies genuine spare space, never a false UI card. */
+.workspace-page-artwork .page-art-skills-focus,
+.workspace-page-artwork .page-art-skills-ground,
+.workspace-page-artwork .page-art-library-ground { transition:opacity 220ms ease; }
+.workspace-page-artwork .page-art-skills-focus { opacity:.84; }
+.workspace-page-artwork .page-art-skills-ground { opacity:.8; }
+.workspace-page-artwork .page-art-library-ground { opacity:.72; }
+/* One real sleeve leaves the entire right-hand spread free. A second sleeve claims it. */
+.workspace:has(.page:not([hidden]) .style-catalog .catalog-sleeve:nth-child(2)) .page-art-skills-focus { opacity:0; }
+.workspace:has(.page:not([hidden]) .style-catalog .catalog-sleeve:nth-child(4)) .page-art-skills-ground { opacity:0; }
+.workspace:has(.page:not([hidden]) .style-detail-desk) :is(.page-art-skills-focus,.page-art-skills-ground) { opacity:0; }
+/* Empty search results retain a quiet, word-free illustration beside the real empty state. */
+.workspace:has(.page:not([hidden]) .style-catalog .archive-empty) .page-art-skills-focus { opacity:.5; }
+.workspace:has(.page:not([hidden]) .team-archive .release-card:nth-child(3)) .page-art-library-ground,
+.workspace:has(.page:not([hidden]) .team-backups) .page-art-library-ground { opacity:0; }
+@media(max-width:1199px) {
+  .workspace:has(.page:not([hidden]) .style-catalog .catalog-sleeve:nth-child(3)) .page-art-skills-ground { opacity:0; }
+  .workspace-page-artwork .page-art-skills-focus { transform:translate(20px,24px); }
+}
+/* A single slow movement unifies each spread; it pauses with the shared workspace input guard. */
+@media(prefers-reduced-motion:no-preference) {
+  .workspace-page-artwork .page-art-skills-sheet { animation:page-art-fold-drift 22s ease-in-out infinite; }
+  .workspace-page-artwork .page-art-orbit-dot { animation:page-art-orbit-drift 22s ease-in-out infinite; }
+}
+@keyframes page-art-fold-drift { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
+@keyframes page-art-orbit-drift { 0%,100% { transform:translateX(0); } 50% { transform:translateX(8px); } }
+@media(prefers-reduced-motion:reduce) {
+  .workspace-page-artwork * { animation:none!important; transition:none!important; }
+}

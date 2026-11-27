@@ -1,0 +1,99 @@
+/*
+ * 制作台基础样式。
+ *
+ * 这里不定义独立的颜色体系，直接用全局 token，
+ * 保证制作台与其它页面用同一套颜色、边框和阴影。
+ */
+
+.production-root {
+  max-width: var(--page-max);
+  margin: auto;
+  padding-bottom: var(--sp-9);
+  color: var(--ink-2);
+}
+
+.production-root [hidden] {
+  display: none !important;
+}
+
+.production-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-1) var(--sp-1) var(--sp-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.production-heading h1 {
+  margin: 0;
+  font-size: var(--text-2xl);
+  letter-spacing: var(--tracking-tight);
+}
+
+.production-heading p {
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+}
+
+/* ---------------------------------------------------------------- 卡片 */
+
+.production-card {
+  min-width: 0;
+  padding: var(--sp-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--paper);
+}
+
+.production-card h2 {
+  margin-bottom: var(--sp-2);
+}
+
+.production-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-5);
+}
+
+/* ---------------------------------------------------------------- 表单 */
+
+.production-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+  margin: var(--sp-5) 0;
+}
+
+.production-field > span {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.production-field select {
+  width: 100%;
+}
+
+.production-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-5);
+}
+
+.production-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+}
+
+.production-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  gap: var(--sp-5);
+  align-items: start;
+}

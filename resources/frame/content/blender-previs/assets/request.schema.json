@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blender previs request 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "stage": {
+      "const": "previs"
+    },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "plan",
+        "revise"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "episode",
+        "segments",
+        "shot_patch"
+      ]
+    },
+    "instruction": {
+      "type": "string"
+    },
+    "context": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "project_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "episode_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "program_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "program_revision": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "program_content_hash": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "input_signature": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "segment_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "asset_revision_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "style_binding_hash": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "project_id",
+                "episode_id",
+                "program_id",
+                "program_revision",
+                "program_content_hash",
+                "input_signature",
+                "segment_ids",
+                "asset_revision_ids",
+                "style_binding_hash"
+              ]
+            },
+            "script_text": {
+              "type": "string"
+            },
+            "aspect_ratio": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "target_duration_sec": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            },
+            "fps": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            },
+            "resolution": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "density": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "notes": {
+              "type": "string"
+            },
+            "segments": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "adopted_assets": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "frozen_rule_files": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "structured_timeline_candidate": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "source",
+            "script_text",
+            "aspect_ratio",
+            "target_duration_sec",
+            "fps",
+            "resolution",
+            "density",
+            "notes",
+            "segments",
+            "adopted_assets",
+            "frozen_rule_files",
+            "structured_timeline_candidate"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "additional_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "baseline_plan": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "review_notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "shot_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "time_seconds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "problem": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "shot_id",
+          "time_seconds",
+          "problem"
+        ]
+      }
+    },
+    "camera_style": {
+      "$ref": "#/$defs/camera_style"
+    }
+  },
+  "required": [
+    "schema_version",
+    "stage",
+    "operation",
+    "scope",
+    "instruction",
+    "context",
+    "additional_files",
+    "baseline_plan",
+    "review_notes"
+  ],
+  "$defs": {
+    "camera_style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preset",
+        "intensity",
+        "coverage",
+        "technique_overrides",
+        "notes"
+      ],
+      "properties": {
+        "preset": {
+          "enum": [
+            "inherit_project",
+            "exaggerated_micro",
+            "kinetic_action",
+            "suspense_pressure",
+            "stable_cinema",
+            "documentary_handheld",
+            "custom"
+          ]
+        },
+        "intensity": {
+          "enum": [
+            "gentle",
+            "standard",
+            "strong",
+            null
+          ]
+        },
+        "coverage": {
+          "enum": [
+            "key_moments",
+            "frequent",
+            "throughout",
+            null
+          ]
+        },
+        "technique_overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "technique",
+              "enabled"
+            ],
+            "properties": {
+              "technique": {
+                "enum": [
+                  "low_angle",
+                  "wide_perspective",
+                  "dutch_angle",
+                  "tracking_orbit",
+                  "whip_move",
+                  "impact_shake",
+                  "handheld",
+                  "slow_motion",
+                  "object_pov"
+                ]
+              },
+              "enabled": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

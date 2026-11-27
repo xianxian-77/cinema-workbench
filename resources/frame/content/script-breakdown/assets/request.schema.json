@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "source_text",
+    "target_duration_sec",
+    "density",
+    "notes"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 80
+    },
+    "source_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100000
+    },
+    "target_duration_sec": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7200
+    },
+    "density": {
+      "enum": [
+        "relaxed",
+        "balanced",
+        "brisk"
+      ]
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 100000
+    },
+    "variant_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 1
+    },
+    "pacing": {
+      "type": "object",
+      "properties": {
+        "stage_weights": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "minItems": 1,
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "stage_weights"
+      ],
+      "additionalProperties": false
+    },
+    "visual_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "type": {
+            "enum": [
+              "character",
+              "scene",
+              "form"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "\\S"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "name",
+          "note"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pacing_budget_sec": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 7200
+      },
+      "minItems": 1,
+      "maxItems": 1000,
+      "description": "各叙事阶段的建议秒数，仅作节奏参考。根据场标、时空转换和完整事件确定场界，按实际动作与对白确定镜头切点。"
+    },
+    "source_scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "heading": {
+            "type": "string"
+          },
+          "narrative": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "heading",
+          "narrative"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

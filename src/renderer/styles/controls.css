@@ -1,0 +1,236 @@
+/*
+ * 控件层：搜索框、标签页、分段控件、卡片。
+ *
+ * 这三类控件在项目里被多个页面各写了一遍，视觉与交互行为逐渐分叉。
+ * 这里收敛成唯一实现，页面只通过修饰类表达差异。
+ */
+
+/* ---------------------------------------------------------------- 搜索框 */
+
+/*
+/*
+ * 结构：<label class="search-field"><Search/><input/></label>
+ *
+ * 焦点环只画在容器上（一条环）：
+ * - 键盘导航时由 :has(input:focus-visible) 触发，强调描边 + 柔和外圈；
+ * - 鼠标点击只改描边颜色，不画环，和全局"鼠标不出现焦点环"的约定一致。
+ * 输入框自身始终 outline:none + box-shadow:none，
+ * 否则会同时出现容器环和输入框环，形成双层环。
+ */
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--control-h);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink-5);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.search-field:hover {
+  border-color: var(--border-strong);
+}
+
+/* 鼠标聚焦：只提示描边，不画环。 */
+.search-field:focus-within {
+  border-color: var(--accent-line);
+}
+
+/* 键盘聚焦：容器上画唯一的一条焦点环。 */
+.search-field:has(input:focus-visible) {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring-soft);
+}
+
+.search-field > svg {
+  flex-shrink: 0;
+}
+
+.search-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--text-md);
+}
+
+/*
+ * 输入框自身不画焦点环 —— 焦点环由上面 .search-field 容器统一负责。
+ * 这里必须同时清掉 outline 和 box-shadow：
+ * base.css 给所有 input:focus-visible 加了 box-shadow，
+ * 只清 outline 会出现"输入框内环 + 容器外环"的双层环。
+ */
+.search-field input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* 宽度变体：用于工具栏右侧的独立搜索框。 */
+.search-field.compact {
+  width: min(320px, 100%);
+}
+
+/*
+ * 页面级搜索框：独占一行，右侧跟一个结果计数。
+ * 计数不是输入框的一部分，用 span 承载。
+ */
+.search-field.page-search {
+  margin-bottom: var(--sp-6);
+}
+
+.search-field > span {
+  flex-shrink: 0;
+  color: var(--ink-5);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- 标签页 */
+
+/*
+ * 结构：<div class="tabs"><button class="tab"/><button class="tab selected"/></div>
+ * 选中态用下划线而不是整块高亮，和"编辑感"保持一致。
+ */
+.tabs {
+  display: flex;
+  gap: var(--sp-6);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs .tab {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-0-25);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: calc(var(--sp-0-25) * -1);
+  background: transparent;
+  color: var(--ink-4);
+  font-size: var(--text-md);
+  white-space: nowrap;
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.tabs .tab:hover:not(:disabled) {
+  color: var(--ink-2);
+}
+
+/* 按下态：下沉一档，选中下划线暂时退让。 */
+.tabs .tab:active:not(:disabled) {
+  color: var(--ink-1);
+  border-bottom-color: var(--accent-line);
+}
+
+/*
+ * 焦点环：标签页自身没有边框，用一条 inset 描边表示，
+ * 避免 outline 画到标签栏外侧被 overflow 裁掉。
+ */
+.tabs .tab:focus-visible {
+  outline: none;
+  border-radius: var(--r-xs);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.tabs .tab.selected {
+  border-bottom-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.tabs .tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------- 分段控件 */
+
+/*
+ * 结构：<div class="segmented"><button class="selected"/></div>
+ * 用于同一视图内的互斥切换（图形/源码、全部/通用/电影）。
+ */
+.segmented {
+  display: flex;
+  gap: var(--sp-0-5);
+  padding: var(--sp-0-75);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.segmented button {
+  padding: var(--sp-1-5) var(--sp-3);
+  border: 0;
+  border-radius: var(--r-xs);
+  background: transparent;
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  transition:
+    background var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.segmented button:hover:not(:disabled) {
+  color: var(--ink-2);
+}
+
+/* 按下态：底色更实一点，给出明确的"已按下"反馈。 */
+.segmented button:active:not(:disabled) {
+  background: var(--surface-3);
+  color: var(--ink-1);
+}
+
+/*
+ * 焦点环：分段控件有边框，用 inset 描边画在按钮内部，
+ * 避免和外框叠成两层。
+ */
+.segmented button:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.segmented button.selected {
+  background: var(--paper);
+  color: var(--accent-ink);
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+}
+
+/* 选中态的焦点环需要更实一点，否则会被 shadow-xs 冲淡。 */
+.segmented button.selected:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent), var(--shadow-xs);
+}
+
+.segmented button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------- 卡片 */
+
+/*
+ * 单一卡片层。不要在卡片里再套一层同类的卡片，
+ * 需要分区时用 <section> + 分节标题表达层级。
+ */
+.card {
+  padding: var(--sp-6);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+}

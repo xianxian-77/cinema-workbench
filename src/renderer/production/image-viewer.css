@@ -1,0 +1,25 @@
+.image-viewer{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#202021f5;color:#35282c;overflow:hidden;overscroll-behavior:none;outline:none}
+.image-viewer::backdrop{background:#202021}
+.image-viewer .image-viewer-stage{position:absolute;inset:0 0 80px;overflow:hidden;touch-action:none;user-select:none}
+.image-viewer .image-viewer-stage.is-zoomed{cursor:grab}
+.image-viewer .image-viewer-stage.is-dragging{cursor:grabbing}
+.image-viewer .image-viewer-stage img{position:absolute;left:50%;top:50%;display:block;max-width:none;max-height:none;object-fit:contain;transform-origin:center;pointer-events:none;user-select:none}
+.image-viewer .image-viewer-tools{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:7px;border:1px solid #35282c;border-radius:10px;background:#fff7eb;box-shadow:4px 4px 0 #8c838a;white-space:nowrap}
+.image-viewer .image-viewer-tools button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;color:#35282c;cursor:pointer;transition:background-color 120ms,transform 100ms;animation:none}
+.image-viewer .image-viewer-tools button:hover:not(:disabled){border-color:#35282c;background:#ded2f5}
+.image-viewer .image-viewer-tools button:active:not(:disabled){transform:translateY(2px);background:#51cdbc}
+.image-viewer .image-viewer-tools button:focus-visible{outline:2px solid #086b64;outline-offset:2px}
+.image-viewer .image-viewer-tools button:disabled{opacity:.36;cursor:default}
+.image-viewer .image-viewer-tools output{min-width:54px;text-align:center;font:600 12px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+.image-viewer .image-viewer-download-status{max-width:180px;overflow:hidden;text-overflow:ellipsis;color:#35282c;font:600 11px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;white-space:nowrap}
+.image-viewer .image-viewer-divider{height:22px;width:1px;background:#b8aaa2;margin:0 4px}
+.image-viewer .image-viewer-tools .image-viewer-close{background:#ded2f5;border-color:#35282c;margin-left:5px}
+@media(prefers-reduced-motion:reduce){.image-viewer .image-viewer-tools button{transition:none}}
+.image-viewer-pixel{background:#151515ed;color:#111}
+.image-viewer-pixel::backdrop{background:#090909}
+.image-viewer-pixel .image-viewer-tools{border:1px solid black;border-radius:0;background:white;box-shadow:0 0 0 2px white,3px 3px 0 2px black}
+.image-viewer-pixel .image-viewer-tools button{border-radius:0;color:black}
+.image-viewer-pixel .image-viewer-tools :is(.image-viewer-close,button:hover:not(:disabled),button:active:not(:disabled)){border-color:black;background:black;color:white}
+.image-viewer-pixel .image-viewer-tools button:focus-visible{outline:1px dashed black}
+.image-viewer-pixel .image-viewer-download-status{color:#151515}
+.image-viewer-pixel .image-viewer-divider{background:#999}

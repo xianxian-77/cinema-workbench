@@ -1,0 +1,101 @@
+/* 制作台窄屏断点。 */
+
+@media (max-width: 1150px) {
+  .production-stage-rail {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--sp-3);
+  }
+
+  .production-split {
+    grid-template-columns: minmax(0, 1fr) 244px;
+  }
+
+  .production-heading {
+    align-items: flex-start;
+  }
+
+  .production-heading > .button-row {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .production-reference {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 1000px) {
+  .production-stage-rail > nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .production-stage-heading {
+    margin-top: var(--sp-1);
+  }
+
+  .production-split,
+  .production-config {
+    grid-template-columns: 1fr;
+  }
+
+  .production-side {
+    position: static;
+  }
+
+  .production-heading {
+    flex-direction: column;
+  }
+
+  .production-heading > .button-row {
+    justify-content: flex-start;
+  }
+
+  .production-two {
+    gap: var(--sp-3);
+  }
+}
+
+@media (max-width: 720px) {
+  .production-stage-rail {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--sp-2);
+  }
+
+  .production-stage-rail > nav {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  .production-stage-rail > nav button {
+    flex: 0 0 auto;
+    min-width: 104px;
+  }
+
+  .production-style-link {
+    padding-inline: var(--sp-2);
+  }
+
+  .production-workflow-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .production-workflow-footer .button-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .production-asset-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .production-save-control {
+    justify-content: space-between;
+  }
+
+  .production-generate-button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,104 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { build } from 'esbuild';
+import { chromium } from 'playwright-core';
+import { findHeadlessShell } from './helpers/environment';
+import path from 'node:path';
+import { mkdir } from 'node:fs/promises';
+
+async function fixture(t: { after: (fn: () => Promise<void>) => void }, width = 1097, height = 865) {
+  const bundle = await build({ stdin: { resolveDir: process.cwd(), loader: 'tsx', contents: `
+    import React,{useLayoutEffect,useState}from'react';import{createRoot}from'react-dom/client';
+    import{Media,useDialogFocus}from'./src/renderer/production/shared';
+    import './src/renderer/production/image-viewer.css';
+    const svg=(color)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><rect width="1200" height="800" fill="'+color+'"/><path d="M0 400H1200M600 0V800" stroke="#35282c" stroke-width="4"/><circle cx="600" cy="400" r="90" fill="#ffdb68"/></svg>');
+    window.__calls=[];window.__downloads=[];window.__resolve={};window.__firstPaintLoading=[];window.studio={call:async(action,payload)=>{if(action==='production.download'){window.__downloads.push(payload);return '/Users/test/Downloads/first-image.png';}window.__calls.push(payload.path);if(payload.path==='/first.png')return svg('#51cdbc');return new Promise(resolve=>window.__resolve[payload.path]=()=>resolve(svg('#ded2f5')));}};
+    function App(){const[open,setOpen]=useState(true);const[revision,setRevision]=useState(0);const[file,setFile]=useState('/first.png');const[serial,setSerial]=useState(0);const ref=useDialogFocus(open,()=>setOpen(false));
+      window.__remount=()=>setRevision(x=>x+1);window.__changeFile=setFile;window.__refresh=()=>setSerial(x=>x+1);
+      useLayoutEffect(()=>{window.__firstPaintLoading.push(!!document.querySelector('.production-media-empty'));},[revision]);
+      return open?<section ref={ref} role="dialog" aria-modal="true" aria-label="资产编辑器" className="outer-dialog"><button>保存修改</button><div className="preview"><Media key={revision} projectId="viewer-test" path={file} expandable downloadName="first-image"/></div><output>{serial}</output></section>:<p>编辑器已关闭</p>}
+    createRoot(document.getElementById('root')).render(<App/>);
+  ` }, bundle: true, write: false, outdir: 'work/image-viewer-test-bundle', format: 'iife', jsx: 'automatic', logLevel: 'silent' });
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.FRAME_TEST_CHROMIUM_EXECUTABLE || await findHeadlessShell(path.join(process.cwd(), 'resources/openfilm/browsers')) || chromium.executablePath() });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width, height } });
+  page.setDefaultTimeout(5000);
+  await page.route('**/*', route => route.abort());
+  await page.setContent('<style>body{margin:0;background:#fcf2e6;height:2000px;font-family:sans-serif}.outer-dialog{margin:100px auto;width:650px;height:450px;transform:translateZ(0);overflow:auto;padding:16px;border:1px solid #35282c;background:#fff7eb}.preview{width:400px;height:300px;overflow:hidden;position:relative}.preview>img{width:100%;height:100%;object-fit:contain}.production-media-expand{position:absolute;right:12px;top:12px}</style><div id="root"></div>');
+  for (const output of bundle.outputFiles.filter(file => file.path.endsWith('.css'))) await page.addStyleTag({ content: output.text });
+  await page.addScriptTag({ content: bundle.outputFiles.find(file => file.path.endsWith('.js'))!.text });
+  await page.getByRole('button', { name: '放大预览', exact: true }).waitFor();
+  return page;
+}
+
+test('image viewer supports anchored wheel zoom, pan, reset and scoped Escape at desktop sizes', { timeout: 30000 }, async t => {
+  const page = await fixture(t);
+  const outer = page.getByRole('dialog', { name: '资产编辑器', exact: true });
+  const open = page.getByRole('button', { name: '放大预览', exact: true });
+  await open.click();
+  const viewer = page.getByRole('dialog', { name: '素材大图预览', exact: true });
+  const stage = viewer.locator('.image-viewer-stage');
+  const image = viewer.getByAltText('素材大图预览', { exact: true });
+  await image.waitFor();
+  assert.deepEqual(await viewer.boundingBox(), { x: 0, y: 0, width: 1097, height: 865 }, 'viewer must escape the clipped/transformed editor');
+  const before = (await image.boundingBox())!;
+  const cursor = { x: before.x + before.width * .6, y: before.y + before.height * .6 };
+  await page.mouse.move(cursor.x, cursor.y);
+  await page.mouse.wheel(0, -550);
+  await page.waitForFunction(() => Number(document.querySelector('.image-viewer output')!.textContent!.replace('%', '')) > 100);
+  const after = (await image.boundingBox())!;
+  assert.ok(Math.abs((cursor.x - before.x) / before.width - (cursor.x - after.x) / after.width) < .002, 'zoom preserves the point under the cursor horizontally');
+  assert.ok(Math.abs((cursor.y - before.y) / before.height - (cursor.y - after.y) / after.height) < .002, 'zoom preserves the point under the cursor vertically');
+  assert.equal(await page.evaluate(() => window.scrollY), 0, 'wheel cannot scroll the underlying project');
+  await page.mouse.down(); await page.mouse.move(cursor.x + 55, cursor.y + 45, { steps: 6 }); await page.mouse.up();
+  const dragged = (await image.boundingBox())!;
+  assert.ok(Math.abs(dragged.x - after.x - 55) < 1 && Math.abs(dragged.y - after.y - 45) < 1, 'drag pans the image without closing it');
+  await stage.dblclick({ position: { x: 400, y: 300 } });
+  assert.equal(await viewer.locator('output').textContent(), '100%');
+  await page.keyboard.press('+'); assert.equal(await viewer.locator('output').textContent(), '125%');
+  await page.keyboard.press('-'); assert.equal(await viewer.locator('output').textContent(), '100%');
+  await viewer.getByRole('button', { name: '放大图片', exact: true }).focus();
+  await viewer.getByRole('button', { name: '下载图片', exact: true }).click();
+  assert.deepEqual(await page.evaluate(() => (window as any).__downloads), [{projectId:'viewer-test',path:'/first.png',name:'first-image'}]);
+  assert.equal(await viewer.locator('.image-viewer-download-status').textContent(), '已保存');
+  await viewer.getByRole('button', { name: '放大图片', exact: true }).focus();
+  await page.keyboard.press('Enter'); assert.equal(await viewer.locator('output').textContent(), '125%');
+  await page.keyboard.press('0'); assert.equal(await viewer.locator('output').textContent(), '100%');
+  await viewer.getByRole('button', { name: '缩小图片', exact: true }).isDisabled().then(value => assert.equal(value, true));
+  await page.setViewportSize({ width: 960, height: 680 });
+  assert.deepEqual(await viewer.boundingBox(), { x: 0, y: 0, width: 960, height: 680 });
+  const toolbar = (await viewer.getByRole('toolbar').boundingBox())!;
+  assert.ok(toolbar.x >= 0 && toolbar.y + toolbar.height <= 680);
+  await mkdir('work/image-viewer', { recursive: true });
+  await page.screenshot({ path: 'work/image-viewer/desktop-zoom.png' });
+  await page.keyboard.press('Escape');
+  assert.equal(await viewer.count(), 0);
+  assert.equal(await outer.count(), 1, 'Escape only dismisses the image viewer');
+  assert.equal(await open.evaluate(element => element === document.activeElement), true, 'focus returns to the same preview opener');
+  await open.click(); await viewer.getByRole('button', { name: '关闭预览', exact: true }).click(); assert.equal(await outer.count(), 1);
+  await page.keyboard.press('Escape'); assert.equal(await outer.count(), 0, 'the original editor owns Escape again after viewer closes');
+});
+
+test('cached media remounts without placeholder flicker and stale async media cannot replace the current asset', { timeout: 30000 }, async t => {
+  const page = await fixture(t);
+  await page.evaluate(() => (window as any).__remount());
+  await page.waitForFunction(() => (window as any).__firstPaintLoading.length === 2);
+  assert.deepEqual(await page.evaluate(() => (window as any).__firstPaintLoading), [true, false]);
+  assert.deepEqual(await page.evaluate(() => (window as any).__calls), ['/first.png']);
+  await page.evaluate(() => (window as any).__refresh());
+  assert.deepEqual(await page.evaluate(() => (window as any).__calls), ['/first.png']);
+  await page.evaluate(() => (window as any).__changeFile('/slow.png'));
+  await page.waitForFunction(() => !!(window as any).__resolve['/slow.png']);
+  assert.equal(await page.locator('.preview>img').count(), 0, 'old asset must not flash while another image loads');
+  await page.evaluate(() => (window as any).__changeFile('/new.png'));
+  await page.waitForFunction(() => !!(window as any).__resolve['/new.png']);
+  await page.evaluate(() => (window as any).__resolve['/new.png']());
+  await page.locator('.preview>img').waitFor();
+  const current = await page.locator('.preview>img').getAttribute('src');
+  await page.evaluate(() => (window as any).__resolve['/slow.png']());
+  assert.equal(await page.locator('.preview>img').getAttribute('src'), current);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.getByRole('button', { name: '放大预览', exact: true }).click();
+  await page.getByRole('button', { name: '放大图片', exact: true }).click();
+  assert.equal(await page.locator('.image-viewer output').textContent(), '125%', 'reduced motion keeps manual zoom usable');
+});

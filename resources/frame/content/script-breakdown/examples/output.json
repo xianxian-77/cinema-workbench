@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "title": "最后一班车",
+  "logline": "深夜候车的林夏先让对方离开，走出车站后发现对方还在。",
+  "estimated_duration_sec": 30,
+  "characters": [
+    {
+      "id": "C001",
+      "name": "林夏",
+      "description": "候车后走出车站的人，原文未交代外貌。",
+      "source_ids": [
+        "S002",
+        "S003",
+        "S005",
+        "S006"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "L001",
+      "name": "候车室",
+      "description": "夜间室内，长椅旁能望见门外。",
+      "source_ids": [
+        "S001",
+        "S002"
+      ]
+    },
+    {
+      "id": "L002",
+      "name": "车站门口",
+      "description": "夜间室外，可见班车灯光。",
+      "source_ids": [
+        "S004",
+        "S005"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "P001",
+      "name": "折伞",
+      "description": "林夏先放在长椅上，随后拿起带走。",
+      "source_ids": [
+        "S002",
+        "S005"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "SC001",
+      "heading": "内景 · 候车室 · 夜",
+      "location_id": "L001",
+      "character_ids": [
+        "C001"
+      ],
+      "prop_ids": [
+        "P001"
+      ],
+      "source_ids": [
+        "S001",
+        "S002",
+        "S003"
+      ],
+      "action": "林夏把折伞放在长椅上，望向门外后说话。",
+      "dialogue": [
+        {
+          "speaker": "林夏",
+          "text": "你先走，我再等一班。",
+          "source_id": "S003"
+        }
+      ],
+      "sound": []
+    },
+    {
+      "id": "SC002",
+      "heading": "外景 · 车站门口 · 夜",
+      "location_id": "L002",
+      "character_ids": [
+        "C001"
+      ],
+      "prop_ids": [
+        "P001"
+      ],
+      "source_ids": [
+        "S004",
+        "S005",
+        "S006"
+      ],
+      "action": "林夏拿起折伞走出门，班车灯光扫过脸，她对仍在场的对方说话。",
+      "dialogue": [
+        {
+          "speaker": "林夏",
+          "text": "原来你也没走。",
+          "source_id": "S006"
+        }
+      ],
+      "sound": []
+    }
+  ],
+  "shots": [
+    {
+      "id": "SH001",
+      "scene_id": "SC001",
+      "source_ids": [
+        "S001",
+        "S002"
+      ],
+      "duration_sec": 5,
+      "visual": "夜间候车室，林夏走近长椅，将折伞放下。",
+      "dialogue": [],
+      "sound": [],
+      "continuity": "折伞由手中转移到长椅。"
+    },
+    {
+      "id": "SH002",
+      "scene_id": "SC001",
+      "source_ids": [
+        "S002"
+      ],
+      "duration_sec": 5,
+      "visual": "林夏抬眼望向门外，保持视线方向。",
+      "dialogue": [],
+      "sound": [],
+      "continuity": "保留上一镜长椅与门的方位。"
+    },
+    {
+      "id": "SH003",
+      "scene_id": "SC001",
+      "source_ids": [
+        "S003"
+      ],
+      "duration_sec": 5,
+      "visual": "林夏望着门外说话，神情迟疑。",
+      "dialogue": [
+        {
+          "speaker": "林夏",
+          "text": "你先走，我再等一班。",
+          "source_id": "S003"
+        }
+      ],
+      "sound": [],
+      "continuity": "视线沿用前镜，原稿未说明对方位置。"
+    },
+    {
+      "id": "SH004",
+      "scene_id": "SC002",
+      "source_ids": [
+        "S004",
+        "S005"
+      ],
+      "duration_sec": 5,
+      "visual": "林夏拿起折伞，从候车室门内走出至车站门口。",
+      "dialogue": [],
+      "sound": [],
+      "continuity": "折伞由长椅回到林夏手中。"
+    },
+    {
+      "id": "SH005",
+      "scene_id": "SC002",
+      "source_ids": [
+        "S005"
+      ],
+      "duration_sec": 5,
+      "visual": "班车灯光扫过林夏的脸。",
+      "dialogue": [],
+      "sound": [],
+      "continuity": "林夏仍持折伞，延续门口站位。"
+    },
+    {
+      "id": "SH006",
+      "scene_id": "SC002",
+      "source_ids": [
+        "S006"
+      ],
+      "duration_sec": 5,
+      "visual": "林夏朝对方所在方向说话，等待对方回应。",
+      "dialogue": [
+        {
+          "speaker": "林夏",
+          "text": "原来你也没走。",
+          "source_id": "S006"
+        }
+      ],
+      "sound": [],
+      "continuity": "原稿未交代对方身份与精确站位，保留待确认。"
+    }
+  ],
+  "notes": [
+    "按原稿动作与人物反应组织画面，保留全部台词与资产事实。",
+    "原稿未命名对方，不新增其外貌与出镜动作；后续确认其身份与位置。"
+  ]
+}

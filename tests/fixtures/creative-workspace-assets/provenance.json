@@ -1,0 +1,19 @@
+{
+  "purpose": "Synthetic storyboard imagery for the isolated UI preview only. Not shipped in the production renderer and not user media.",
+  "tool": "image_gen",
+  "created": "2026-11-05",
+  "files": [
+    {
+      "file": "city.png",
+      "prompt": "Create one cinematic storyboard frame for a fictional short film UI thumbnail, landscape 16:9. A solitary young adult seen from behind on a rainy pedestrian overpass at blue hour, dense East Asian city apartment blocks and small amber windows, cool teal shadows, silver wet railings, one restrained red sign. Wide carefully composed real film still, 35mm grain, lived-in texture, atmospheric depth, no text, no typography, no watermark, no UI, no panels. It is synthetic demo artwork, not a factual photograph."
+    },
+    {
+      "file": "moon.png",
+      "prompt": "Create one cinematic storyboard frame for a fictional short film UI thumbnail, landscape 16:9. Warm quiet interior at night, a folded letter on an old wooden table beside a glowing paper moon lamp, window on the right showing deep indigo evening, subtle dust and tactile paper, nostalgic 35mm film, amber honey highlights and rich shadows. Photoreal production design and cinematic composition, wide shot, no text, no typography, no watermark, no UI, no panels. It is synthetic demo artwork."
+    },
+    {
+      "file": "coast.png",
+      "prompt": "Create one cinematic storyboard frame for a fictional short film UI thumbnail, landscape 16:9. A young adult cyclist in a pale shirt rides slowly along a seaside road toward distant hazy mountains, late summer golden daylight, coastal grass and weathered white guardrail, soft turquoise water, airy film photography with 35mm grain and natural warm highlights. Wide cinematic master shot with strong composition, no text, no typography, no watermark, no UI, no panels. It is synthetic demo artwork."
+    }
+  ]
+}

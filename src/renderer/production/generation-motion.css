@@ -1,0 +1,5 @@
+.generation-motion {position:relative;display:block;aspect-ratio:1.62;overflow:hidden;background:#141414}
+.generation-motion :is(.generation-motion-layer,.generation-motion-static,.generation-motion-fallback,.generation-motion-canvas) {position:absolute;inset:0;width:100%;height:100%}
+.generation-motion :is(.generation-motion-static,.generation-motion-fallback) {display:grid;align-items:center;background:black}
+.generation-motion .generation-art {display:block;width:100%;height:auto}
+.generation-motion[data-webgl]>.generation-motion-fallback,.generation-motion:has(.generation-motion-fallback)>.generation-motion-static,.generation-motion-canvas[hidden] {display:none}

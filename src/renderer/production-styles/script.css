@@ -1,0 +1,160 @@
+/* 剧本工作区。 */
+
+.production-script-studio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.production-script-composer {
+  padding: 0;
+  background: var(--paper);
+}
+
+.production-script-modes {
+  display: flex;
+  gap: var(--sp-6);
+  padding: 0 var(--sp-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.production-script-modes button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 52px;
+  padding: var(--sp-3-25) 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-4);
+  text-align: left;
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.production-script-modes button:hover {
+  color: var(--ink-2);
+}
+
+.production-script-modes button.active {
+  border-bottom-color: var(--accent);
+  color: var(--ink-1);
+}
+
+.production-script-modes strong {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+/* 剧本正文用衬线体，更接近"编辑稿"的阅读感。 */
+.production-story-input {
+  display: block;
+  width: 100%;
+  min-height: 440px;
+  margin: 0;
+  padding: var(--sp-8) var(--sp-9);
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: 2;
+  resize: vertical;
+}
+
+.production-story-input:focus {
+  outline: none;
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.production-story-input::placeholder {
+  color: var(--ink-6);
+}
+
+.production-script-actionbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-6);
+  border-top: 1px solid var(--border-muted);
+}
+
+.production-script-actionbar > .button-row {
+  margin: 0;
+}
+
+.production-story-count {
+  margin-right: var(--sp-2);
+  color: var(--ink-5);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.production-script-summary {
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+}
+
+.production-script-summary summary {
+  padding: var(--sp-2) 0;
+  cursor: pointer;
+}
+
+.production-script-history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  padding: var(--sp-2) 0;
+}
+
+.production-script-history button {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-2-5) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink-2);
+  text-align: left;
+  transition:
+    border-color var(--dur) var(--ease),
+    background var(--dur) var(--ease);
+}
+
+.production-script-history button:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.production-script-history small {
+  color: var(--ink-5);
+}
+
+@media (max-width: 640px) {
+  .production-script-modes {
+    gap: var(--sp-5);
+    padding-inline: var(--sp-4);
+  }
+
+  .production-story-input {
+    min-height: 360px;
+    padding: var(--sp-6) var(--sp-4);
+  }
+
+  .production-script-actionbar {
+    align-items: stretch;
+    flex-direction: column;
+    padding: var(--sp-4);
+  }
+
+  .production-script-actionbar > .button-row {
+    flex-wrap: wrap;
+  }
+}

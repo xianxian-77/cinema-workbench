@@ -1,0 +1,76 @@
+dialog.asset-window.workstation-frame {width:min(1250px,calc(100vw - 40px));height:min(820px,calc(100dvh - 54px))}
+.asset-window > .script-content {padding:10px}
+.asset-window > .script-status:empty {display:none}
+.asset-window > .script-status:not(:empty) {margin:0 10px 5px;padding:4px 0;border-radius:0}
+.asset-window:not(.reading-asset) .asset-layout {
+  grid-template-columns:clamp(186px,19vw,242px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px;
+}
+.asset-window:not(.reading-asset) .asset-list {
+  align-self:stretch;display:flex;flex-direction:column;gap:8px;padding:0 10px 0 0;
+  border:0;border-right:1px solid #777;border-radius:0;box-shadow:none;overflow:hidden;background:white;
+}
+.asset-directory-controls {display:flex;align-items:center;gap:6px;min-width:0;flex:none}
+.asset-window .asset-list .asset-filters {
+  flex:1;display:flex;width:auto;gap:0;padding:0;border:1px solid #111;border-radius:0;background:white;
+}
+.asset-window .asset-filters button {flex:1;min-height:32px;border-radius:0;color:#111}
+.asset-window .asset-filters button[aria-pressed=true] {background:#111;color:white}
+.asset-window .asset-filters button:enabled:not([aria-pressed=true]):hover {background:#ededed;color:#111}
+.asset-window .asset-items .asset-new {
+  flex:none;align-self:center;display:flex;align-items:center;justify-content:center;gap:0;
+  box-sizing:border-box;width:32px;height:32px;min-height:32px;padding:0;
+  border:1px solid #111;border-radius:0;background:white;color:#111;
+}
+.asset-window .asset-items .asset-new::before,.asset-window .asset-items .asset-new::after {content:none}
+.asset-window .asset-items .asset-new:focus-visible {outline-offset:-4px}
+.asset-window .asset-list .asset-items {
+  display:flex;flex-direction:column;gap:3px;flex:1;overflow:auto;flex-wrap:nowrap;max-height:none;
+}
+.asset-window .asset-item-row {align-items:center;gap:2px}
+.asset-window .asset-item-row .asset-item-select {
+  display:flex;align-items:center;gap:6px;min-height:38px;padding:3px 5px;background:white;color:#111;border:1px solid transparent;border-radius:0;
+}
+.asset-window .asset-item-row .asset-item-select:hover {border-color:#777}
+.asset-window .asset-item-row .asset-item-select[aria-pressed=true] {background:#111;color:#fff}
+.asset-window .asset-list .asset-items .asset-item-select strong {
+  padding:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start;font:600 14px/1.45 system-ui;
+}
+.asset-window .asset-item-select img {width:38px;height:30px;flex:none;border-radius:0;object-fit:cover}
+.asset-window .asset-item-select small {margin-inline-start:auto;white-space:nowrap;color:inherit}
+.asset-window .asset-item-row>.asset-item-delete {width:26px;height:30px}
+@media(hover:hover) {
+  .asset-window .asset-item-row:not(:hover):not(:focus-within)>.asset-item-delete {opacity:0}
+}
+.asset-window .asset-list>button {
+  flex:none;align-self:stretch;min-height:32px;padding:4px 8px;border-radius:0;font-size:13px;
+}
+.asset-window .asset-detail:not([data-view=overview]) {border:1px solid #111;border-radius:0;box-shadow:none}
+.asset-window .asset-detail[data-view=overview] {overflow:auto}
+.asset-window .asset-detail[data-view=overview]>.board-heading {
+  padding:3px 0 7px;border:0;border-bottom:1px solid #111;border-radius:0;box-shadow:none;background:white;
+}
+.asset-window .asset-detail>.board-heading .asset-identity h3 {color:#111;line-height:1.5;font-size:19px}
+.asset-window .asset-directory-empty {margin:auto;display:grid;justify-items:center;gap:12px;padding:16px;color:#444}
+.asset-window .asset-directory-empty h3 {margin:0}
+.asset-window .asset-authoring-board:not(:has(.asset-authoring-visual)) {grid-template-columns:minmax(0,1fr)}
+.asset-window .asset-authoring-visual {background:#fff}
+.asset-window .asset-authoring-fields {margin:0}
+.asset-window .asset-creative-references {box-shadow:none}
+.asset-window .asset-reference-heading[hidden]~.asset-reference-more {border-top:0}
+@media(max-width:780px) {
+  dialog.asset-window.workstation-frame {width:calc(100vw - 12px);height:calc(100dvh - 22px);max-width:none;max-height:none}
+  .asset-window > .script-content {padding:7px}
+  .asset-window:not(.reading-asset) .asset-layout {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px}
+  .asset-window:not(.reading-asset) .asset-list {
+    flex-direction:row;flex-wrap:wrap;align-items:center;align-content:start;
+    gap:6px;padding:0 0 6px;max-height:none;border:0;border-bottom:1px solid #777;
+  }
+  .asset-directory-controls {flex:1;min-width:126px}
+  .asset-window .asset-list .asset-filters {flex:0 1 150px}
+  .asset-window .asset-list .asset-filters button {padding:2px 6px}
+  .asset-window .asset-list>button {align-self:center}
+  .asset-window .asset-list .asset-items {order:2;flex:0 0 100%;flex-direction:row;align-items:center;overflow-x:auto;gap:6px}
+  .asset-window .asset-list .asset-items:empty {display:none}
+  .asset-window .asset-item-row {max-width:85%;flex:none}
+  .asset-window .asset-item-row .asset-item-select {min-height:32px}
+}

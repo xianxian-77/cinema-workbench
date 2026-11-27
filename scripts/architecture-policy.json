@@ -1,0 +1,477 @@
+{
+  "legacyCapabilities": {
+    "src/main/core/index.ts": ["Store"],
+    "src/main/production/contracts.ts": ["Store"],
+    "src/main/production/service.ts": ["ProductionRuntime", "Store"],
+    "src/main/production/service-action-ports.ts": ["ProductionRuntime", "Store"]
+  },
+  "owners": {
+    "src/main/production/assistant.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/main/production/assistant-approvals.ts",
+        "src/main/production/assistant-conversations.ts",
+        "src/main/production/assistant-execution-lifecycle.ts",
+        "src/main/production/assistant-objective.ts",
+        "src/main/production/assistant-overview.ts",
+        "src/main/production/assistant-pending-requests.ts",
+        "src/main/production/assistant-planning.ts",
+        "src/main/production/assistant-progress-guard.ts",
+        "src/main/production/assistant-prompt.ts",
+        "src/main/production/assistant-protocol.ts",
+        "src/main/production/assistant-request-lifecycle.ts",
+        "src/main/production/assistant-request.ts",
+        "src/main/production/assistant-results.ts",
+        "src/main/production/assistant-sessions.ts",
+        "src/main/production/assistant-tool-execution.ts",
+        "src/main/production/assistant-tool-payload.ts",
+        "src/main/production/assistant-tool-results.ts",
+        "src/main/production/assistant-tools.ts",
+        "src/main/production/assistant-types.ts",
+        "src/main/production/assistant-wait-recovery.ts",
+        "src/main/production/automation.ts",
+        "src/main/production/contracts.ts",
+        "src/main/production/errors.ts",
+        "src/main/production/frame/state.ts",
+        "src/main/production/model-backoff.ts",
+        "src/main/production/repositories.ts",
+        "src/main/production/skill-context.ts",
+        "src/shared/assistant-episodes.ts",
+        "src/shared/assistant-execution.ts",
+        "src/shared/assistant-limits.ts",
+        "src/shared/assistant-parallel.ts",
+        "src/shared/assistant-progress.ts",
+        "src/shared/desktop-blocker-codes.ts",
+        "src/shared/production-types.ts",
+        "src/shared/skill-review.ts",
+        "src/shared/text-model-settings.ts",
+        "src/shared/types.ts"
+      ],
+      "requiredDependencies": [
+        "src/main/production/assistant-sessions.ts",
+        "src/main/production/assistant-request-lifecycle.ts",
+        "src/main/production/assistant-planning.ts",
+        "src/main/production/assistant-execution-lifecycle.ts",
+        "src/main/production/assistant-tool-execution.ts",
+        "src/main/production/assistant-tool-results.ts"
+      ],
+      "requiredCalls": [
+        "src/main/production/assistant-sessions.ts#createAssistantSessions",
+        "src/main/production/assistant-request-lifecycle.ts#createAssistantRequestLifecycle",
+        "src/main/production/assistant-planning.ts#createAssistantPlanner",
+        "src/main/production/assistant-execution-lifecycle.ts#createAssistantExecutionLifecycle",
+        "src/main/production/assistant-tool-execution.ts#createAssistantToolExecutor",
+        "src/main/production/assistant-tool-results.ts#createAssistantToolResults"
+      ]
+    },
+    "src/main/core/index.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/main/core/library.ts",
+        "src/main/core/model-metrics.ts",
+        "src/main/core/model.ts",
+        "src/main/core/nas-locations.ts",
+        "src/main/core/nas-connection.ts",
+        "src/main/core/skill-approval.ts",
+        "src/main/core/skill-lifecycle.ts",
+        "src/main/core/skill-supplement.ts",
+        "src/main/core/skill-trials.ts",
+        "src/main/core/store.ts",
+        "src/main/core/text-model-settings.ts",
+        "src/main/core/training-evaluation.ts",
+        "src/main/core/training-execution.ts",
+        "src/main/core/training-image-plan.ts",
+        "src/main/core/training-input.ts",
+        "src/main/core/training-repository.ts",
+        "src/main/core/training-service.ts",
+        "src/main/core/training-state.ts",
+        "src/main/model-gateway.ts",
+        "src/shared/skill-review.ts",
+        "src/shared/training-image-types.ts",
+        "src/shared/types.ts"
+      ],
+      "requiredDependencies": [
+        "src/main/core/training-state.ts",
+        "src/main/core/training-service.ts",
+        "src/main/core/training-execution.ts",
+        "src/main/core/training-evaluation.ts",
+        "src/main/core/skill-trials.ts"
+      ],
+      "requiredCalls": [
+        "src/main/core/training-state.ts#createTrainingState",
+        "src/main/core/training-service.ts#TrainingService",
+        "src/main/core/training-execution.ts#createTrainingExecution",
+        "src/main/core/training-evaluation.ts#createTrainingEvaluation",
+        "src/main/core/skill-trials.ts#createSkillTrialService"
+      ]
+    },
+    "src/main/production/service.ts": {
+      "dependencies": [
+        "src/main/core/background-diagnostics.ts",
+        "src/main/core/files.ts",
+        "src/main/core/store.ts",
+        "src/main/production/adapters.ts",
+        "src/main/production/assistant-chat-attachments.ts",
+        "src/main/production/assistant-chat-store.ts",
+        "src/main/production/assistant-conversations.ts",
+        "src/main/production/assistant-ports.ts",
+        "src/main/production/assistant-tools.ts",
+        "src/main/production/assistant.ts",
+        "src/main/production/automation.ts",
+        "src/main/production/brain-repository.ts",
+        "src/main/production/contracts.ts",
+        "src/main/production/draft-core.ts",
+        "src/main/production/episodes.ts",
+        "src/main/production/evidence.ts",
+        "src/main/production/frame/asset-generation.ts",
+        "src/main/production/frame/asset-library.ts",
+        "src/main/production/frame/asset-basis.ts",
+        "src/main/production/frame/automation-context.ts",
+        "src/main/production/frame/automation.ts",
+        "src/main/production/frame/content.ts",
+        "src/main/production/frame/import.ts",
+        "src/main/production/frame/ports.ts",
+        "src/main/production/frame/reference-inputs.ts",
+        "src/main/production/frame/story-update-runtime.ts",
+        "src/main/production/frame/story-update-records.ts",
+        "src/main/production/handlers/frame.ts",
+        "src/main/production/handlers/frame-revision.ts",
+        "src/main/production/handlers/media.ts",
+        "src/main/production/handlers/openfilm.ts",
+        "src/main/production/handlers/project.ts",
+        "src/main/production/handlers/reference.ts",
+        "src/main/production/handlers/settings.ts",
+        "src/main/production/handlers/storage.ts",
+        "src/main/production/handlers/timeline.ts",
+        "src/main/production/handlers/training.ts",
+        "src/main/production/image-credentials.ts",
+        "src/main/production/media-execution-host.ts",
+        "src/main/production/media-task-execution.ts",
+        "src/main/production/movie-search-settings.ts",
+        "src/main/production/project-purge.ts",
+        "src/main/production/queue.ts",
+        "src/main/production/repositories.ts",
+        "src/main/production/runtime-lifecycle.ts",
+        "src/main/production/script-pipeline.ts",
+        "src/main/production/service-dispatch.ts",
+        "src/main/production/service-action-ports.ts",
+        "src/main/production/skill-context.ts",
+        "src/main/production/skill-binding-validation.ts",
+        "src/main/production/skill-metrics.ts",
+        "src/main/production/startup-recovery.ts",
+        "src/main/production/task-history.ts",
+        "src/main/production/task-lifecycle.ts",
+        "src/main/production/task-notifications.ts",
+        "src/main/production/training-images.ts",
+        "src/main/production/validation.ts",
+        "src/main/production/wechat.ts",
+        "src/main/production/workflow-compatibility.ts",
+        "src/shared/frame-routes.ts",
+        "src/shared/frame-production.ts",
+        "src/shared/image-settings.ts",
+        "src/shared/production-commands.ts",
+        "src/shared/production-types.ts",
+        "src/shared/training-image-types.ts",
+        "src/shared/types.ts"
+      ],
+      "requiredDependencies": [
+        "src/main/production/task-lifecycle.ts",
+        "src/main/production/runtime-lifecycle.ts",
+        "src/main/production/startup-recovery.ts",
+        "src/main/production/media-execution-host.ts",
+        "src/main/production/service-dispatch.ts"
+      ],
+      "requiredCalls": [
+        "src/main/production/task-lifecycle.ts#createProductionTasks",
+        "src/main/production/runtime-lifecycle.ts#ProductionLifecycle",
+        "src/main/production/startup-recovery.ts#recoverProductionRecords",
+        "src/main/production/startup-recovery.ts#recoverProductionTasks",
+        "src/main/production/media-execution-host.ts#createMediaExecutionPort",
+        "src/main/production/service-dispatch.ts#createProductionDispatcher",
+        "src/main/production/handlers/frame-revision.ts#createFrameRevisionHandler",
+        "src/main/production/frame/asset-library.ts#createFrameAssetLibrary",
+        "src/main/production/frame/asset-basis.ts#captureFrameAssetBasis",
+        "src/main/production/frame/story-update-runtime.ts#createFrameStoryUpdateRuntime",
+        "src/main/production/frame/story-update-records.ts#createStoryUpdateRecords",
+        "src/main/production/brain-repository.ts#createProductionBrain",
+        "src/main/production/handlers/settings.ts#createSettingsRuntime"
+      ]
+    },
+    "src/main/production/assistant-sessions.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/main/core/store.ts",
+        "src/main/production/assistant-conversations.ts",
+        "src/main/production/assistant-episode-routing.ts",
+        "src/main/production/assistant-protocol.ts",
+        "src/main/production/assistant-types.ts",
+        "src/main/production/repositories.ts",
+        "src/shared/production-types.ts"
+      ]
+    },
+    "src/main/production/assistant-request-lifecycle.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/main/production/assistant-episode-routing.ts",
+        "src/main/production/assistant-objective.ts",
+        "src/main/production/assistant-pending-requests.ts",
+        "src/main/production/assistant-prompt.ts",
+        "src/main/production/assistant-protocol.ts",
+        "src/main/production/assistant-sessions.ts",
+        "src/main/production/assistant-types.ts",
+        "src/shared/assistant-episodes.ts",
+        "src/shared/assistant-intent.ts",
+        "src/shared/production-types.ts"
+      ]
+    },
+    "src/main/production/assistant-planning.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/main/core/skill-rules.ts",
+        "src/main/production/assistant-planner-pool.ts",
+        "src/main/production/assistant-prompt.ts",
+        "src/main/production/assistant-protocol.ts",
+        "src/main/production/assistant-sessions.ts",
+        "src/main/production/assistant-stage-tools.ts",
+        "src/main/production/assistant-tool-payload.ts",
+        "src/main/production/assistant-types.ts",
+        "src/main/production/skill-context.ts",
+        "src/shared/assistant-targets.ts",
+        "src/shared/model-execution.ts",
+        "src/shared/production-types.ts"
+      ]
+    },
+    "src/main/production/assistant-execution-lifecycle.ts": {
+      "dependencies": [
+        "src/main/production/assistant-protocol.ts",
+        "src/main/production/assistant-types.ts",
+        "src/shared/production-types.ts"
+      ]
+    },
+    "src/main/production/assistant-tool-execution.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/main/production/assistant-prompt.ts",
+        "src/main/production/assistant-protocol.ts",
+        "src/main/production/assistant-request.ts",
+        "src/main/production/assistant-sessions.ts",
+        "src/main/production/assistant-tools.ts",
+        "src/main/production/assistant-types.ts",
+        "src/main/production/errors.ts",
+        "src/main/production/model-backoff.ts"
+      ]
+    },
+    "src/main/production/assistant-tool-results.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/main/production/assistant-objective.ts",
+        "src/main/production/assistant-progress-guard.ts",
+        "src/main/production/assistant-prompt.ts",
+        "src/main/production/assistant-protocol.ts",
+        "src/main/production/assistant-request.ts",
+        "src/main/production/assistant-sessions.ts",
+        "src/main/production/assistant-tools.ts",
+        "src/main/production/assistant-types.ts",
+        "src/shared/assistant-conversations.ts",
+        "src/shared/assistant-execution.ts",
+        "src/shared/production-types.ts",
+        "src/shared/types.ts"
+      ]
+    },
+    "src/main/production/task-lifecycle.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/main/core/store.ts",
+        "src/main/production/adapters.ts",
+        "src/main/production/frame/video.ts",
+        "src/main/production/media-task-state.ts",
+        "src/main/production/media-validation.ts",
+        "src/main/production/shot-match.ts",
+        "src/main/production/validation.ts",
+        "src/shared/production-types.ts",
+        "src/shared/task-pause.ts"
+      ]
+    },
+    "src/main/production/runtime-lifecycle.ts": {
+      "dependencies": []
+    },
+    "src/main/production/startup-recovery.ts": {
+      "dependencies": [
+        "src/main/core/store.ts",
+        "src/main/production/assistant-conversations.ts",
+        "src/main/production/frame-submission-migration.ts",
+        "src/main/production/frame/legacy-migration.ts",
+        "src/main/production/frame/previs.ts",
+        "src/main/production/frame/prompts.ts",
+        "src/main/production/media-task-state.ts",
+        "src/main/production/repositories.ts",
+        "src/main/production/submission-policy-migration.ts",
+        "src/shared/production-types.ts",
+        "src/shared/task-pause.ts"
+      ]
+    },
+    "src/main/production/media-execution-port.ts": {
+      "dependencies": [
+        "src/shared/production-types.ts"
+      ]
+    },
+    "src/main/production/media-execution-host.ts": {
+      "dependencies": [
+        "src/main/core/store.ts",
+        "src/main/production/draft-core.ts",
+        "src/main/production/frame/previs-video.ts",
+        "src/main/production/media-execution-port.ts",
+        "src/main/production/media-skill-context.ts",
+        "src/main/production/repositories.ts",
+        "src/shared/production-types.ts"
+      ]
+    },
+    "src/main/production/media-task-execution.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/main/production/frame/asset-basis.ts",
+        "src/main/production/frame/video.ts",
+        "src/main/production/image-task-inputs.ts",
+        "src/main/production/media-execution-port.ts",
+        "src/shared/production-types.ts"
+      ]
+    },
+    "src/main/production/service-dispatch.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/main/production/assistant-chat-store.ts",
+        "src/main/production/assistant.ts",
+        "src/main/production/command-entry.ts",
+        "src/main/production/contracts.ts",
+        "src/main/production/frame/automation.ts",
+        "src/main/production/validation.ts",
+        "src/shared/assistant-conversations.ts",
+        "src/shared/production-commands.ts",
+        "src/shared/production-types.ts"
+      ]
+    },
+    "src/main/core/training-state.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/main/core/store.ts",
+        "src/shared/types.ts"
+      ]
+    },
+    "src/main/core/training-service.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/main/core/model.ts",
+        "src/main/core/training-model-operation.ts",
+        "src/main/core/training-scheduler.ts",
+        "src/shared/model/backoff.ts",
+        "src/shared/types.ts"
+      ]
+    },
+    "src/main/core/training-execution.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/main/core/model.ts",
+        "src/main/core/skill-validation.ts",
+        "src/main/core/training-budget.ts",
+        "src/main/core/training-evaluation.ts",
+        "src/main/core/training-input.ts",
+        "src/main/core/training-model-operation.ts",
+        "src/main/core/training-progress.ts",
+        "src/main/core/training-state.ts",
+        "src/shared/types.ts"
+      ]
+    },
+    "src/main/core/training-evaluation.ts": {
+      "dependencies": [
+        "src/main/core/evaluation-routing.ts",
+        "src/main/core/files.ts",
+        "src/main/core/model.ts",
+        "src/main/core/skill-trials.ts",
+        "src/main/core/skill-validation.ts",
+        "src/main/core/training-budget.ts",
+        "src/main/core/training-image-plan.ts",
+        "src/main/core/training-input.ts",
+        "src/main/process-lifecycle.ts",
+        "src/shared/training-image-types.ts",
+        "src/shared/types.ts"
+      ]
+    },
+    "src/main/core/skill-trials.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/main/core/model.ts",
+        "src/main/core/skill-rules.ts",
+        "src/main/core/skill-validation.ts",
+        "src/main/core/training-image-plan.ts",
+        "src/main/core/training-input.ts",
+        "src/main/model-world-guidance.ts",
+        "src/shared/desktop-blocker-codes.ts",
+        "src/shared/training-image-types.ts",
+        "src/shared/types.ts"
+      ]
+    },
+    "src/main/core/training-input.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/shared/types.ts"
+      ]
+    },
+    "src/main/production/brain-artifacts.ts": {
+      "dependencies": [
+        "src/shared/production-types.ts",
+        "src/shared/production-brain.ts",
+        "src/main/production/frame/state.ts"
+      ]
+    },
+    "src/main/production/production-brain.ts": {
+      "dependencies": [
+        "src/main/core/files.ts",
+        "src/main/production/validation.ts",
+        "src/shared/production-brain.ts",
+        "src/main/production/brain-artifacts.ts"
+      ],
+      "requiredCalls": [
+        "src/main/production/brain-artifacts.ts#productionBrainArtifacts"
+      ]
+    },
+    "src/main/production/brain-repository.ts": {
+      "dependencies": [
+        "src/main/core/store.ts",
+        "src/shared/production-brain.ts",
+        "src/main/production/production-brain.ts"
+      ],
+      "requiredCalls": [
+        "src/main/production/production-brain.ts#readProductionBrain",
+        "src/main/production/production-brain.ts#saveProductionBrain"
+      ]
+    },
+    "src/main/production/handlers/settings.ts": {
+      "dependencies": [
+        "src/main/production/video-codex-connection.ts",
+        "src/main/core/model.ts",
+        "src/main/production/image-credentials.ts",
+        "src/main/production/validation.ts",
+        "src/main/production/contracts.ts",
+        "src/shared/production-types.ts",
+        "src/main/core/store.ts",
+        "src/shared/image-settings.ts",
+        "src/main/core/files.ts",
+        "src/main/core/background-diagnostics.ts"
+      ]
+    }
+  },
+  "complexity": {
+    "src/main/production/assistant.ts": {
+      "statements": 990,
+      "branches": 310
+    },
+    "src/main/production/service.ts": {
+      "statements": 185,
+      "branches": 20
+    },
+    "src/main/core/index.ts": {
+      "statements": 355,
+      "branches": 80
+    }
+  }
+}

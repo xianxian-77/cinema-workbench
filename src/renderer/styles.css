@@ -1,0 +1,54 @@
+@import './app/image-drop.css';
+@import './assistant/result-chat.css';
+@import './production/frame/video-revision-reference.css';
+@import './production/frame/video-revision-result.css';
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/controls.css";
+@import "./styles/shell.css";
+@import "./styles/common.css";
+@import "./styles/project-work.css";
+@import "./styles/jobs.css";
+@import "./styles/task-center.css";
+@import "./styles/assistant-conversations.css";
+@import "./styles/skills.css";
+@import "./styles/library.css";
+@import "./styles/settings.css";
+@import "./styles/overlays.css";
+@import "./styles/responsive.css";
+@import "./production/production-meadow.css";
+
+@import './production/generation-wait.css';
+@import './production/generation-motion.css';
+@import "./styles/archive.css";
+@import "./styles/choice-motion.css";
+@import "./styles/task-dispatch.css";
+
+@import "./styles/conversation-desk.css";
+
+@import "./styles/desktop-select.css";
+
+@import './app/completion-feedback.css';
+
+@import './production/frame/asset-editor.css';
+@import './production/frame/asset-generation-canvas.css';
+@import './production/frame/prompt-references.css';
+@import './production/image-viewer.css';
+@import './production/frame/reference-editor.css';
+
+@import './styles/style-workspace.css';
+
+@import "./styles/settings-desk.css";
+
+@import './production/frame/program-workbench.css';
+@import './production/frame/program-processing.css';
+@import './production/frame/program-planning-dialog.css';
+@import './styles/workspace-return.css';
+@import './styles/workspace-backdrop.css';
+@import './styles/workspace-page-artwork.css';
+
+@import './styles/action-buttons.css';
+
+@import './app/removal-button.css';
+@import '../../studio-3d/edit-controls.css';
+@import '../../studio-3d/scrollbars.css';

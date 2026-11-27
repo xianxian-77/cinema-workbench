@@ -1,0 +1,16 @@
+export const assistantLimits = {
+  supplementInstruction: 20000,
+  requestRequirements: 12,
+  requestReceipts: 40,
+  requestVisibleReceipts: 8,
+  requestEvidenceIds: 12,
+  requestSourceReceipts: 12,
+  requestCheckRefusals: 3,
+  progressWarning: 6,
+  progressStop: 10,
+  progressReadWarning: 48,
+  progressReadStop: 64,
+  progressObservations: 64,
+  pendingRequests: 12,
+  plannerConcurrency: 2,
+} as const;

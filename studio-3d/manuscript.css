@@ -1,0 +1,90 @@
+/* The manuscript desk shares one frame across writing, settings and references. */
+dialog.workstation-frame {
+  box-sizing:border-box;
+  width:min(1080px,calc(100vw - 48px));
+  height:min(800px,calc(100dvh - 64px));
+  padding:4px;
+  color:#111;
+  background:#fff;
+  border:3px double #111;
+  border-radius:0;
+  box-shadow:4px 4px #111;
+}
+.workstation-frame > .script-head {
+  flex:none;display:flex;align-items:center;gap:12px;min-height:34px;
+  margin:0;padding:4px 6px 4px 12px;background:#111;color:white;border:0;border-radius:0;
+}
+.workstation-frame .script-head h2 {
+  padding:0;margin:0;border:0;box-shadow:none;
+  background:transparent;color:inherit;font:700 17px/1.35 system-ui,sans-serif;
+}
+.workstation-frame .script-head h2::before {display:none}
+.workstation-frame .script-head::after {
+  content:"";order:1;flex:1;height:4px;
+  background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/4px 4px;
+}
+.workstation-frame .script-head .exit {
+  order:2;width:28px;height:26px;min-height:0;margin:0;padding:0;
+  color:#111;background:#fff;border:1px solid #fff;border-radius:0;box-shadow:none;font:700 20px/1 system-ui;
+}
+.manuscript-nav {
+  flex:none;display:flex;align-items:stretch;gap:4px;
+  padding:8px 8px 0;border-bottom:1px solid #111;
+}
+.manuscript-nav > button {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;
+  padding:4px 12px;border:1px solid #444;border-bottom:0;border-radius:0;
+  color:#111;background:#fff;font:600 14px/1.35 system-ui,sans-serif;
+}
+.manuscript-nav > button[aria-pressed=true]{background:#111;color:white}
+.manuscript-ref-samples {display:inline-flex;align-items:center}
+.manuscript-ref-samples:empty {display:none}
+.manuscript-ref-samples img {
+  width:23px;height:19px;object-fit:cover;background:#eee;border:1px solid currentColor;border-radius:0;
+}
+.manuscript-ref-samples img+img{margin-left:-5px}
+.manuscript-window > .script-content {
+  box-sizing:border-box;min-height:0;padding:clamp(10px,1.6vw,20px);overscroll-behavior:contain;
+}
+.manuscript-window .script-content[data-view="正文"] {display:flex;flex-direction:column;padding-block:4px}
+.manuscript-page {
+  display:flex;flex-direction:column;flex:1 0 170px;min-height:0;
+  width:100%;max-width:78ch;margin-inline:auto;
+}
+.manuscript-tools {
+  display:flex;align-items:center;gap:12px;padding:clamp(9px,1.6vh,16px) 0;
+  border-bottom:1px dotted #777;
+}
+.manuscript-window .manuscript-title {
+  flex:1;min-width:0;padding:4px;background:white;color:#111;border:0;border-radius:0;
+  font:700 clamp(18px,2.15vw,26px)/1.4 system-ui,sans-serif;
+}
+.manuscript-window .manuscript-tools .manuscript-import {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  width:auto;height:32px;padding:3px 9px;
+  border:1px solid #111;border-radius:0;font:550 13px/1.3 system-ui,sans-serif;
+}
+.manuscript-import svg {width:17px;height:17px}
+.manuscript-window .manuscript-page > textarea {
+  flex:1;min-height:72px;margin:0;padding:14px 5px;border:0;border-radius:0;resize:none;
+  color:#161616;background:#fff;
+  font:400 clamp(15px,1.35vw,17px)/1.85 system-ui,"PingFang SC",sans-serif;
+  scrollbar-gutter:stable;
+}
+.manuscript-window :is(.manuscript-title,textarea):focus-visible {outline:1px dotted #777;outline-offset:-2px}
+.manuscript-window .manuscript-page .import-confirm {flex:none;max-height:38%;overflow:auto}
+.manuscript-window .manuscript-page > button {align-self:flex-start}
+.manuscript-window > footer {
+  flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;
+  padding:7px 12px;border-top:1px solid #111;background:white;
+}
+.manuscript-count {margin-right:auto;color:#484848;font:12px/1.5 system-ui;font-variant-numeric:tabular-nums}
+.manuscript-window > footer .generate {min-height:34px;padding:4px 16px;border-radius:0}
+.manuscript-window > .script-status:empty {display:none}
+.manuscript-window > .script-status:not(:empty) {margin:3px 10px;padding:5px 0;color:#111;background:white}
+@media(max-width:620px){
+  dialog.manuscript-window {width:calc(100vw - 12px);height:calc(100dvh - 22px);max-width:none;max-height:none}
+  .manuscript-nav {gap:2px;padding-inline:4px}
+  .manuscript-nav > button {padding-inline:9px}
+  .manuscript-ref-samples img+img{display:none}
+}

@@ -1,0 +1,17 @@
+/* Ink stamp in a reserved slot, so changing a choice never moves its neighbours. */
+button.plan-choice {position:relative;}
+button.plan-choice .choice-mark,.plan-select .choice-mark {display:inline-grid;place-items:center;vertical-align:middle;flex:none;width:15px;height:15px;box-sizing:border-box;color:#30252a;background:#ffde77;border:1px solid #382d32;border-radius:50%;pointer-events:none;font-style:normal;}
+button.plan-choice[aria-pressed=false] .choice-mark {visibility:hidden;}
+button.plan-choice[aria-pressed=true] {border-color:#392e32;}
+.plan-select {display:inline-flex;align-items:center;gap:6px;max-width:100%;}
+.plan-select select {min-width:0;max-width:100%;}
+.frame-version-tabs button.plan-choice,.frame-history button.plan-choice {display:inline-flex;align-items:center;gap:7px;}
+.frame-version-tabs button.plan-choice[aria-pressed=true],.frame-history button.plan-choice[aria-pressed=true],.frame-route-options button.plan-choice[aria-pressed=true] {color:#30252a;background:#55cab8;border-color:#392e32;box-shadow:2px 2px 0 #a29b8d;}
+.frame-route-options button.plan-choice .choice-mark,.count-choices button.plan-choice .choice-mark {position:absolute;top:6px;right:6px;}
+.frame-route-options button.plan-choice {padding-right:29px;}
+@media (prefers-reduced-motion:no-preference) {
+  .plan-choice[data-choice-pointer][aria-pressed=true] .choice-mark svg {animation:choice-stamp 210ms cubic-bezier(.2,.8,.25,1) both;}
+}
+@keyframes choice-stamp {0%{opacity:.5;transform:translateY(-3px) scale(.91)}55%{opacity:1;transform:translateY(1px) scale(1.08)}100%{transform:translateY(0) scale(1)}}
+.script-purpose label .purpose-check {display:inline-grid;place-items:center;min-width:13px;font-style:normal;}.script-purpose label:has(input:checked) .purpose-check {color:#30252a;}
+@media(prefers-reduced-motion:no-preference){.policy-choice:has(input:checked:focus:not(:focus-visible)) i svg,.script-purpose label:has(input:checked:focus:not(:focus-visible)) .purpose-check svg {animation:choice-stamp 210ms cubic-bezier(.2,.8,.25,1);}}

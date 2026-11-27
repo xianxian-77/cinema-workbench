@@ -1,0 +1,596 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/single"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/single"
+          },
+          "minItems": 2,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "schema_version",
+        "variants"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "single": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "title",
+        "logline",
+        "estimated_duration_sec",
+        "characters",
+        "locations",
+        "props",
+        "scenes",
+        "shots",
+        "notes"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "logline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "一句话概括原稿核心事件，建议不超过50字；不提炼主题意义或添加评价。"
+        },
+        "estimated_duration_sec": {
+          "description": "本案所有镜头 duration_sec 的实际合计。与指定的全片目标不符时，在 notes 记录原因。",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7200
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "description",
+              "source_ids"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^C[0-9]{3,}$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "maxItems": 12,
+                "uniqueItems": true,
+                "description": "原文中的简称、代称或同义称呼；用于后续稳定关联同一对象，不合并不同对象。"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "parent_location_id": {
+                "type": "string",
+                "pattern": "^L[0-9]{3,}$",
+                "description": "可选：设备内部、房间内部或子空间所属的上一级地点。只用于从母空间中提取设备外形与位置。"
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^S[0-9]{3,5}$"
+                },
+                "minItems": 0,
+                "maxItems": 24000,
+                "uniqueItems": true
+              },
+              "traits": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1,
+                  "not": {
+                    "enum": [
+                      "__proto__",
+                      "prototype",
+                      "constructor"
+                    ]
+                  }
+                },
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "description": "本版原文明确需要的状态，维度按剧情动态命名；静态主体说明保留在 description，不通过状态变化复制主体。"
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "description",
+              "source_ids"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^L[0-9]{3,}$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "maxItems": 12,
+                "uniqueItems": true,
+                "description": "原文中的简称、代称或同义称呼；用于后续稳定关联同一对象，不合并不同对象。"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^S[0-9]{3,5}$"
+                },
+                "minItems": 0,
+                "maxItems": 24000,
+                "uniqueItems": true
+              },
+              "traits": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1,
+                  "not": {
+                    "enum": [
+                      "__proto__",
+                      "prototype",
+                      "constructor"
+                    ]
+                  }
+                },
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "description": "本版原文明确需要的状态，维度按剧情动态命名；静态主体说明保留在 description，不通过状态变化复制主体。"
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "description",
+              "source_ids"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^P[0-9]{3,}$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "maxItems": 12,
+                "uniqueItems": true,
+                "description": "原文中的简称、代称或同义称呼；用于后续稳定关联同一对象，不合并不同对象。"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^S[0-9]{3,5}$"
+                },
+                "minItems": 0,
+                "maxItems": 24000,
+                "uniqueItems": true
+              },
+              "traits": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1,
+                  "not": {
+                    "enum": [
+                      "__proto__",
+                      "prototype",
+                      "constructor"
+                    ]
+                  }
+                },
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "description": "本版原文明确需要的状态，维度按剧情动态命名；静态主体说明保留在 description，不通过状态变化复制主体。"
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "scenes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "heading",
+              "location_id",
+              "character_ids",
+              "prop_ids",
+              "source_ids",
+              "action",
+              "dialogue",
+              "sound"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^SC[0-9]{3,}$"
+              },
+              "heading": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "location_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^L[0-9]{3,}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "character_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^C[0-9]{3,}$"
+                },
+                "minItems": 0,
+                "maxItems": 100,
+                "uniqueItems": true
+              },
+              "prop_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^P[0-9]{3,}$"
+                },
+                "minItems": 0,
+                "maxItems": 100,
+                "uniqueItems": true
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^S[0-9]{3,5}$"
+                },
+                "minItems": 0,
+                "maxItems": 24000,
+                "uniqueItems": true
+              },
+              "action": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12000,
+                "description": "忠实整理本场已有事件和明确的环境、表演细节，不新增人物内心；推断或建议另在notes注明依据。"
+              },
+              "dialogue": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "speaker",
+                    "text",
+                    "source_id"
+                  ],
+                  "properties": {
+                    "speaker": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 600
+                    },
+                    "source_id": {
+                      "type": "string",
+                      "pattern": "^S[0-9]{3,5}$"
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 500
+              },
+              "sound": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "minItems": 0,
+                "maxItems": 50
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 1000
+        },
+        "shots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "scene_id",
+              "source_ids",
+              "duration_sec",
+              "visual",
+              "dialogue",
+              "sound",
+              "continuity"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^SH[0-9]{3,}$"
+              },
+              "scene_id": {
+                "type": "string",
+                "pattern": "^SC[0-9]{3,}$"
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^S[0-9]{3,5}$"
+                },
+                "minItems": 0,
+                "maxItems": 24000,
+                "uniqueItems": true
+              },
+              "location_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^L[0-9]{3,}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "本镜实际所在空间；新方案必须明确填写。null 表示原稿没有可归属的独立空间。"
+              },
+              "character_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^C[0-9]{3,}$"
+                },
+                "uniqueItems": true,
+                "maxItems": 100,
+                "description": "本镜画面实际可见并参与动作的角色资产；新方案必须按当前镜头而不是整场填写。"
+              },
+              "prop_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^P[0-9]{3,}$"
+                },
+                "uniqueItems": true,
+                "maxItems": 200,
+                "description": "本镜实际可见并参与动作的道具记录；只填写当前镜头用到的道具。"
+              },
+              "duration_sec": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 7200,
+                "description": "本镜完整动作、对白、反应所需的正整数秒数。阶段预算只作节奏参考，全片镜头合计为实际总时长。按指定总时长编排；若保全原文后仍有偏差，在 notes 写明原因。"
+              },
+              "shot_size": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 80,
+                "description": "仅兼容已保存的旧摄影信息；新的第02阶段叙事拆解省略此字段。"
+              },
+              "camera_angle": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 120,
+                "description": "仅兼容已保存的旧摄影信息；新的第02阶段叙事拆解省略此字段。"
+              },
+              "camera_movement": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 160,
+                "description": "仅兼容已保存的旧摄影信息；新的第02阶段叙事拆解省略此字段。"
+              },
+              "visual": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 3000,
+                "description": "依据正文段落组织可见画面，保留原有空间、环境、动作及比喻；不得添加无依据的天气、物件、动机或事件。"
+              },
+              "dialogue": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "speaker",
+                    "text",
+                    "source_id"
+                  ],
+                  "properties": {
+                    "speaker": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 600
+                    },
+                    "source_id": {
+                      "type": "string",
+                      "pattern": "^S[0-9]{3,5}$"
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 100
+              },
+              "sound": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "minItems": 0,
+                "maxItems": 20
+              },
+              "continuity": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "start_state": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000,
+                "description": "新方案的镜头承接状态；必须与上一镜 end_state 完全一致。旧方案可省略。"
+              },
+              "end_state": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000,
+                "description": "新方案的镜头结束状态；必须成为下一镜 start_state。旧方案可省略。"
+              },
+              "stage": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 1000
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "synopsis": {
+          "type": "string",
+          "description": "约150–200个中文字符的故事梗概，忽略空白计数；按原文呈现顺序交代已有环境、人物处境、冲突、经过和结果，不补写天气、心理、情节或主题评价。篇幅是建议，旧结果可省略，偏差不拒收。"
+        }
+      }
+    }
+  }
+}

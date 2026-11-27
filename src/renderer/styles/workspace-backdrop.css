@@ -1,0 +1,45 @@
+/* Impeccable: the approved background frames the workspace; content owns the foreground. */
+.workspace { position:relative; isolation:isolate; }
+.workspace > main,.workspace > .boot-screen { position:relative; z-index:1; }
+.workspace-backdrop { position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none; user-select:none; contain:paint; }
+.workspace-backdrop svg { display:block; position:absolute; pointer-events:none; }
+.ambient-home { display:none; position:absolute; inset:0; }
+.workspace:has(.page:not([hidden]) .is-creative-home) .ambient-home { display:block; }
+.workspace-backdrop .workspace-stage-art { display:none; }
+.workspace-stage-art,.workspace-page-artwork { inset:0; width:100%; height:100%; opacity:.8; }
+.workspace-stage-art *,.workspace-page-artwork * { vector-effect:non-scaling-stroke; }
+.workspace:has(.page:not([hidden]) :is(.is-creating,.frame-main[data-stage=script])) .ambient-script,
+.workspace:has(.page:not([hidden]) .frame-main[data-stage=shots]) .ambient-shots,
+.workspace:has(.page:not([hidden]) .frame-main[data-stage=assets]) .ambient-assets,
+.workspace:has(.page:not([hidden]) .frame-main[data-stage=prompts]) .ambient-prompts,
+.workspace:has(.page:not([hidden]) .frame-main[data-stage=video]) .ambient-video,
+.workspace:has(.page:not([hidden]) .frame-main[data-stage=edit]) .ambient-edit { display:block; }
+.ambient-window { width:300px; height:375px; left:-258px; top:44px; opacity:.65; }
+.ambient-tracks { width:210px; height:min(720px,90%); right:-178px; top:80px; opacity:.65; }
+.ambient-ground { width:calc(100% - 160px); height:180px; left:160px; bottom:-150px; opacity:.65; }
+.ambient-dot-field { position:absolute; left:80px; bottom:10px; width:250px; height:80px; opacity:.3; background-image:radial-gradient(circle,#aa8db9 1.4px,transparent 1.6px); background-size:18px 18px; mask-image:linear-gradient(90deg,#000,transparent); }
+.workspace:has(.page:not([hidden]) .is-creative-home) { --ambient-rail:246px; }
+.workspace:has(.page:not([hidden]) .is-creative-home) .ambient-window { left:-54px; top:38px; opacity:.82; }
+.workspace:has(.page:not([hidden]) .is-creative-home) .ambient-tracks { right:calc(var(--ambient-rail) - 20px); top:120px; height:calc(100% - 200px); max-height:720px; opacity:.85; }
+.workspace:has(.page:not([hidden]) .is-creative-home) .ambient-ground { right:var(--ambient-rail); width:auto; left:160px; bottom:-115px; height:245px; opacity:.8; }
+.workspace:has(.page:not([hidden]) .is-creative-home) .ambient-dot-field { left:156px; bottom:18px; height:90px; opacity:.6; }
+/* A light pause while editing keeps the page's attention with the user's input. */
+body:has(input:focus,textarea:focus,[contenteditable=true]:focus) .workspace-backdrop * { animation-play-state:paused; }
+.workspace-backdrop[data-paused=true] * { animation-play-state:paused!important; }
+@media(prefers-reduced-motion:no-preference) {
+  .ambient-node { animation:ambient-node-drift 16s ease-in-out infinite; }
+  .ambient-node-two { animation-delay:-7s; animation-duration:19s; }
+  .ambient-node-three { animation-delay:-11s; animation-duration:22s; }
+  .ambient-paper { animation:ambient-paper-shift 24s ease-in-out infinite; }
+  .ambient-dot-field { animation:ambient-dot-breathe 18s ease-in-out infinite; }
+}
+@keyframes ambient-node-drift { 0%,100% { transform:translateY(-7px); } 50% { transform:translateY(7px); } }
+@keyframes ambient-paper-shift { 0%,100% { transform:translateY(0); } 50% { transform:translateY(6px); } }
+@keyframes ambient-dot-breathe { 0%,100% { filter:opacity(.7); } 50% { filter:opacity(1); } }
+@media(max-width:1100px) {
+  .workspace:has(.page:not([hidden]) .is-creative-home) { --ambient-rail:224px; }
+  .workspace:has(.page:not([hidden]) .is-creative-home) .ambient-window { left:-172px; opacity:.65; }
+  .workspace:has(.page:not([hidden]) .is-creative-home) .ambient-tracks { right:calc(var(--ambient-rail) - 116px); }
+  .workspace:has(.page:not([hidden]) .is-creative-home) .ambient-ground { left:128px; bottom:-168px; }
+}
+@media(prefers-reduced-motion:reduce) { .workspace-backdrop * { animation:none!important; } }

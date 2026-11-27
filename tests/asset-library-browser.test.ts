@@ -1,0 +1,185 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+import {mkdir} from 'node:fs/promises';
+import path from 'node:path';
+import {chromium} from 'playwright-core';
+import {findHeadlessShell} from './helpers/environment';
+import type {} from './fixtures/asset-library-browser';
+
+let bundle:ReturnType<typeof build>|undefined;
+async function fixture(context:test.TestContext,largeRequirements=false){
+  bundle??=build({entryPoints:['tests/fixtures/asset-library-browser.tsx'],bundle:true,write:false,outdir:'work/asset-library-test',format:'iife',platform:'browser',jsx:'automatic',logLevel:'silent'});
+  const browser=await chromium.launch({headless:true,executablePath:process.env.FRAME_TEST_CHROMIUM_EXECUTABLE||await findHeadlessShell(path.resolve('resources/openfilm/browsers'))||chromium.executablePath()});
+  context.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:960,height:680}});page.setDefaultTimeout(6500);
+  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));context.after(()=>assert.deepEqual(errors,[]));
+  await page.route('**/*',route=>route.abort());await page.setContent('<div id="root" class="app-shell"></div>');
+  await page.evaluate(value=>{window.__assetLibraryLargeRequirements=value;},largeRequirements);
+  const built=await bundle;for(const css of built.outputFiles!.filter(file=>file.path.endsWith('.css')))await page.addStyleTag({content:css.text});await page.addScriptTag({content:built.outputFiles!.find(file=>file.path.endsWith('.js'))!.text});
+  await page.getByRole('button',{name:'编辑窗边访客',exact:true}).waitFor();
+  return page;
+}
+
+test('library pages one card per subject, reads history only on demand and creates/upload exact ID beyond the first page',{timeout:30000},async context=>{
+  const page=await fixture(context);
+  assert.equal(await page.getByRole('button',{name:'编辑透明材质设计',exact:true}).count(),0);
+  assert.equal(await page.locator('.frame-asset-card').count(),40);
+  assert.equal(await page.evaluate(()=>window.__assetLibrary.calls.filter(call=>call.action==='frame.library.detail').length),0);
+  await page.getByRole('button',{name:'下一页资产',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelectorAll('.frame-asset-card').length===3);
+  assert.equal(await page.evaluate(()=>window.__assetLibrary.calls.some(call=>call.action==='frame.library.read'&&call.payload.offset===40&&call.read)),true);
+  await page.getByRole('button',{name:'新建资产',exact:true}).click();
+  await page.getByRole('textbox',{name:'名称',exact:true}).fill('第44个新主体');
+  await page.getByRole('button',{name:'上传图片',exact:true}).click();
+  await page.getByRole('dialog',{name:'第44个新主体',exact:true}).waitFor();
+  const writes=await page.evaluate(()=>window.__assetLibrary.calls.filter(call=>!call.read));
+  const save=writes.find(call=>call.action==='frame.library.saveSubject'),upload=writes.find(call=>call.action==='assets.upload');
+  assert.equal(save?.payload.name,'第44个新主体');assert.equal(upload?.payload.assetId,'created-1');
+  assert.equal(writes.some(call=>call.action==='frame.asset.create'),false);
+});
+
+test('legacy state variants stay read-only, and merge/split still use human-confirmed names and images',{timeout:30000},async context=>{
+  const page=await fixture(context);
+  await page.getByRole('button',{name:'编辑窗边访客',exact:true}).click();
+  const editor=page.getByRole('dialog',{name:'窗边访客',exact:true});await editor.waitFor();
+  await editor.getByRole('textbox',{name:'别名',exact:true}).fill('红斗篷的人、窗边客人');
+  await editor.getByRole('button',{name:'保存修改',exact:true}).click();
+  await page.waitForFunction(()=>window.__assetLibrary.project().assets[0].aliases?.includes('窗边客人'));
+  await editor.getByRole('button',{name:'历史 · 透明材质设计',exact:true}).click();
+  const state=page.getByRole('dialog',{name:'透明材质设计',exact:true});await state.waitFor();
+  assert.equal(await state.getByRole('group',{name:'图片历史版本'}).count(),1);
+  await state.getByText('历史角色图片',{exact:true}).waitFor();
+  assert.equal(await state.getByRole('button',{name:'新增状态',exact:true}).count(),0);
+  assert.equal(await state.getByRole('textbox',{name:'特征名称 1',exact:true}).count(),0);
+  await state.locator('.frame-editor-preview img').evaluate((image:HTMLImageElement)=>image.decode());
+  assert.equal(await state.evaluate(element=>element.getBoundingClientRect().right<=960&&element.getBoundingClientRect().bottom<=680),true);
+  await mkdir(path.resolve('work/asset-library-screenshots'),{recursive:true});
+  await page.screenshot({path:'work/asset-library-screenshots/state-960x680.png'});
+  await state.getByRole('button',{name:'主体 · 窗边访客',exact:true}).click();await editor.waitFor();
+  assert.equal(await editor.getByRole('button',{name:'新增状态',exact:true}).count(),0);
+  await editor.getByText('更多身份操作',{exact:true}).click();
+  await editor.getByText('更多身份操作',{exact:true}).evaluate(element=>element.scrollIntoView({block:'center'}));
+  await page.screenshot({path:'work/asset-library-screenshots/more-960x680.png'});
+  await editor.getByRole('button',{name:'合并同一主体',exact:true}).click();
+  const merge=editor.getByLabel('合并同一主体',{exact:true});await merge.getByRole('radio').first().waitFor();
+  assert.equal(await merge.getByRole('img').count()>0,true);
+  await merge.getByRole('radio').first().check();
+  await merge.getByRole('textbox',{name:'人工判断依据'}).fill('人工确认同一身份');
+  await merge.getByRole('button',{name:'确认合并',exact:true}).scrollIntoViewIfNeeded();
+  await merge.evaluate(element=>element.scrollIntoView({block:'start'}));
+  await page.screenshot({path:'work/asset-library-screenshots/merge-960x680.png'});
+  await merge.getByRole('button',{name:'取消',exact:true}).click();
+  await editor.getByRole('button',{name:'拆分不同主体',exact:true}).click();
+  const split=editor.getByLabel('拆分不同主体',{exact:true});await split.getByText('图片版本 1',{exact:true}).waitFor();
+  assert.equal(await split.getByRole('checkbox').count()>=3,true);
+  await split.getByRole('textbox',{name:'新主体名称',exact:true}).fill('独立的访客');
+  await split.getByRole('checkbox').first().check();
+  await split.getByRole('textbox',{name:'人工判断依据'}).fill('人工确认此状态属于另一个人');
+  await split.getByRole('button',{name:'确认拆分',exact:true}).click();
+  await page.waitForFunction(()=>window.__assetLibrary.calls.some(call=>call.action==='frame.library.split'));
+  const splitPayload=await page.evaluate(()=>window.__assetLibrary.calls.find(call=>call.action==='frame.library.split')!.payload);
+  assert.equal(splitPayload.sourceId,'hero');assert.deepEqual(splitPayload.variantIds,['state']);
+  await editor.getByRole('button',{name:'合并同一主体',exact:true}).click();
+  const confirmedMerge=editor.getByLabel('合并同一主体',{exact:true});
+  await confirmedMerge.getByRole('radio').first().check();
+  await confirmedMerge.getByRole('textbox',{name:'人工判断依据'}).fill('人工确认是同一个主体');
+  await confirmedMerge.getByRole('button',{name:'确认合并',exact:true}).click();
+  await page.waitForFunction(()=>window.__assetLibrary.project().assets[0].library?.mergedIntoId==='subject-0');
+  const mergePayload=await page.evaluate(()=>window.__assetLibrary.calls.find(call=>call.action==='frame.library.merge')!.payload);
+  assert.deepEqual(mergePayload.sourceIds,['hero']);assert.equal(mergePayload.targetId,'subject-0');
+});
+
+test('requirements use independent pages and pin a human-selected mother-image version with rationale',{timeout:30000},async context=>{
+  const page=await fixture(context,true);
+  await page.getByRole('button',{name:'核对资产需求',exact:true}).click();
+  await page.getByText(/本页需求均已匹配.*请继续翻页/).waitFor();
+  await page.getByRole('button',{name:'下一页需求',exact:true}).click();
+  await page.getByRole('button',{name:'核对匹配',exact:true}).click();
+  const review=page.getByRole('region',{name:'资产需求核对'});
+  await review.getByLabel('对应主体',{exact:true}).selectOption('hero');
+  assert.equal(await review.getByLabel('主体或状态',{exact:true}).count(),0);
+  await review.getByLabel('固定图片版本',{exact:true}).selectOption('hero-v1');
+  await review.getByRole('textbox',{name:'核对依据'}).fill('已对照访客母图身份');
+  await review.locator('.asset-match-preview img').evaluate((image:HTMLImageElement)=>image.decode());
+  await review.getByRole('button',{name:'确认此匹配',exact:true}).scrollIntoViewIfNeeded();
+  assert.equal(await review.evaluate(element=>element.getBoundingClientRect().right<=960),true);
+  await page.screenshot({path:'work/asset-library-screenshots/matching-960x680.png'});
+  await review.getByRole('button',{name:'确认此匹配',exact:true}).click();
+  await page.waitForFunction(()=>window.__assetLibrary.project().assetLibrary!.requirements.at(-1)!.status==='resolved');
+  const payload=await page.evaluate(()=>window.__assetLibrary.calls.find(call=>call.action==='frame.library.match')!.payload);
+  assert.equal(payload.requirementId,'late');assert.equal(payload.subjectId,'hero');assert.equal(payload.variantId,undefined);assert.equal(payload.revisionId,'hero-v1');
+});
+
+test('late detail from a closed selection cannot replace another asset and concurrent edits retain local aliases',{timeout:30000},async context=>{
+  const page=await fixture(context);
+  await page.evaluate(()=>window.__assetLibrary.delayDetail('hero'));
+  await page.getByRole('button',{name:'编辑窗边访客',exact:true}).click();
+  await page.getByRole('button',{name:'编辑项目主体 01',exact:true}).click();
+  const editor=page.getByRole('dialog',{name:'项目主体 01',exact:true});await editor.waitFor();
+  await page.evaluate(()=>window.__assetLibrary.releaseDetail('hero'));
+  assert.equal(await page.getByRole('dialog',{name:'窗边访客',exact:true}).count(),0);
+  await editor.getByRole('button',{name:'关闭资产编辑',exact:true}).click();
+  await page.getByRole('button',{name:'编辑窗边访客',exact:true}).click();
+  const hero=page.getByRole('dialog',{name:'窗边访客',exact:true});await hero.getByRole('textbox',{name:'别名',exact:true}).fill('本地草稿');
+  await hero.getByRole('textbox',{name:'资产描述',exact:true}).fill('本地描述草稿');
+  await page.evaluate(()=>window.__assetLibrary.externalChange());
+  assert.equal(await hero.getByRole('textbox',{name:'别名',exact:true}).inputValue(),'本地草稿');
+  await hero.getByRole('button',{name:'保存修改',exact:true}).click();
+  await hero.getByText('资产库已变化，请刷新后重新提交，原草稿已保留',{exact:true}).waitFor();
+  assert.equal(await hero.getByRole('textbox',{name:'别名',exact:true}).inputValue(),'本地草稿');
+  assert.equal(await hero.getByRole('textbox',{name:'资产描述',exact:true}).inputValue(),'本地描述草稿');
+});
+
+test('one footer save persists mother-asset metadata and prompt drafts across all editor steps',{timeout:30000},async context=>{
+  const page=await fixture(context);
+  await page.getByRole('button',{name:'编辑窗边访客',exact:true}).click();
+  const hero=page.getByRole('dialog',{name:'窗边访客',exact:true});
+  await hero.getByRole('textbox',{name:'别名',exact:true}).fill('新别名,第二种称呼');
+  await hero.getByRole('textbox',{name:'资产描述',exact:true}).fill('Updated human identity');
+  assert.equal(await hero.getByRole('button',{name:'保存设定',exact:true}).count(),0);
+  await hero.getByRole('button',{name:'全新生成',exact:true}).click();
+  await hero.getByRole('button',{name:'直接编辑提示词',exact:true}).click();
+  await hero.getByRole('textbox',{name:'提示词',exact:true}).fill('Updated human prompt');
+  await hero.getByRole('button',{name:'保存修改',exact:true}).click();
+  await page.waitForFunction(()=>window.__assetLibrary.project().assets[0].prompt==='Updated human prompt');
+  const subjectPayload=await page.evaluate(()=>window.__assetLibrary.calls.find(call=>call.action==='frame.library.saveSubject')!.payload);
+  assert.deepEqual(subjectPayload.aliases,['新别名','第二种称呼']);assert.equal(subjectPayload.description,'Updated human identity');assert.equal(subjectPayload.prompt,'Updated human prompt');
+  assert.equal(await page.evaluate(()=>window.__assetLibrary.calls.some(call=>call.action==='assets.update')),false);
+  await hero.getByRole('button',{name:'选择基图',exact:true}).click();
+  assert.equal(await hero.getByRole('textbox',{name:'别名',exact:true}).inputValue(),'新别名、第二种称呼');
+});
+
+test('a subject draft saves before importing a result and remains editable after its own image write',{timeout:30000},async context=>{
+  const page=await fixture(context);
+  await page.getByRole('button',{name:'编辑窗边访客',exact:true}).click();
+  const hero=page.getByRole('dialog',{name:'窗边访客',exact:true});
+  await hero.getByRole('textbox',{name:'别名',exact:true}).fill('导入前的别名');
+  const upload=hero.getByRole('button',{name:'导入已有成图',exact:true});
+  assert.equal(await upload.isDisabled(),true);
+  await hero.getByRole('button',{name:'保存修改',exact:true}).click();
+  await upload.waitFor();assert.equal(await upload.isEnabled(),true);
+  await upload.click();
+  await hero.getByRole('button',{name:'预览版本 3',exact:true,pressed:true}).waitFor();
+  await hero.getByRole('button',{name:'选择基图',exact:true}).click();
+  await hero.getByRole('textbox',{name:'资产描述',exact:true}).fill('导入后的描述草稿');
+  await hero.getByRole('button',{name:'保存修改',exact:true}).click();
+  await page.waitForFunction(()=>window.__assetLibrary.project().assets[0].description==='导入后的描述草稿');
+  assert.deepEqual(await page.evaluate(()=>window.__assetLibrary.project().assets[0].aliases),['导入前的别名']);
+});
+
+test('a subject draft saves before adopting another version and later edits use the new library revision',{timeout:30000},async context=>{
+  const page=await fixture(context);
+  await page.getByRole('button',{name:'编辑窗边访客',exact:true}).click();
+  const hero=page.getByRole('dialog',{name:'窗边访客',exact:true});
+  await hero.getByRole('textbox',{name:'别名',exact:true}).fill('采用前的别名');
+  await hero.getByRole('button',{name:'预览版本 1',exact:true}).click();
+  const adopt=hero.getByRole('button',{name:'采用此版本',exact:true});assert.equal(await adopt.isDisabled(),true);
+  await hero.getByRole('button',{name:'保存修改',exact:true}).click();
+  assert.equal(await adopt.isEnabled(),true);await adopt.click();
+  await page.waitForFunction(()=>window.__assetLibrary.project().assets[0].adoptedRevisionId==='hero-v1');
+  await hero.getByRole('textbox',{name:'资产描述',exact:true}).fill('采用后的描述草稿');
+  await hero.getByRole('button',{name:'保存修改',exact:true}).click();
+  await page.waitForFunction(()=>window.__assetLibrary.project().assets[0].description==='采用后的描述草稿');
+  assert.deepEqual(await page.evaluate(()=>window.__assetLibrary.project().assets[0].aliases),['采用前的别名']);
+});

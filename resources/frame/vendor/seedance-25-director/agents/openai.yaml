@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seedance 2.5 中文导演提示词"
+  short_description: "从剧本与人物场景道具参考图生成中文提示词，按叙事节奏分段并追踪连续性"
+  default_prompt: "使用 $seedance-25-director，根据我的剧本及人物、场景、道具参考图，先判断生成方式与自然段长，再输出完整中文提示词和连续性衔接表。"

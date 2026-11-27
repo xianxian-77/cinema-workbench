@@ -1,0 +1,89 @@
+{
+  "name": "film-style-dna-workflow",
+  "version": "2.0",
+  "date": "2026-10-20",
+  "purpose": "完整电影风格Skill训练流程、参考方法、图库模板及建库验收工具",
+  "validation": {
+    "fixture_counts": {
+      "frames": 131,
+      "originals": 131,
+      "annotations": 131,
+      "cards": 524,
+      "film_counts": {
+        "情书": 27,
+        "关于莉莉周的一切": 25,
+        "花与爱丽丝": 31,
+        "四月物语": 48
+      },
+      "comparison_groups": {
+        "lighting": 17,
+        "composition": 18,
+        "atmosphere": 21,
+        "performance": 27
+      }
+    },
+    "negative_cases": [
+      "missing_annotation",
+      "index_scene_drift",
+      "missing_expression_analysis",
+      "canonical_comparison_drift",
+      "invalid_lighting_tags",
+      "excluded_id_still_active",
+      "orphan_analysis_card"
+    ],
+    "browser_pages_tested": 4,
+    "browser_errors": [],
+    "mobile_no_horizontal_overflow": true,
+    "limits": "复用岩井库的临时副本验证工具与交互；不代表独立训练了新导演，不证明美学判断或生成效果。"
+  },
+  "files": {
+    "SKILL.md": {
+      "bytes": 6835,
+      "sha256": "c59762f9c044afe963856702ff48c3ab37db03c1d47691b00e3eee883fa6b856"
+    },
+    "agents/openai.yaml": {
+      "bytes": 431,
+      "sha256": "51d1968c8ea90c4b39cc24cd86e8430221d75135e672273aa1e7b712c95c5d91"
+    },
+    "assets/gallery.html": {
+      "bytes": 7365,
+      "sha256": "116b9bb039f485a10e4c35b8b72b7a4b6ba9c6a72c700d52c2076ca300e411f1"
+    },
+    "references/四维分析深度与创作转译.md": {
+      "bytes": 7631,
+      "sha256": "642dcdec0ac998e4fb7fae3db7b4e0e71221f2d3d921eaf1b6025d0771da45ba"
+    },
+    "references/安装与使用.md": {
+      "bytes": 1759,
+      "sha256": "b61b7d7d5d61bcd0bd398f3b0a702fead3296acd20af8efe135415c9706766f8"
+    },
+    "references/建库与验收工具.md": {
+      "bytes": 7511,
+      "sha256": "0b51c286667190935f1a1dedd460cb71e39c0bac7836dcd8ce59f3e2eae54fb6"
+    },
+    "references/成品对齐与验收.md": {
+      "bytes": 8778,
+      "sha256": "189a4461d45d9826a5b8443e746f97c64fea5d668fc051630e836505de5dfdad"
+    },
+    "references/样本与规则记录规范.md": {
+      "bytes": 5349,
+      "sha256": "429fb4decfd13c370aaaea63e0adfbd5f019f9424c4a9e25e2c7561bc6313681"
+    },
+    "references/电影风格Skill训练流程.md": {
+      "bytes": 18402,
+      "sha256": "c2efab16731f2578a63662e4c1ae0408d71cab0da102a296b37b15257c84f3c2"
+    },
+    "references/视频光影与调色训练.md": {
+      "bytes": 4897,
+      "sha256": "7425c7dc4a19a33b2ce5755d41d71f1414a0870ec5d6500cf1e4fc158dc2f013"
+    },
+    "scripts/find_references.py": {
+      "bytes": 4590,
+      "sha256": "69d3f06e9abf2bdccaa6447a38527d3d7eb680bd49c5c840f2966e531102a793"
+    },
+    "scripts/library_tools.py": {
+      "bytes": 21563,
+      "sha256": "1a03581b9c5af109a3b639271574f8fdee5b217c72ddd59cec61960ca66a31be"
+    }
+  }
+}

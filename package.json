@@ -1,0 +1,140 @@
+{
+  "name": "skill-studio",
+  "version": "0.1.9",
+  "private": true,
+  "description": "A local-first desktop workbench for AI-assisted film production",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "main": "dist/main/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "predev": "node scripts/prepare-dev.mjs",
+    "build": "node scripts/build.mjs",
+    "build:test": "node scripts/build.mjs --test-package",
+    "package:test:prepared": "node scripts/package-test.mjs",
+    "check:architecture": "node scripts/check-architecture.mjs",
+    "check:docs": "node scripts/check-doc-links.mjs && node scripts/check-doc-authority.mjs",
+    "typecheck": "tsc --noEmit && node scripts/check-architecture.mjs && node scripts/check-doc-links.mjs && node scripts/check-doc-authority.mjs && node scripts/production-command-schema.mjs --check",
+    "test": "node scripts/check-architecture.mjs && node scripts/check-doc-links.mjs && node scripts/check-doc-authority.mjs && node scripts/production-command-schema.mjs --check && node scripts/test.mjs tests/architecture-gates.test.ts tests/asset-completion.test.ts tests/assistant-frame-workflow.test.ts tests/frame-content.test.ts tests/frame-dependencies.test.ts tests/frame-story-planning.test.ts tests/frame-summary.test.ts tests/frame-ui.test.ts tests/frame-workflow-contract.test.ts tests/production-command-contract.test.ts tests/production-command-routing.test.ts",
+    "test:frame": "node scripts/check-architecture.mjs && node scripts/check-doc-links.mjs && node scripts/check-doc-authority.mjs && node scripts/production-command-schema.mjs --check && node scripts/test.mjs tests/frame-dependencies.test.ts tests/frame-summary.test.ts tests/frame-ui.test.ts tests/frame-workflow-contract.test.ts tests/task-control-ownership.test.ts",
+    "test:all": "node scripts/check-architecture.mjs && node scripts/check-doc-links.mjs && node scripts/check-doc-authority.mjs && node scripts/production-command-schema.mjs --check && node scripts/test.mjs",
+    "test:heavy": "node scripts/test.mjs tests/openfilm.test.ts tests/conversation-runtime.test.ts",
+    "test:logic": "node scripts/test.mjs --group=logic",
+    "test:browser": "node scripts/test.mjs --group=browser",
+    "test:media": "node scripts/test.mjs --group=media",
+    "measure:prompt": "node --import tsx scripts/measure-assistant-prompt.ts",
+    "runtime": "node scripts/prepare-runtime.mjs",
+    "openfilm:prepare": "node scripts/prepare-openfilm.mjs",
+    "package": "npm run libretv:setup && npm run runtime && npm run openfilm:prepare && npm run build && node scripts/package-macos.mjs",
+    "package:pkg": "npm run build && node scripts/package-macos.mjs --pkg-only",
+    "package:with-project": "node scripts/prepare-project-seed.mjs && npm run package",
+    "check:release": "node scripts/package-release.mjs --check",
+    "package:release": "node scripts/package-release.mjs",
+    "start": "electron .",
+    "libretv:setup": "node scripts/libretv.mjs setup",
+    "libretv:start": "node scripts/libretv.mjs start",
+    "studio:3d": "electron . --studio-3d"
+  },
+  "dependencies": {
+    "@openai/codex-sdk": "^0.166.0",
+    "adm-zip": "^0.6.1",
+    "ajv": "^8.20.0",
+    "lucide-react": "^0.468.0",
+    "openfilm": "0.2.6",
+    "pdfjs-dist": "^6.2.108",
+    "qrcode": "^1.5.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "saxes": "^6.0.0",
+    "sharp": "^0.35.5",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@playwright/browser-chromium": "1.61.1",
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "electron": "44.9.3",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.12",
+    "ffmpeg-static": "5.3.0",
+    "ffprobe-static": "3.1.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.0",
+    "three": "0.180.0"
+  },
+  "optionalDependencies": {
+    "@ffprobe-installer/darwin-arm64": "^5.0.1"
+  },
+  "build": {
+    "appId": "studio.skill.yuanzhuyinghua",
+    "productName": "源筑映画",
+    "electronDist": "node_modules/electron/dist",
+    "beforePack": "scripts/check-package.cjs",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "!node_modules/@openai/codex-darwin-arm64/vendor{,/**/*}"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "studio",
+        "filter": [
+          "**/*",
+          "!**/.DS_Store",
+          "!**/__pycache__{,/**/*}",
+          "!**/.links{,/**/*}",
+          "!**/.next/cache{,/**/*}",
+          "!**/.env",
+          "!**/.env.*",
+          "!**/*.{pem,key,p12,pfx}",
+          "!**/*.{db,sqlite}",
+          "!**/{credential,credentials,secret,secrets}",
+          "!**/{credential,credentials,secret,secrets}{,/**/*}",
+          "!**/{credential,credentials,secret,secrets}.{json,yaml,yml,toml,ini,conf,env,txt}",
+          "!**/auth.{json,yaml,yml,toml,ini,conf,env,txt}",
+          "!**/settings.json",
+          "**/certifi/cacert.pem"
+        ]
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/@openai/**",
+      "node_modules/sharp/**",
+      "node_modules/@img/**",
+      "node_modules/pdfjs-dist/**"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "在局域网查找并连接团队 NAS 资料库。",
+        "NSBonjourServices": ["_smb._tcp"]
+      },
+      "target": [
+        "dmg",
+        "zip",
+        "pkg"
+      ],
+      "identity": null,
+      "hardenedRuntime": false
+    }
+  },
+  "allowScripts": {
+    "@ffprobe-installer/darwin-arm64@5.0.1": true,
+    "@playwright/browser-chromium@1.61.1": true,
+    "electron-winstaller@5.4.0": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true,
+    "ffmpeg-static@5.3.0": true,
+    "fsevents@2.3.3": true
+  }
+}

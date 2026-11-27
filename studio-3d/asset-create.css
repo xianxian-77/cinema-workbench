@@ -1,0 +1,67 @@
+.asset-window .asset-detail[data-view=create] {
+  align-self: start;
+  min-width: 0;
+  max-height: 100%;
+  padding: 0;
+  border: 1px solid #111;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: 2px 2px #111;
+}
+.asset-detail .asset-create-form {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  margin: 0;
+  padding: clamp(12px, 2vw, 22px);
+  color: #111;
+}
+.asset-create-form > label {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-weight: 600;
+}
+.asset-create-form :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid #555;
+  border-radius: 0;
+  background: #fff;
+  color: #111;
+  font: 400 15px/1.5 system-ui, sans-serif;
+}
+.asset-create-form textarea {min-height: 72px; resize: vertical}
+.asset-create-form textarea::placeholder {color: #666}
+.asset-create-prompt {
+  border-block: 1px dotted #888;
+  font-size: 13px;
+}
+.asset-create-prompt summary {padding: 8px 1px; cursor: pointer}
+.asset-create-prompt[open] {padding-bottom: 9px}
+.asset-create-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: 8px;
+}
+.asset-create-actions button {
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid #111;
+  border-radius: 0;
+}
+.asset-create-actions fieldset {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0 auto 0 0;
+  padding: 0;
+  border: 0;
+}
+.asset-create-actions legend {float: left; margin-right: 8px; padding: 0; font-size: 13px}
+.asset-create-actions fieldset button {padding-inline: 8px}
+.asset-create-actions fieldset button + button {margin-left: -1px}
+.asset-create-actions .asset-create-primary:enabled {background: #111; color: #fff}

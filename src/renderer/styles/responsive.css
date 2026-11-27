@@ -1,0 +1,255 @@
+/* 全局响应式断点。只处理跨页面共享的布局，不覆盖组件内部的细节。 */
+
+@media (min-width: 1600px) {
+  :root {
+    --page-pad-x: 56px;
+    --page-pad-y: 48px;
+  }
+
+  .card {
+    padding: var(--sp-7);
+  }
+
+  .skill-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1240px) {
+  .split-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+
+  .skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .file-workspace {
+    grid-template-columns: 186px minmax(0, 1fr);
+  }
+
+  .page-heading > .button-row {
+    justify-content: flex-end;
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 960px) {
+  .page-heading {
+    align-items: flex-start;
+  }
+
+  .page-heading h1 {
+    font-size: var(--text-xl);
+  }
+
+  .split-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .list-panel {
+    position: static;
+  }
+
+  .job-list-item {
+    align-items: center;
+  }
+
+  .job-list-item > div:nth-child(2) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-1) var(--sp-3);
+  }
+
+  .job-list-item > div > span {
+    margin: 0;
+  }
+
+  .job-list-item small {
+    grid-column: 1 / -1;
+  }
+
+  .trial-grid,
+  .publish-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .frame-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .skill-detail-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+
+  .release-card {
+    gap: var(--sp-3);
+    padding: var(--sp-4);
+  }
+
+  .release-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .library-tools {
+    gap: var(--sp-3);
+  }
+
+  .segmented button {
+    padding: var(--sp-1-5) var(--sp-2);
+  }
+
+  .setup-banner {
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+  }
+}
+
+@media (max-width: 680px) {
+  .page-intro {
+    min-height: 0;
+    padding-bottom: var(--sp-5);
+  }
+
+  .create-intro h1 {
+    font-size: var(--text-2xl);
+  }
+
+  .material-intake-head {
+    flex-direction: column;
+    gap: var(--sp-3);
+    padding: var(--sp-5) var(--sp-4) var(--sp-4);
+  }
+
+  .material-composer {
+    margin: 0 var(--sp-4);
+  }
+
+  .material-composer textarea {
+    min-height: 170px;
+    padding: var(--sp-4) var(--sp-4) var(--sp-2);
+  }
+
+  .composer-hint {
+    padding: var(--sp-2) var(--sp-4) var(--sp-3);
+  }
+
+  .material-actionbar {
+    flex-wrap: wrap;
+    padding: var(--sp-4);
+  }
+
+  .material-status {
+    order: 3;
+    flex-basis: 100%;
+    text-align: left;
+  }
+
+  .material-start {
+    flex: 1;
+  }
+
+  .setup-banner {
+    flex-wrap: wrap;
+  }
+
+  .setup-banner .button {
+    margin-left: 46px;
+  }
+
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-heading {
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+  }
+
+  .page-heading > .button-row {
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .skill-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .library-tools {
+    flex-wrap: wrap;
+  }
+
+  .library-tools .search-field {
+    flex-basis: 100%;
+  }
+
+  .detail-toolbar {
+    flex-direction: column;
+  }
+
+  .file-workspace {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 600px;
+  }
+
+  .file-tree {
+    max-height: 160px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .file-editor {
+    min-height: 440px;
+  }
+
+  .editor-footer {
+    gap: var(--sp-2);
+    font-size: var(--text-xs);
+  }
+
+  .frame-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nas-actions {
+    flex-wrap: wrap;
+  }
+
+  .job-detail-header {
+    flex-wrap: wrap;
+  }
+
+  .task-metrics {
+    gap: var(--sp-5);
+  }
+
+  .card {
+    padding: var(--sp-5);
+  }
+
+  .section-heading {
+    margin-bottom: var(--sp-4);
+  }
+
+  .toast {
+    left: var(--sp-4);
+    right: var(--sp-4);
+    bottom: var(--sp-4);
+    max-width: none;
+    transform: none;
+  }
+
+  .tabs {
+    gap: var(--sp-4);
+  }
+
+  .tabs .tab {
+    font-size: var(--text-sm);
+  }
+}

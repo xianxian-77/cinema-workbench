@@ -1,0 +1,121 @@
+{
+  "cases": [
+    {
+      "id": "巨人错误距离",
+      "mode": "distant",
+      "subject_mm": 18000,
+      "sensor_axis_mm": 13.5,
+      "focal_mm": 32,
+      "depth_mm": 15000,
+      "target_fraction": [
+        0.6,
+        0.8
+      ]
+    },
+    {
+      "id": "巨人修正距离",
+      "mode": "distant",
+      "subject_mm": 18000,
+      "sensor_axis_mm": 13.5,
+      "focal_mm": 32,
+      "depth_mm": 60000,
+      "target_fraction": [
+        0.6,
+        0.8
+      ]
+    },
+    {
+      "id": "同景普通人",
+      "mode": "distant",
+      "subject_mm": 1800,
+      "sensor_axis_mm": 13.5,
+      "focal_mm": 32,
+      "depth_mm": 60000,
+      "target_fraction": [
+        0.06,
+        0.08
+      ]
+    },
+    {
+      "id": "虫子错误普通远摄",
+      "mode": "distant",
+      "subject_mm": 8,
+      "sensor_axis_mm": 35.7,
+      "focal_mm": 100,
+      "depth_mm": 2000,
+      "target_fraction": [
+        0.4,
+        0.5
+      ]
+    },
+    {
+      "id": "虫子2倍微距",
+      "mode": "macro",
+      "subject_mm": 8,
+      "sensor_axis_mm": 35.7,
+      "magnification": 2,
+      "target_fraction": [
+        0.4,
+        0.5
+      ]
+    },
+    {
+      "id": "同平面10毫米标尺",
+      "mode": "macro",
+      "subject_mm": 10,
+      "sensor_axis_mm": 35.7,
+      "magnification": 2,
+      "target_fraction": [
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "id": "虫子1倍全身建立",
+      "mode": "macro",
+      "subject_mm": 8,
+      "sensor_axis_mm": 35.7,
+      "magnification": 1,
+      "target_fraction": [
+        0.2,
+        0.25
+      ]
+    },
+    {
+      "id": "旧75毫米胸像距离",
+      "mode": "distant",
+      "subject_mm": 600,
+      "sensor_axis_mm": 13.5,
+      "focal_mm": 75,
+      "depth_mm": 1900,
+      "target_fraction": [
+        0.8,
+        1
+      ]
+    },
+    {
+      "id": "修正75毫米胸像距离",
+      "mode": "distant",
+      "subject_mm": 600,
+      "sensor_axis_mm": 13.5,
+      "focal_mm": 75,
+      "depth_mm": 3500,
+      "target_fraction": [
+        0.8,
+        1
+      ]
+    },
+    {
+      "id": "修正75毫米肩像终点",
+      "mode": "distant",
+      "subject_mm": 450,
+      "sensor_axis_mm": 13.5,
+      "focal_mm": 75,
+      "depth_mm": 2700,
+      "target_fraction": [
+        0.8,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "python": {
+    "name": "cpython-3.12.16+20261026-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "browser_download_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.12.16%2B20261026-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "353d5f1b4fd2715e7053f12f068435d5bbad16b91e057006b5d01e0925709a7e",
+    "release": "20261026"
+  },
+  "yt_dlp": {
+    "name": "yt_dlp-2026.10.26-py3-none-any.whl",
+    "browser_download_url": "https://files.pythonhosted.org/packages/7f/3d/16ea7d5638cf585991f2c5705e8083688dde633d32d0871f2404e0f4d827/yt_dlp-2026.10.26-py3-none-any.whl",
+    "sha256": "a05c5b5d8562f7e8a62f5334348b406af4930d56d3a65f8021d14af0e22339ae",
+    "version": "2026.10.26"
+  },
+  "yt_dlp_ejs": {
+    "name": "yt_dlp_ejs-0.8.0-py3-none-any.whl",
+    "browser_download_url": "https://files.pythonhosted.org/packages/e3/bd/520769863744b669440a924271a6159ddd82ad5ae26b4ac4d4b69e9f8d44/yt_dlp_ejs-0.8.0-py3-none-any.whl",
+    "sha256": "79300e5fca7f937a1eeede11f0456862c1b41107ce1d726871e0207424f4bdb4",
+    "version": "0.8.0"
+  },
+  "ffmpeg": {
+    "name": "ffmpeg-darwin-arm64.gz",
+    "browser_download_url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-arm64.gz",
+    "sha256": "8923876afa8db5585022d7860ec7e589af192f441c56793971276d450ed3bbfa",
+    "release": "b6.1.1"
+  },
+  "dreamina": {
+    "name": "dreamina_cli_darwin_arm64",
+    "browser_download_url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/psj_hupthlyk/ljhwZthlaukjlkulzlp/dreamina_cli_beta/dreamina_cli_darwin_arm64",
+    "sha256": "85ba083d85e3a37a40edaac482ec832b9e6e8372e35c9e41159ce49b57a5fcb6",
+    "version": "1.4.22"
+  },
+  "dreaminaCanvas": {
+    "name": "dreamina-canvas_darwin_arm64",
+    "browser_download_url": "https://jimeng.jianying.com/canvas-cli/install/1_0_0_62/dreamina-canvas_darwin_arm64",
+    "sha256": "3fc8f30867a4d9b000d8d5c41fded2a53f52aec59ae518f1690a97290cd9ac77",
+    "version": "1.4.0"
+  },
+  "pyyaml": {
+    "name": "pyyaml-6.0.3-cp312-cp312-macosx_11_0_arm64.whl",
+    "browser_download_url": "https://files.pythonhosted.org/packages/89/a0/6cf41a19a1f2f3feab0e9c0b74134aa2ce6849093d5517a0c550fe37a648/pyyaml-6.0.3-cp312-cp312-macosx_11_0_arm64.whl",
+    "sha256": "fc09d0aa354569bc501d4e787133afc08552722d3ab34836a80547331bb5d4a0",
+    "version": "6.0.3"
+  }
+}

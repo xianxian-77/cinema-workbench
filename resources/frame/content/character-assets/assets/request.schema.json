@@ -1,0 +1,136 @@
+{
+  "type": "object",
+  "properties": {
+    "mode": {
+      "enum": [
+        "identity"
+      ]
+    },
+    "subject": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 5000
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 3000
+    },
+    "grid_size": {
+      "enum": [
+        15
+      ],
+      "type": "integer"
+    },
+    "genre": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 300
+    },
+    "story": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 8000
+    },
+    "visual_style": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 1000
+    },
+    "visual_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "type": {
+            "enum": [
+              "character",
+              "scene",
+              "form"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "\\S"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "name",
+          "note"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "project_style": {
+      "type": "object",
+      "properties": {
+        "visual_style": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "palette": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "materials": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "era": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "mode",
+    "subject",
+    "notes",
+    "grid_size",
+    "genre",
+    "story",
+    "visual_style",
+    "visual_references"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Character asset request v1.0"
+}

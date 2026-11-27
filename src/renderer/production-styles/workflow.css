@@ -1,0 +1,547 @@
+/* 制作流程：阶段轨、阶段标题、底部操作条、版本抽屉。 */
+
+.production-workflow {
+  overflow: clip;
+}
+
+/* ---------------------------------------------------------------- 阶段轨 */
+
+.production-stage-rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: 0 0 var(--sp-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.production-stage-rail > nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(72px, 1fr));
+  gap: var(--sp-1);
+}
+
+.production-stage-rail > nav button {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-1-75);
+  min-width: 0;
+  min-height: 40px;
+  padding: var(--sp-1-5) var(--sp-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-4);
+  text-align: left;
+  transition:
+    background var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.production-stage-rail > nav button:hover {
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+.production-stage-rail > nav button.active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.production-stage-rail > nav button.done:not(.active) {
+  color: var(--accent-muted);
+}
+
+.production-stage-number {
+  display: inline-grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink-5);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.production-stage-rail > nav button.active .production-stage-number {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.production-stage-rail > nav button.done .production-stage-number {
+  background: var(--accent-soft-2);
+  color: var(--accent-ink);
+}
+
+.production-stage-copy {
+  min-width: 0;
+}
+
+.production-stage-copy strong {
+  display: block;
+  overflow: hidden;
+  font-size: var(--text-md);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.production-stage-copy small {
+  display: block;
+  margin-top: var(--sp-0-75);
+  overflow: hidden;
+  color: var(--ink-5);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.production-stage-rail > nav button.active .production-stage-copy small {
+  color: var(--accent-muted);
+}
+
+.production-style-link {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  min-height: 38px;
+  padding: var(--sp-1-75) var(--sp-2-5);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-4);
+  text-align: left;
+  transition:
+    background var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.production-style-link:hover {
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+.production-style-link.active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.production-style-link > span {
+  min-width: 0;
+}
+
+.production-style-link strong {
+  display: block;
+  overflow: hidden;
+  font-size: var(--text-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- 阶段标题 */
+
+.production-flow-main {
+  min-width: 0;
+  padding: var(--sp-5) 0 0;
+}
+
+.production-stage-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  margin: 0 0 var(--sp-5);
+}
+
+.production-stage-heading h2 {
+  margin: var(--sp-1) 0;
+  color: var(--ink-1);
+  font-size: var(--text-xl);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* ---------------------------------------------------------------- 底部操作条 */
+
+.production-workflow-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  margin: var(--sp-6) 0 0;
+  padding: var(--sp-4) 0 0;
+  border-top: 1px solid var(--border-muted);
+}
+
+.production-workflow-footer > div:first-child {
+  min-width: 0;
+}
+
+.production-workflow-footer strong {
+  display: block;
+  font-size: var(--text-md);
+}
+
+.production-workflow-footer p {
+  margin-top: var(--sp-1);
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+}
+
+.production-workflow-footer .button-row {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.production-draft-preview video {
+  display: block;
+  width: min(100%, 640px);
+  max-height: 50vh;
+  margin-top: var(--sp-3);
+  background: var(--surface-inverse);
+}
+
+/* ---------------------------------------------------------------- 版本抽屉 */
+
+.production-version-backdrop {
+  position: fixed;
+  z-index: var(--z-drawer);
+  inset: 68px 0 0;
+  display: flex;
+  justify-content: flex-end;
+  background: var(--scrim-cool);
+  backdrop-filter: blur(3px);
+}
+
+.production-version-drawer {
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 100vw);
+  height: 100%;
+  background: var(--paper);
+  box-shadow: var(--shadow-drawer);
+  animation: version-drawer-in var(--dur-slow) var(--ease);
+}
+
+@keyframes version-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+/* 版本抽屉采用"编辑稿"排版：无卡片，用细线分隔。 */
+.production-version-drawer > .tabs {
+  flex-shrink: 0;
+  background: var(--paper);
+}
+
+/*
+ * 紧凑标签变体。
+ *
+ * 原来这份定义放在 styles/controls.css，与创作台在 production-styles/workbench.css
+ * 里的同名规则冲突：全局体系后加载，同特异度时全局那份胜出，
+ * 创作台的窄屏覆盖（workbench.css 的 @media 720px）永远不生效。
+ *
+ * `.tabs.compact` 全项目只有版本抽屉一个使用点
+ * （src/renderer/production/panels/ProjectVersionDrawer.tsx），
+ * 因此整套紧凑变体迁到创作台体系，并用抽屉容器限定作用域。
+ */
+.production-version-drawer .tabs.compact {
+  gap: var(--sp-4);
+  padding: 0 var(--sp-6);
+}
+
+.production-version-drawer .tabs.compact .tab {
+  min-height: 46px;
+  padding: var(--sp-2-5) 0;
+  font-size: var(--text-sm);
+}
+
+.production-version-drawer .tabs.compact .tab span {
+  color: var(--ink-5);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .production-version-drawer .tabs.compact {
+    gap: var(--sp-2);
+    padding-inline: var(--sp-2);
+  }
+
+  .production-version-drawer .tabs.compact .tab {
+    padding-inline: var(--sp-1-5);
+  }
+}
+
+.production-version-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  padding: var(--sp-5) var(--sp-6);
+  border-bottom: 1px solid var(--border);
+  background: var(--paper);
+}
+
+.production-version-heading > div > span {
+  color: var(--ink-5);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.production-version-heading h2 {
+  margin: var(--sp-1-25) 0 var(--sp-0-75);
+  font-size: var(--text-lg);
+  font-weight: 620;
+}
+
+.production-version-heading p {
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+}
+
+.production-version-content {
+  flex: 1;
+  overflow: auto;
+  padding: 0 var(--sp-6) var(--sp-6);
+}
+
+.production-version-group,
+.production-version-row {
+  margin: 0;
+  padding: var(--sp-5) 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-muted);
+  background: transparent;
+}
+
+.production-version-group-title,
+.production-version-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-3);
+}
+
+.production-version-group-title strong,
+.production-version-row-head strong {
+  color: var(--ink-2);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.production-version-group-title span,
+.production-version-row-head span {
+  color: var(--ink-5);
+  font-size: var(--text-sm);
+}
+
+.production-version-row > p {
+  display: -webkit-box;
+  margin-bottom: var(--sp-3);
+  overflow: hidden;
+  color: var(--ink-3);
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  line-height: 1.9;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.production-version-media-row {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--sp-4);
+  margin: 0;
+  padding: var(--sp-4) 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.production-version-media-row:last-child {
+  border-bottom: 0;
+}
+
+.production-version-media-row > img,
+.production-version-media-row > video,
+.production-version-media-row > .production-media-empty {
+  width: 152px;
+  height: 104px;
+  min-height: 0;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  object-fit: contain;
+}
+
+.production-version-media-row > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-1-25);
+  min-width: 0;
+}
+
+.production-version-media-row strong {
+  color: var(--ink-2);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.production-version-media-row strong span {
+  display: inline-block;
+  margin-left: var(--sp-1-5);
+  padding: var(--sp-0-5) var(--sp-1-25);
+  border-radius: var(--r-xs);
+  background: var(--surface-2);
+  color: var(--ink-4);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.production-version-media-row small {
+  color: var(--ink-5);
+  font-size: var(--text-sm);
+}
+
+.production-version-media-row .button {
+  margin-top: auto;
+  padding: var(--sp-1-5) var(--sp-2-25);
+  font-size: var(--text-sm);
+}
+
+.production-version-video {
+  grid-template-columns: 1fr;
+  margin-bottom: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+}
+
+.production-version-video > video {
+  width: 100%;
+  height: 190px;
+  background: var(--surface-inverse);
+  object-fit: contain;
+}
+
+.production-version-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 220px;
+  color: var(--ink-5);
+  text-align: center;
+}
+
+.production-version-empty p {
+  font-size: var(--text-sm);
+}
+
+.production-version-footer {
+  padding: var(--sp-4) var(--sp-5);
+  border-top: 1px solid var(--border);
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+}
+
+.production-version-footer summary {
+  cursor: pointer;
+}
+
+.production-version-footer code {
+  display: block;
+  margin-top: var(--sp-2);
+  overflow-wrap: anywhere;
+}
+
+.production-version-content .production-version-snapshot-actions {
+  justify-content: flex-end;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.production-version-content .production-version-snapshot {
+  gap: var(--sp-1-5);
+  padding: var(--sp-4) 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-muted);
+  background: transparent;
+}
+
+.production-version-drawer .production-version-diff,
+.production-version-drawer .production-version-provenance {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.production-version-drawer .production-version-impact {
+  margin: var(--sp-1-5) 0;
+  padding: var(--sp-1) 0 var(--sp-1) var(--sp-2-5);
+  border-left: 2px solid var(--warn);
+  background: transparent;
+  font-size: var(--text-sm);
+}
+
+/* ---------------------------------------------------------------- 侧栏 */
+
+.production-side {
+  position: sticky;
+  top: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.production-side dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+  margin: 0 0 var(--sp-3);
+}
+
+.production-side dd {
+  margin: 0;
+  font-weight: 650;
+  text-align: right;
+}
+
+.production-side dt {
+  color: var(--ink-4);
+}
+
+.production-side details {
+  padding-top: var(--sp-2-5);
+  border-top: 1px solid var(--border-muted);
+}
+
+.production-side pre {
+  max-height: 240px;
+  overflow: auto;
+  font: inherit;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  white-space: pre-wrap;
+}
+
+/* Long reference forms must remain in their grid row when evidence appears below. */
+.production-reference-side { position: static; }
+.project-skills-editor > .production-note { display: flex; flex-direction: column; gap: 8px; }
+.project-skills-editor label { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.project-skills-editor input[type="checkbox"] { flex: 0 0 auto; width: auto; margin-top: 3px; }
+.project-skills-editor select { width: 100%; min-width: 0; }
+.project-skills-editor > .button { margin-top: 12px; white-space: normal; }

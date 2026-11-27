@@ -1,0 +1,14 @@
+/* Electron's customizable native picker keeps keyboard and form semantics. */
+@supports (appearance:base-select){
+ select,select::picker(select){appearance:base-select!important}
+ select{background-image:none!important;color:#35282c;cursor:pointer;gap:10px}
+ select::picker-icon{color:#66505e;font-size:15px;line-height:1;flex-shrink:0}
+ select:open{outline:2px solid #69baa9;outline-offset:1px}
+ select::picker(select){background:#fff7eb;border:1px solid #44343c;border-radius:7px;padding:5px;box-shadow:4px 5px 0 #a3979e;color:#35282c;max-height:min(340px,60vh);overflow:auto;min-width:anchor-size(width);font-family:inherit}
+ select option{display:flex;align-items:center;gap:10px;padding:9px 11px;margin:2px 0;border:1px solid transparent;border-radius:4px;min-height:34px;font-family:inherit;font-size:13px;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+ select option:checked{background:#b8e4d2;border-color:#668f80;color:#2e443b;font-weight:600}
+ select option:is(:hover,:focus-visible){background:#eee0f3;border-color:#a78db5;outline:none}
+ select option:disabled{opacity:.5;cursor:default}
+ select option::checkmark{color:#176658;order:2;margin-left:auto;font-size:15px}
+ .codex-head-project>svg{display:none}
+}

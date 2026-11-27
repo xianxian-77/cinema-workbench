@@ -1,0 +1,130 @@
+.quest-map {position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:12px 0 22px;overflow:hidden;border:1.5px solid var(--desk-line);border-radius:9px;background:var(--paper);box-shadow:3px 4px 0 #aea69b;}
+.quest-map[data-motion=paused] * {animation-play-state:paused!important;}
+.quest-stop {position:relative;min-width:0;display:grid;grid-template-rows:70px 25px;padding:0 0 4px;isolation:isolate;border:0;border-radius:0;background:#fbf2e5;color:var(--ink-1);text-align:left;cursor:pointer;}
+.quest-stop:not(:first-child),.quest-branch {border-left:1px solid #c8bfb0;}
+.quest-branch {position:relative;display:grid;grid-template-rows:1fr 1fr;min-width:0;background:#fbf2e5;}
+.quest-branch .quest-stop {grid-template-rows:34px 18px;padding-bottom:2px;border-left:0;}
+.quest-branch .quest-stop+.quest-stop {border-top:1px solid #c8bfb0;}
+.quest-branch .quest-enemy {right:clamp(4px,.8vw,11px);bottom:2px;max-height:31px;}
+.quest-branch .quest-party,.quest-branch .quest-traveller>.quest-robot {width:27px;height:27px;bottom:1px;}
+.quest-branch .quest-cloud {width:min(54px,78%);height:31px;bottom:1px;}
+.quest-branch .quest-label {font-size:12px;line-height:17px;}
+.quest-branch::before,.quest-branch::after {content:"";position:absolute;top:50%;width:8px;border-top:1px solid #8f887a;pointer-events:none;}
+.quest-branch::before {left:0;}
+.quest-branch::after {right:0;}
+.quest-stop[data-scene=cleared]{background:#d8d6ce;}
+.quest-stop[data-here=true][data-scene=fight] {background:#f7e5a4;}
+.quest-map[data-travel=true] .quest-stop[data-here=true] {background:#dedbd4;}
+.quest-stop:disabled {cursor:default;}
+.quest-stop[data-locked=true] .quest-land {opacity:.46;filter:saturate(.64);}
+.quest-stop:focus-visible {outline:2px solid var(--desk-line);outline-offset:-4px;z-index:2;}
+.quest-land {position:relative;display:block;}
+.quest-soil {position:absolute;top:calc(53px + var(--ledge));left:0;right:0;height:4px;border-top:1px solid #7c796a;background:#b9c5a9;}
+.quest-stop[data-scene=cleared] .quest-soil {background:#aba9a0;}
+.quest-stone {position:absolute;width:8px;height:4px;left:12%;top:calc(49px + var(--ledge));border:1px solid #998b75;border-radius:4px 4px 0 0;background:#dbcaab;}
+.quest-enemy {position:absolute;width:var(--beast-size);height:var(--beast-size);right:clamp(4px,1.1vw,17px);bottom:calc(12px - var(--ledge));display:flex;align-items:flex-end;transform-origin:50% 85%;}
+.quest-monster {width:100%;height:auto;}
+.quest-stop[data-scene=cleared] .quest-enemy {transform:translateY(2px) rotate(81deg) scale(.68);filter:saturate(.56);}
+.quest-party,.quest-traveller>.quest-robot {position:absolute;left:14%;bottom:calc(10px - var(--ledge,0px));width:40px;height:40px;}
+.quest-robot {display:block;width:100%;height:100%;overflow:visible;}
+.quest-cloud {position:absolute;width:clamp(38px,4vw,61px);height:38px;left:44%;bottom:calc(10px - var(--ledge));transform:translateX(-23%);overflow:visible;}
+.quest-chest {position:absolute;width:26px;height:22px;left:48%;bottom:calc(13px - var(--ledge));}
+.quest-label {display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:650;line-height:22px;white-space:nowrap;}
+.quest-label>i {width:6px;height:6px;border-radius:50%;border:1px solid var(--desk-line);background:var(--desk-sun);}
+.quest-label svg {flex-shrink:0;}.quest-stop[data-scene=cleared] .quest-label svg {background:var(--desk-teal);border-radius:50%;}
+.quest-stop[data-here=true] .quest-label {text-decoration:underline;text-underline-offset:4px;}
+.quest-stop[data-locked=true] .quest-label {color:#746f68;}
+.quest-traveller {pointer-events:none;position:absolute;left:0;top:0;width:calc(100% / 5);height:70px;z-index:4;animation:quest-road 2s forwards;}
+.quest-sword {transform-origin:28px 26px;}.quest-robot-body{transform-origin:18px 35px;}
+@keyframes quest-road {
+  0%,8% {transform:translate(calc(var(--from)*100%),var(--departure));}
+  62% {transform:translate(calc(var(--near-to)*100%),calc(var(--arrival) - 7px));}
+  78% {transform:translate(calc(var(--nearer-to)*100%),calc(var(--arrival) + 1px));}
+  92%,100% {transform:translate(calc(var(--to)*100%),var(--arrival));}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .quest-map[data-motion=running] * {animation-iteration-count:1;animation-fill-mode:both;}
+ .quest-map:not([data-travel=true]) [data-here=true] .robot-fight .quest-sword {animation:quest-slash 1.22s ease-in-out infinite;}
+ .robot-fight .quest-robot-body {animation:quest-lunge 1.22s ease-in-out infinite;}
+ .quest-cloud .cloud-puff {transform-origin:center;animation:quest-scuffle 1.22s ease-in-out infinite;}
+ .quest-clash,.loot-glint {transform-origin:center;animation:quest-glint 1.22s ease-in-out infinite;}
+ .quest-map:not([data-travel=true]) [data-scene=fight] .quest-monster {animation:quest-recoil 1.22s ease-in-out infinite;}
+ .robot-dig .quest-spade {animation:quest-dig 1.6s ease-in-out infinite;}
+ .robot-dig .quest-robot-body {animation:quest-bend 1.6s ease-in-out infinite;}
+ .robot-walk .quest-robot-body {animation:quest-stride .27s ease-in-out infinite alternate;}
+ .robot-walk .quest-boot-back,.robot-walk .quest-boot-front {transform-box:fill-box;transform-origin:top;animation:quest-leg .23s ease-in-out infinite alternate;}
+ .robot-walk .quest-boot-back {animation-direction:alternate-reverse;}
+ .quest-stop:not([data-here=true]) .loot-glint {animation:none;}
+}
+@keyframes quest-slash {0%,28%,100%{transform:rotate(-24deg);}40%{transform:rotate(48deg);}59%{transform:rotate(8deg);}}
+@keyframes quest-lunge {0%,100%{transform:translateX(0);}38%{transform:translateX(5px) rotate(5deg);}58%{transform:translateX(2px);}}
+@keyframes quest-scuffle {0%,100%{transform:scale(.87) rotate(-3deg);}40%{transform:scale(1.08,1.03) rotate(4deg);}69%{transform:scale(.93,1.07) rotate(-2deg);}}
+@keyframes quest-recoil {0%,35%,100%{transform:none;}47%{transform:translate(3px,-2px) rotate(7deg);}}
+@keyframes quest-glint {0%,27%,100%{opacity:.1;}40%,60%{opacity:1;}}
+@keyframes quest-dig {0%,100%{transform:translate(-1px,-2px) rotate(-12deg);}54%,67%{transform:translate(2px,2px) rotate(9deg);}}
+@keyframes quest-bend {0%,100%{transform:none;}54%,67%{transform:translate(2px,1px) rotate(11deg);}}
+@keyframes quest-stride {to{transform:translateY(-3px) rotate(4deg);}}
+@keyframes quest-leg {from{transform:rotate(-16deg);}to{transform:rotate(18deg);}}
+@media(prefers-reduced-motion:reduce){.quest-traveller{display:none;}}
+
+.quest-map:not([data-travel=true]) .quest-stop[data-scene=fight] :is(.quest-enemy,.quest-party) {visibility:hidden;}
+.quest-cloud {left:50%;bottom:calc(9px - var(--ledge));transform:translateX(-50%);width:min(88px,92%);height:51px;}
+.quest-spade {transform-origin:28px 24px;}.cloud-escape-left,.cloud-escape-right,.cloud-swirl {transform-box:fill-box;transform-origin:center;}
+.quest-stop[data-stage=script]{--foe-color:#f2a9aa;}.quest-stop[data-stage=shots]{--foe-color:#e3bd60;}.quest-stop[data-stage=assets]{--foe-color:#9dd6bf;}
+.quest-stop[data-stage=prompts]{--foe-color:#cfb3dd;}.quest-stop[data-stage=video]{--foe-color:#a5cbe0;}.quest-stop[data-stage=edit]{--foe-color:#e08c77;}
+@media(prefers-reduced-motion:no-preference){
+ .cloud-escape-left {animation:quest-hand-out 1.37s ease-in-out infinite;}
+ .cloud-escape-right {animation:quest-claw-out 1.37s ease-in-out infinite;}
+ .cloud-swirl {animation:quest-swirl 1.22s ease-in-out infinite alternate;}
+ .cloud-satellites {animation:quest-glint 1.22s ease-in-out infinite alternate-reverse;}
+ .quest-earth {animation:quest-earth-up 1.6s ease-out infinite;}
+}
+@keyframes quest-hand-out{0%,38%,100%{transform:translate(11px,7px) rotate(10deg);}18%{transform:translate(-3px,-2px) rotate(-9deg);}}
+@keyframes quest-claw-out{0%,45%,100%{transform:translate(-13px,8px) rotate(8deg);}68%{transform:translate(2px,-2px) rotate(-9deg);}}
+@keyframes quest-swirl{from{transform:rotate(-7deg);}to{transform:rotate(6deg);}}
+@keyframes quest-earth-up{0%,53%,100%{opacity:0;transform:translate(0,0);}62%{opacity:1;}82%{opacity:0;transform:translate(5px,-7px);}}
+
+/* A cleared enemy stays down. Returning plays the whole dig/open/celebrate story. */
+.quest-land{container-type:inline-size;}
+.quest-traveller[data-direction=back]>.quest-robot{transform:scaleX(-1);}
+.quest-joy{opacity:0;}
+.quest-loot-scene{position:absolute;inset:0;pointer-events:none;}
+.quest-loot-chest{position:absolute;left:48%;bottom:calc(13px - var(--ledge));width:26px;height:28px;overflow:hidden;}
+.quest-loot-chest>.quest-chest{position:static;width:26px;height:28px;display:block;}
+.quest-chest-inside{opacity:0;}
+.quest-chest-lid{transform-origin:5px 15px;}
+.quest-loot-robot{position:absolute;left:14%;bottom:calc(10px - var(--ledge));width:40px;height:40px;--loot-step:calc(34cqw - 8px);}
+.quest-loot-soil{position:absolute;left:47%;width:30px;height:7px;bottom:calc(11px - var(--ledge));}
+.quest-hearts{position:absolute;left:43%;width:33px;height:27px;bottom:calc(32px - var(--ledge));overflow:visible;}
+.quest-hearts>path{opacity:0;}
+@media(prefers-reduced-motion:no-preference){
+ .quest-loot-scene .quest-loot-chest>.quest-chest{animation:loot-unearth 8s cubic-bezier(.3,.05,.3,1) infinite;}
+ .quest-loot-scene .quest-chest-lid{animation:loot-open 8s cubic-bezier(.24,.8,.28,1) infinite;}
+ .quest-loot-scene .quest-chest-inside{animation:loot-gold 8s linear infinite;}
+ .quest-loot-robot{animation:loot-approach 8s linear infinite;}
+ .quest-loot-scene .quest-robot-body{animation:loot-robot-dance 8s linear infinite;}
+ .quest-loot-scene .quest-spade{animation:loot-shovel 8s linear infinite;}
+ .quest-loot-scene .quest-joy{animation:loot-joy 8s linear infinite;}
+ .quest-loot-scene .quest-earth{animation:loot-soil 8s linear infinite;}
+ .loot-heart-one{animation:loot-heart 8s linear infinite;}
+ .loot-heart-two{animation:loot-heart 8s linear .28s infinite;}
+}
+@keyframes loot-unearth{0%,12%{transform:translateY(24px);opacity:0;}16%{opacity:1;transform:translateY(23px);}22%{transform:translateY(15px);}29%{transform:translateY(7px);}36%,100%{transform:translateY(0);opacity:1;}}
+@keyframes loot-approach{0%,35%,100%{transform:translateX(0);}39%{transform:translate(calc(var(--loot-step)*.25),-2px);}42%{transform:translate(calc(var(--loot-step)*.5),0);}45%{transform:translate(calc(var(--loot-step)*.75),-2px);}49%,86%{transform:translateX(var(--loot-step));}90%{transform:translate(calc(var(--loot-step)*.75),-2px);}93%{transform:translate(calc(var(--loot-step)*.5),0);}96%{transform:translate(calc(var(--loot-step)*.25),-2px);}}
+@keyframes loot-shovel{0%,8%,16%,24%,32%{transform:rotate(-24deg);opacity:1;}4%,12%,20%,28%{transform:rotate(18deg);opacity:1;}35%{opacity:0;}36%,97%{opacity:0;}100%{opacity:1;transform:rotate(-24deg);}}
+@keyframes loot-open{0%,50%,95%,100%{transform:none;}58%,92%{transform:translateY(-4px) rotate(-64deg);}}
+@keyframes loot-gold{0%,54%,95%,100%{opacity:0;}60%,90%{opacity:1;}}
+@keyframes loot-robot-dance{0%,4%,12%,20%,28%,36%,57%,86%,100%{transform:none;}8%,16%,24%,32%{transform:rotate(8deg) translateY(1px);}63%,75%{transform:translateY(-6px) rotate(-9deg);}67%,79%{transform:translateY(0) rotate(7deg);}71%,83%{transform:translateY(-4px) rotate(6deg);}}
+@keyframes loot-joy{0%,55%,91%,100%{opacity:0;}59%,87%{opacity:1;}}
+@keyframes loot-heart{0%,59%,85%,100%{opacity:0;transform:translateY(4px) scale(.9);}64%,74%{opacity:1;}82%{opacity:0;transform:translateY(-13px) scale(1.1);}}
+@keyframes loot-soil{0%,5%,13%,21%,29%,100%{opacity:0;}8%,16%,24%,32%{opacity:1;transform:translate(2px,-3px);}}
+@media(prefers-reduced-motion:reduce){
+ .quest-loot-chest>.quest-chest{transform:none;}
+ .quest-loot-robot{transform:translateX(var(--loot-step));}
+ .quest-loot-scene .quest-spade{display:none;}
+ .quest-loot-scene .quest-joy,.quest-chest-inside,.quest-hearts>path{opacity:1;}
+ .quest-loot-scene .quest-chest-lid{transform:translateY(-4px) rotate(-64deg);}
+}
+@media(prefers-reduced-motion:no-preference){
+ .quest-map[data-motion=running] *{animation-iteration-count:1!important;animation-fill-mode:both;}
+}

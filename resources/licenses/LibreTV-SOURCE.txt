@@ -1,0 +1,5 @@
+LibreTV v2.21.1
+License: AGPL-3.0
+Official source: https://github.com/LibreSpark/LibreTV/tree/v2.21.1
+Corresponding source archive: https://github.com/LibreSpark/LibreTV/archive/refs/tags/v2.21.1.tar.gz
+Official standalone SHA256: df9b240c0fdbb8470aaccccc5435f74820d6bea6f4d905b2c83d1e6dd0973786

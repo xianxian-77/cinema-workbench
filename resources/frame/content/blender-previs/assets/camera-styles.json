@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "default_preset": "inherit_project",
+  "selection_semantics": "预设提供建议组合；用户技术开关优先，可全片或指定片段使用。关闭仅限制该技术，不冻结其它电影表达。",
+  "presets": [
+    {
+      "id": "inherit_project",
+      "label": "继承项目",
+      "description": "沿用当前项目电影风格和明确摄影要求。",
+      "suggested_techniques": [],
+      "suggested_intensity": null
+    },
+    {
+      "id": "exaggerated_micro",
+      "label": "夸张透视",
+      "description": "按当前主体和观察位置强化近远尺度差；倾斜、侧绕和抖动仅在本镜有依据时采用。",
+      "suggested_techniques": [
+        "low_angle",
+        "wide_perspective",
+        "tracking_orbit",
+        "dutch_angle",
+        "impact_shake",
+        "object_pov"
+      ],
+      "suggested_intensity": "strong"
+    },
+    {
+      "id": "kinetic_action",
+      "label": "疾速动作",
+      "description": "以跟拍、甩镜、急推拉和可读落点体现速度，慢镜头用于关键冲击。",
+      "suggested_techniques": [
+        "tracking_orbit",
+        "whip_move",
+        "impact_shake",
+        "slow_motion"
+      ],
+      "suggested_intensity": "strong"
+    },
+    {
+      "id": "suspense_pressure",
+      "label": "悬疑压迫",
+      "description": "用遮挡、物件视角、低机位或缓推逐步揭示威胁。",
+      "suggested_techniques": [
+        "low_angle",
+        "object_pov",
+        "tracking_orbit"
+      ],
+      "suggested_intensity": "standard"
+    },
+    {
+      "id": "stable_cinema",
+      "label": "稳定电影叙事",
+      "description": "稳定构图与有动机移动，清楚建立目光、动作及空间关系。",
+      "suggested_techniques": [
+        "tracking_orbit"
+      ],
+      "suggested_intensity": "gentle"
+    },
+    {
+      "id": "documentary_handheld",
+      "label": "纪实手持",
+      "description": "保留人身高度和现场感，以轻微漂移与跟随滞后组织机位。",
+      "suggested_techniques": [
+        "handheld",
+        "tracking_orbit"
+      ],
+      "suggested_intensity": "standard"
+    },
+    {
+      "id": "custom",
+      "label": "自定义／混合",
+      "description": "由用户说明、技术开关和逐段覆盖组成，不受单一预设限制。",
+      "suggested_techniques": [],
+      "suggested_intensity": null
+    }
+  ],
+  "techniques": [
+    {
+      "id": "low_angle",
+      "label": "低机位／仰视",
+      "description": "以角色或物件视线高度建立空间与压迫感"
+    },
+    {
+      "id": "wide_perspective",
+      "label": "近物超广角／强透视",
+      "description": "近前景、纵深与视差共同形成巨物感"
+    },
+    {
+      "id": "dutch_angle",
+      "label": "倾斜构图",
+      "description": "用有意图的画面倾角强化失衡、速度或压力"
+    },
+    {
+      "id": "tracking_orbit",
+      "label": "跟拍／侧绕",
+      "description": "保持动作关系，同时产生可读的视差"
+    },
+    {
+      "id": "whip_move",
+      "label": "甩镜／急推急拉",
+      "description": "明确触发、行进方向、落点及稳定时刻"
+    },
+    {
+      "id": "impact_shake",
+      "label": "冲击抖动",
+      "description": "随碰撞/急停触发并衰减，不遮蔽关键动作"
+    },
+    {
+      "id": "handheld",
+      "label": "手持呼吸感",
+      "description": "连续轻微机位漂移与适度滞后，可区别于碰撞震动"
+    },
+    {
+      "id": "slow_motion",
+      "label": "慢镜头",
+      "description": "慢动作仍保持轨迹与背景运动，时长变化进入预算"
+    },
+    {
+      "id": "object_pov",
+      "label": "物件／接触面视角",
+      "description": "从转盘、门缝、桌沿等真实空间位置建立特殊视点"
+    }
+  ],
+  "intensity_options": [
+    {
+      "id": "gentle",
+      "label": "轻"
+    },
+    {
+      "id": "standard",
+      "label": "中"
+    },
+    {
+      "id": "strong",
+      "label": "强"
+    }
+  ],
+  "coverage_options": [
+    {
+      "id": "key_moments",
+      "label": "关键段落"
+    },
+    {
+      "id": "frequent",
+      "label": "经常使用"
+    },
+    {
+      "id": "throughout",
+      "label": "贯穿风格"
+    }
+  ]
+}

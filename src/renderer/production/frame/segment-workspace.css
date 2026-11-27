@@ -1,0 +1,15 @@
+.segment-review{display:grid;gap:12px;margin:12px 0}
+.program-desk .segment-review label{display:flex;align-items:flex-start;gap:8px;line-height:1.6}
+.program-desk .segment-review input[type=checkbox],.program-desk [aria-label="本段来源与固定图片"] input[type=checkbox]{width:16px;height:16px;flex:none;margin:4px 0}
+.program-desk [aria-label="本段来源与固定图片"] fieldset{display:grid;gap:12px;margin:12px 0;max-height:340px;overflow:auto}
+.program-desk [aria-label="本段来源与固定图片"] select{max-width:100%;margin-left:8px}
+.script-dialog.prepared-video-dialog{width:min(860px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column}
+.prepared-video-dialog>.script-dialog-body{min-height:0;overflow:auto}
+.prepared-video-dialog>header,.prepared-video-dialog>footer{flex-shrink:0}
+.prepared-video-dialog ol{display:flex;gap:16px;list-style:none;padding:0;overflow:auto}
+.prepared-video-dialog li{flex:0 0 180px;max-width:100%;display:grid;gap:8px}
+.prepared-video-dialog li img,.prepared-video-dialog li video{width:100%;height:110px;object-fit:contain;background:#eee}
+.prepared-video-dialog dl{display:flex;gap:24px;flex-wrap:wrap}
+.prepared-video-dialog dd{margin:4px 0}
+.prepared-video-dialog textarea{max-height:280px;overflow:auto;resize:vertical}
+@media(max-width:680px){.prepared-video-dialog>footer{flex-wrap:wrap}.prepared-video-dialog>footer .script-primary{white-space:normal}}

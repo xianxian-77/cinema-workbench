@@ -1,0 +1,3 @@
+OpenFilm 0.2.6
+https://github.com/openfilm/openfilm
+Chromium is downloaded by @playwright/browser-chromium 1.61.1 during packaging.

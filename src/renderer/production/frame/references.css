@@ -1,0 +1,4 @@
+.frame-reference-input{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border,#343741)}
+.frame-reference-thumb{height:112px;overflow:hidden;border-radius:10px;background:rgba(0,0,0,.15)}
+.frame-reference-thumb img{width:100%;height:100%;object-fit:contain}
+@media(max-width:640px){.frame-reference-input{grid-template-columns:1fr}.frame-reference-thumb{width:112px}}
