@@ -306,7 +306,9 @@ function editVideoPrompt(owner,editor,items,showAssets=false){
       b.setAttribute('aria-label',`${index<0?'添加并插入':'插入已有'} @图片${index<0?referenceIds.length+1:index+1} · ${asset.name}`);
       const picture=document.createElement('img');picture.alt='';
       b.append(picture);const copy=document.createElement('span');copy.append(document.createElement('strong'),document.createElement('small'));
-      copy.querySelector('strong').textContent=asset.name;copy.querySelector('small').textContent=(index<0?(asset.scriptReference?'剧本参考图 · ':'资产库 · '):'本段 @图片'+(index+1)+' · ')+asset.kind+(asset.revisionNumber?' · 图片'+asset.revisionNumber:'');b.append(copy);
+      const origin=index<0?(asset.scriptReference?'剧本参考图':'资产库'):'本段 @图片'+(index+1);
+      copy.querySelector('strong').textContent=asset.name;
+      copy.querySelector('small').textContent=[origin,asset.kind,asset.revisionNumber&&'图片'+asset.revisionNumber].filter(Boolean).join(' · ');b.append(copy);
       if(asset.url)Promise.resolve().then(()=>asset.url()).then(src=>{if(b.isConnected&&src)picture.src=src}).catch(()=>{picture.hidden=true});
       b.onmousedown=event=>{if(mention)event.preventDefault();};
       b.onclick=()=>{

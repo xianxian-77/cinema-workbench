@@ -1,6 +1,6 @@
 import {desktopCall,invoke} from './production-link.js';
 
-const kinds={character:'角色'};
+const kinds={character:'角色',scene:'场景',prop:'道具'};
 const mediaURLs=new Map();
 let mediaProject;
 async function assetURL(projectId,path){
@@ -16,8 +16,11 @@ export async function nativeAssetRevisionURL(projectId,revision){
   if(!revision?.imagePath)return undefined;
   return assetURL(projectId,revision.imagePath);
 }
-export async function nativeAssetEntries(project,{video=false}={}){
-  const inEpisode=project.assets.filter(a=>a.kind==='character'&&!['expression','action'].includes(a.purpose)||a.purpose==='atmosphere'&&a.sourceEpisodeId===project.id&&(video||!a.atmospherePanel));
+export async function nativeAssetEntries(project,{video=false,boundIds}={}){
+  const inEpisode=project.assets.filter(a=>
+    a.kind==='character'&&!['expression','action'].includes(a.purpose)
+    ||a.purpose==='atmosphere'&&a.sourceEpisodeId===project.id&&(video||!a.atmospherePanel)
+    ||video&&boundIds?.has(a.id)&&a.purpose!=='atmosphere'&&(a.kind==='scene'||a.kind==='prop'));
   return inEpisode.map(a=>{
     const revisions=a.revisions.map(v=>({...v,name:v.changeRequest||a.name,hasImage:!!v.imagePath}));
     return {id:a.id,projectId:project.id,parentAssetId:a.parentAssetId,kind:a.atmospherePanel?'氛围宫格':a.purpose==='atmosphere'?'氛围图':kinds[a.kind],name:a.name,
