@@ -148,9 +148,12 @@ export function mediaReferences(items){
 export function boundImages(plan,ids,bindings,localUrl,{requireBinding=false}={}){
   const image=(id,i)=>{
     const asset=plan.assets.find(a=>a.id===id),binding=bindings?.find(b=>b.assetId===id);
-    if(requireBinding&&(!binding||asset&&!asset.revisions?.some(v=>v.id===binding.revisionId&&v.imagePath===binding.imagePath)))
-      return {id,assetId:id,kind:asset?.kind,alias:'@图片'+(i+1),name:binding?.name||asset?.name||'素材不可用',url:null};
     const revision=asset?.revisions?.find(v=>v.id===(binding?binding.revisionId:(asset.active||asset.adoptedRevisionId)));
+    // Script references own a frozen file. Project assets must still resolve to their bound revision.
+    const missingSnapshot=requireBinding&&!binding?.imagePath;
+    const missingRevision=binding&&!binding.creativeReference&&(!revision||binding.imagePath&&revision.imagePath!==binding.imagePath);
+    if(missingSnapshot||missingRevision)
+      return {id,assetId:id,revisionId:binding?.revisionId,kind:asset?.kind,alias:'@图片'+(i+1),name:binding?.name||asset?.name||'素材不可用',url:null};
     const file=revision?.file||(!binding&&asset?.reference)||(!binding&&asset?.exampleFile);
     const url=binding?.imagePath?()=>localUrl(null,binding.imagePath):file?()=>localUrl(file):revision?.imagePath?()=>localUrl(null,revision.imagePath):null;
     return {id,assetId:id,revisionId:binding?.revisionId||revision?.id,revisionNumber:revision?.number,

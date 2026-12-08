@@ -17,9 +17,10 @@ export async function nativeShotPlan(){
   ]);
   if(!project||project.id!==projectId||project.archivedAt)throw Error('项目不可用，请重新选择。');
   if(!project.frame)throw Object.assign(Error('此项目使用旧制作流程。'),{legacyId:projectId});
-  const assets=await nativeAssetEntries(project,{video:true});
-  const videoTasks=tasks.filter(task=>task.kind==='video'&&task.targetType==='segment');
   const program=state.program,{shots,records}=nativeSegmentRows(program);
+  const boundIds=new Set(records.flatMap(record=>record.refs));
+  const assets=await nativeAssetEntries(project,{video:true,boundIds});
+  const videoTasks=tasks.filter(task=>task.kind==='video'&&task.targetType==='segment');
   // The backend versions the entire program on a single prompt edit. Keep local
   // media/history attached to the same ordered segment identities across revisions.
   const scope=JSON.stringify([projectId,shots.map(s=>s.id)]);
